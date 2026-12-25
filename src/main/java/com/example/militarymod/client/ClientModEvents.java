@@ -13,6 +13,7 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.HUMVEE.get(), HumveeRenderer::new);
+        event.registerEntityRenderer(ModEntities.APACHE.get(), ApacheRenderer::new);
     }
     private ClientModEvents() {}
 }
