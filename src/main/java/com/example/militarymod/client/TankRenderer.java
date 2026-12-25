@@ -37,6 +37,13 @@ public class TankRenderer extends EntityRenderer<TankEntity> {
                 disc(pose,out,light,x+side*0.012F,0.50F,z,0.28F,0xFF777B70);
             }
         }
+        // The complete turret assembly rotates independently from the tank hull.
+        stack.pushPose();
+        stack.translate(0.0D, 1.2D, 0.0D);
+        stack.mulPose(com.mojang.math.Vector3f.YP.rotationDegrees(entity.getTurretYaw()));
+        stack.mulPose(com.mojang.math.Vector3f.XP.rotationDegrees(-entity.getTurretPitch()));
+        stack.translate(0.0D, -1.2D, 0.0D);
+        pose = stack.last();
         // Turret ring, armored turret and long cannon.
         quad(pose,out,light,dark,p(-0.68F,1.18F,-0.58F),p(0.68F,1.18F,-0.58F),p(0.68F,1.22F,0.70F),p(-0.68F,1.22F,0.70F));
         quad(pose,out,light,turret,p(-0.66F,1.22F,-0.48F),p(0.66F,1.22F,-0.48F),p(0.56F,1.78F,0.35F),p(-0.56F,1.78F,0.35F));
@@ -52,6 +59,7 @@ public class TankRenderer extends EntityRenderer<TankEntity> {
                 quad(pose,out,light,0xFF777F60,p(x,0.82F,z),p(x,0.82F,z+0.42F),p(x,1.08F,z+0.42F),p(x,1.08F,z));
             }
         }
+        stack.popPose();
         stack.popPose();
         super.render(entity,yaw,partialTick,stack,buffers,light);
     }
