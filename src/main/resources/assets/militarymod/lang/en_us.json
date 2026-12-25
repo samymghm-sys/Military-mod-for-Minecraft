@@ -57,5 +57,10 @@
   "key.militarymod.gunner_reload": "Reload vehicle gunner weapon",
   "item.militarymod.field_bandage": "Field Bandage",
   "item.militarymod.combat_medkit": "Combat Medkit",
-  "item.militarymod.combat_ration": "Combat Ration"
+  "item.militarymod.combat_ration": "Combat Ration",
+  "item.militarymod.energy_bar": "Field Energy Bar",
+  "item.militarymod.canned_meal": "Canned Combat Meal",
+  "item.militarymod.field_radio": "Tactical Field Radio",
+  "item.militarymod.tactical_binoculars": "Tactical Binoculars",
+  "item.militarymod.soldier_dog_tags": "Soldier Dog Tags"
 }
