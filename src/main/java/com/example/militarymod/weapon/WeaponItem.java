@@ -120,10 +120,9 @@ public class WeaponItem extends Item {
             player.displayClientMessage(new TextComponent("MAGAZINE FULL"), true);
             return;
         }
-        // Reserve the intended amount without consuming it yet. Ammo is only
-        // removed when the reload completes, so moving/dropping the weapon or
-        // interrupting its inventory tick cannot silently delete ammunition.
-        int reserved = Math.min(needed, countAmmo(player));
+        // Reserve ammunition immediately so two weapons cannot both claim the same
+        // rounds while reloading at the same time.
+        int reserved = consumeAmmo(player, Math.min(needed, countAmmo(player)));
         if (reserved > 0) {
             tag.putBoolean("Reloading", true);
             tag.putInt("ReloadAmount", reserved);
@@ -148,8 +147,7 @@ public class WeaponItem extends Item {
         if (!(entity instanceof Player player)) return;
         int loaded = getLoaded(stack);
         int reserved = Math.max(0, Math.min(tag.getInt("ReloadAmount"), magazineSize - loaded));
-        int consumed = consumeAmmo(player, reserved);
-        tag.putInt("LoadedAmmo", Math.min(magazineSize, loaded + consumed));
+        tag.putInt("LoadedAmmo", Math.min(magazineSize, loaded + reserved));
         tag.remove("Reloading");
         tag.remove("ReloadAmount");
         tag.remove("ReloadTicksRemaining");
