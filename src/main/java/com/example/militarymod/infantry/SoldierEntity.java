@@ -36,6 +36,8 @@ public class SoldierEntity extends PathfinderMob {
 
     public boolean isRagdolling() { return entityData.get(KNOCKDOWN_TICKS) > 0; }
 
+    private double horizontalDistanceToSqr(net.minecraft.world.entity.Entity entity) { double dx=getX()-entity.getX(), dz=getZ()-entity.getZ(); return dx*dx+dz*dz; }
+
     @Override public boolean hurt(DamageSource source, float amount) {
         boolean hit=super.hurt(source,amount);
         if(hit && !level.isClientSide && amount >= 4.0F) {

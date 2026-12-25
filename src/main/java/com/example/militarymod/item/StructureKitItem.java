@@ -42,7 +42,8 @@ public class StructureKitItem extends Item {
                 if(turret!=null) { turret.moveTo(origin.getX()+0.5D,origin.getY()+7.0D,origin.getZ()+0.5D,player.getYRot(),0.0F); level.addFreshEntity(turret); }
             }
             else if (structure == Structure.BUNKER) buildBunker(level, origin, facing);
-            else buildCheckpoint(level, origin, facing);
+            else if (structure == Structure.CHECKPOINT) buildCheckpoint(level, origin, facing);
+            else buildRoad(level, origin, facing);
             if (!player.getAbilities().instabuild) stack.shrink(1);
             player.displayClientMessage(new net.minecraft.network.chat.TextComponent("FIELD STRUCTURE DEPLOYED"), true);
         }
