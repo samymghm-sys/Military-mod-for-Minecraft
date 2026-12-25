@@ -106,7 +106,7 @@ public class MilitaryTrailerEntity extends Entity implements Container, MenuProv
     @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(cargo, slot); }
     @Override public void setItem(int slot, ItemStack stack) { if (slot < 0 || slot >= cargo.size()) return; cargo.set(slot, stack); if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize()); setChanged(); }
     @Override public int getMaxStackSize() { return 64; }
-    @Override public void setChanged() { }
+    @Override public void setChanged() { if (!level.isClientSide && level.hasChunkAt(blockPosition())) level.getChunkAt(blockPosition()).setUnsaved(true); }
     @Override public boolean stillValid(Player player) { return isAlive() && player.distanceToSqr(this) <= 64.0D; }
     @Override public void startOpen(Player player) { }
     @Override public void stopOpen(Player player) { }
