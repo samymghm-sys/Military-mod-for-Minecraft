@@ -49,7 +49,7 @@ public class HumveeEntity extends Entity {
             float speed = (float)getDeltaMovement().horizontalDistance();
             syncSeatOccupants();
             entityData.set(WHEEL_ANGLE, (entityData.get(WHEEL_ANGLE) + speed * 95.0F) % 360.0F);
-            if (getVehicleHealth() < MAX_HEALTH * 0.4F && tickCount % 10 == 0 && level instanceof ServerLevel server) {
+            if (getVehicleHealth() < getMaxVehicleHealth() * 0.4F && tickCount % 10 == 0 && level instanceof ServerLevel server) {
                 server.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 1.05, getZ() - 0.55,
                         2, 0.18, 0.08, 0.18, 0.005);
             }
@@ -146,8 +146,7 @@ public class HumveeEntity extends Entity {
         if (uuid.equals(entityData.get(SEAT_UUID_1))) return 1;
         if (uuid.equals(entityData.get(SEAT_UUID_2))) return 2;
         if (uuid.equals(entityData.get(SEAT_UUID_3))) return 3;
-        return passenger.getPersistentData().getInt("militarymod_seat");
-
+        return getPassengers().indexOf(passenger);
     }
 
     public float getVehicleHealth() {
@@ -172,7 +171,7 @@ public class HumveeEntity extends Entity {
             }
             discard();
         } else if (getControllingPassenger() instanceof Player driver) {
-            driver.displayClientMessage(new TextComponent("HUMVEE CONDITION: " + (int)getVehicleHealth() + "/" + (int)MAX_HEALTH), true);
+            driver.displayClientMessage(new TextComponent("HUMVEE CONDITION: " + (int)getVehicleHealth() + "/" + (int)getMaxVehicleHealth()), true);
         }
         return true;
     }
