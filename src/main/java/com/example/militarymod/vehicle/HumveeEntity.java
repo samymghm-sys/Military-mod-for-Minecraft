@@ -93,8 +93,12 @@ public class HumveeEntity extends Entity {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (!level.isClientSide && !player.isCrouching() && getPassengers().isEmpty()) {
-            player.startRiding(this);
+        if (!level.isClientSide && !player.isCrouching() && getPassengers().size() < 4) {
+            int seat = firstFreeSeat();
+            if (seat >= 0) {
+                player.getPersistentData().putInt("militarymod_seat", seat);
+                player.startRiding(this);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -116,7 +120,18 @@ public class HumveeEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return getPassengers().isEmpty();
+        return getPassengers().size() < 4;
+    }
+
+    private int firstFreeSeat() {
+        for (int seat = 0; seat < 4; seat++) {
+            boolean occupied = false;
+            for (Entity passenger : getPassengers()) {
+                if (passenger.getPersistentData().getInt("militarymod_seat") == seat) occupied = true;
+            }
+            if (!occupied) return seat;
+        }
+        return -1;
     }
 
     @Override
@@ -126,7 +141,17 @@ public class HumveeEntity extends Entity {
 
     @Override
     public void positionRider(Entity passenger) {
-        if (hasPassenger(passenger)) passenger.setPos(getX(), getY() + getPassengersRidingOffset(), getZ());
+        if (!hasPassenger(passenger)) return;
+        int seat = passenger.getPersistentData().getInt("militarymod_seat");
+        double[][] offsets = {{-0.35, 0.85, -0.18}, {0.35, 0.85, -0.18},
+                {-0.35, 0.85, 0.48}, {0.35, 0.85, 0.48}};
+        seat = Math.max(0, Math.min(3, seat));
+        double localX = offsets[seat][0];
+        double localZ = offsets[seat][2];
+        double yaw = Math.toRadians(getYRot());
+        double x = localX * Math.cos(yaw) - localZ * Math.sin(yaw);
+        double z = localX * Math.sin(yaw) + localZ * Math.cos(yaw);
+        passenger.setPos(getX() + x, getY() + offsets[seat][1], getZ() + z);
     }
 
     @Override
