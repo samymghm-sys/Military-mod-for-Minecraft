@@ -83,9 +83,9 @@ public class WeaponItem extends Item {
         int transferred = magazineSize - loaded - needed;
         if (transferred > 0) {
             weapon.getOrCreateTag().putInt("LoadedAmmo", loaded + transferred);
-            player.displayClientMessage(net.minecraft.network.chat.Component.literal("RELOADED " + (loaded + transferred) + "/" + magazineSize), true);
+            player.displayClientMessage(new TextComponent("RELOADED " + (loaded + transferred) + "/" + magazineSize), true);
         } else {
-            player.displayClientMessage(net.minecraft.network.chat.Component.literal("NO " + ammoKind.name() + " AMMO"), true);
+            player.displayClientMessage(new TextComponent("NO " + ammoKind.name() + " AMMO"), true);
         }
     }
 
