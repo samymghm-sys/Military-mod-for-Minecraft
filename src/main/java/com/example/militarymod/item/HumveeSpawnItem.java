@@ -15,6 +15,9 @@ public class HumveeSpawnItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (player.isPassenger()) {
+            return InteractionResultHolder.fail(stack);
+        }
         if (!level.isClientSide) {
             Vec3 look = player.getLookAngle();
             var vehicle = ModEntities.HUMVEE.get().create(level);
@@ -22,8 +25,12 @@ public class HumveeSpawnItem extends Item {
                 vehicle.moveTo(player.getX() + look.x * 2.5, player.getY(),
                         player.getZ() + look.z * 2.5, player.getYRot(), 0);
                 if (level.noCollision(vehicle) && level.addFreshEntity(vehicle)) {
-                    player.startRiding(vehicle);
-                    if (!player.getAbilities().instabuild) stack.shrink(1);
+                    if (player.startRiding(vehicle)) {
+                        if (!player.getAbilities().instabuild) stack.shrink(1);
+                    } else {
+                        // Never leave behind a free vehicle when mounting fails.
+                        vehicle.discard();
+                    }
                 }
             }
         }
