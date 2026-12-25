@@ -38,4 +38,9 @@ Requires JDK 17. The GitHub Actions workflow is configured to run Gradle 7.5.1 a
 - GeckoLib is not currently required because no GeckoLib API is used in this early implementation.
 
 ## Release status
-No final Phase 1 release JAR is claimed at this stage. A successful CI run and client/server runtime validation are required before publishing an installable release.
+A CI-compiled MVP JAR is available from the successful GitHub Actions run linked below. This confirms Java/Forge compilation and packaging only; it does not confirm in-game client/server behavior. The complete Phase 1 feature set is not finished, and the current JAR must be treated as an early development build.
+
+### Latest verified build
+- Workflow run: https://github.com/samymghm-sys/Military-mod-for-Minecraft/actions/runs/51823754134
+- Artifact: `MilitaryMod-1.18.2` (contains `MilitaryMod-1.18.2-0.1.0.jar`)
+- Commit: `bda6684aea61cbde1f4f3fdd729181417e8a0044`
