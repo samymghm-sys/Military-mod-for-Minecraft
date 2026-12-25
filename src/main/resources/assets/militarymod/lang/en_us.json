@@ -1,4 +1,8 @@
 {
+  "item.militarymod.tactical_helmet": "Aegis Tactical Helmet",
+  "item.militarymod.tactical_chestplate": "Aegis Reinforced Combat Vest",
+  "item.militarymod.tactical_leggings": "Aegis Armored Combat Pants",
+  "item.militarymod.tactical_boots": "Aegis Tactical Boots",
   "item.militarymod.soldier_spawn": "Infantry Soldier",
   "entity.militarymod.soldier": "Infantry Soldier",
   "item.militarymod.m1_abrams_spawn": "M1 Abrams Main Battle Tank",
