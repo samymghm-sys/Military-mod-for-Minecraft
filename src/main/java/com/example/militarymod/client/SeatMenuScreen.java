@@ -22,13 +22,14 @@ public class SeatMenuScreen extends Screen {
 
     private int capacity() {
         if (vehicle instanceof HumveeEntity) return 4;
-        if (vehicle instanceof ApacheEntity) return 2;
+        if (vehicle instanceof ApacheEntity apache) return apache.getSeatCapacity();
         return 1;
     }
 
     private String seatName(int index) {
-        if (index == 0) return "Driver / Pilot";
-        if (index == 1) return "Gunner";
+        if (vehicle instanceof ApacheEntity apache) return apache.getSeatRoleName(index);
+        if (index == 0) return "Driver";
+        if (index == 1) return "Front passenger";
         return "Passenger " + (index - 1);
     }
 
