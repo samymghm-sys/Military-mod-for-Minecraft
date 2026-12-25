@@ -18,10 +18,9 @@ This is an actively developed early build. It is **not yet the complete Phase 1 
 - GitHub Actions Java 17 / Gradle build workflow.
 
 ### Partial / not yet implemented
-- Weapon data is currently hardcoded; weapon configuration, attachments, fire-mode switching, recoil, aiming, reload animation and custom weapon HUD are not implemented. Reloading now takes each weapon's configured reloadTicks; ammo is reserved when reload starts and added to the magazine when the timer completes.
-- reloadTicks is stored as weapon metadata but timed reload behavior is not implemented yet.
+- Weapon data is currently hardcoded; weapon configuration, attachments, fire-mode switching, recoil, aiming, reload animation and custom weapon HUD are not implemented. Reloading uses each weapon's configured reloadTicks; matching ammo is reserved when reload starts and added to the magazine when the timer completes. Firing is blocked during reload. Tooltips show reload progress.
 - The Humvee Spawn Device creates a basic rideable Humvee entity. The current vehicle is a prototype with a custom faceted low-poly polygon mesh (sloped body panels, cabin glass, grille, lights, segmented tires and hubs), one driver seat, and basic forward/reverse movement. The mesh is an initial in-code model, not yet a fully textured production asset or SBW-level vehicle.
-- Humvee now has synchronized condition (160 HP), accepts damage, saves its condition, and can be repaired by interacting with it while holding a Field Repair Kit (restores up to 45 HP).
+- Humvee now has synchronized condition (160 HP), accepts damage, saves its condition, and can be repaired by interacting with it while holding a Field Repair Kit (restores up to 45 HP). While driving, a compact action-bar HUD displays condition and basic driving/exit controls.
 - Additional vehicles (tank, Jeep, Apache), multi-seat/turret systems, helicopter flight, component-specific damage, overheating, fire, explosions, vehicle HUD, lean-out, lowered-weapon transitions, blueprint crafting, and gameplay networking are not implemented. Detailed bespoke weapon meshes and textures are also still outstanding.
 - Dedicated-server and in-game runtime testing has not yet been verified.
 
@@ -41,7 +40,7 @@ Requires JDK 17. The GitHub Actions workflow is configured to run Gradle 7.5.1 a
 - GeckoLib is not currently required because no GeckoLib API is used in this early implementation.
 
 ## Release status
-A CI-compiled MVP JAR is available from the successful GitHub Actions run linked below. This confirms Java/Forge compilation and packaging only; it does not confirm in-game client/server behavior. The complete Phase 1 feature set is not finished. The last verified artifact listed below predates the current Humvee mesh work and must not be mistaken for the latest source.
+A CI-compiled MVP JAR is available from the successful GitHub Actions run linked below. This confirms Java/Forge compilation and packaging only; it does not confirm in-game client/server behavior. The complete Phase 1 feature set is not finished. The latest source commit `2c0605a3ed7a4cca8fd2c4acf87eebf61540e549` includes the live Humvee condition HUD. The previous CI run for commit `651beea97766c60a8372f16e30dce5df2af498ff` succeeded; a fresh build for the latest HUD commit is pending.
 
 ### Previous verified baseline build
 - Workflow run: https://github.com/samymghm-sys/Military-mod-for-Minecraft/actions/runs/51823754134
