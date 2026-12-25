@@ -3,6 +3,7 @@ package com.example.militarymod.client;
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
+import com.example.militarymod.network.SeatNetwork;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -16,6 +17,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod.EventBusSubscriber(modid = MilitaryMod.MOD_ID, value = Dist.CLIENT)
 public final class VehicleSeatKeys {
     private static KeyMapping OPEN_SEATS;
+    private static KeyMapping GUNNER_FIRE;
 
     private VehicleSeatKeys() {}
 
@@ -26,14 +28,19 @@ public final class VehicleSeatKeys {
             event.enqueueWork(() -> {
                 OPEN_SEATS = new KeyMapping("key.militarymod.vehicle_seats", GLFW.GLFW_KEY_LEFT_ALT, "key.categories.gameplay");
                 ClientRegistry.registerKeyBinding(OPEN_SEATS);
+                GUNNER_FIRE = new KeyMapping("key.militarymod.gunner_fire", GLFW.GLFW_KEY_G, "key.categories.gameplay");
+                ClientRegistry.registerKeyBinding(GUNNER_FIRE);
             });
         }
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null) return;
+        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null) return;
         Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player != null && minecraft.player.getVehicle() instanceof ApacheEntity helicopter && GUNNER_FIRE.isDown()) {
+            SeatNetwork.fireGunner(helicopter.getId());
+        }
         while (OPEN_SEATS.consumeClick()) {
             if (minecraft.player == null || minecraft.screen != null) continue;
             if (minecraft.player.getVehicle() instanceof HumveeEntity || minecraft.player.getVehicle() instanceof ApacheEntity) {
