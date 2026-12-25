@@ -32,6 +32,10 @@ public class HumveeEntity extends Entity {
     private static final EntityDataAccessor<String> SEAT_1 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SEAT_2 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SEAT_3 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_0 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_1 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_2 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_3 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
     public static final float MAX_HEALTH = 160.0F;
 
     public HumveeEntity(EntityType<? extends HumveeEntity> type, Level level) {
@@ -86,6 +90,10 @@ public class HumveeEntity extends Entity {
         entityData.define(WHEEL_ANGLE, 0.0F);
         entityData.define(SEAT_0, ""); entityData.define(SEAT_1, "");
         entityData.define(SEAT_2, ""); entityData.define(SEAT_3, "");
+        entityData.define(SEAT_UUID_0, "");
+        entityData.define(SEAT_UUID_1, "");
+        entityData.define(SEAT_UUID_2, "");
+        entityData.define(SEAT_UUID_3, "");
     }
 
     public float getWheelAngle(float partialTick) { return entityData.get(WHEEL_ANGLE); }
@@ -102,14 +110,32 @@ public class HumveeEntity extends Entity {
 
     private void syncSeatOccupants() {
         String[] names = {"", "", "", ""};
+        String[] uuids = {"", "", "", ""};
         for (Entity passenger : getPassengers()) {
-            int seat = passenger.getPersistentData().getInt("militarymod_seat");
-            if (seat >= 0 && seat < names.length) names[seat] = passenger.getName().getString();
+            int seat = getSeatIndex(passenger);
+            if (seat >= 0 && seat < names.length) {
+                names[seat] = passenger.getName().getString();
+                uuids[seat] = passenger.getUUID().toString();
+            }
         }
         if (!entityData.get(SEAT_0).equals(names[0])) entityData.set(SEAT_0, names[0]);
+        if (!entityData.get(SEAT_UUID_0).equals(uuids[0])) entityData.set(SEAT_UUID_0, uuids[0]);
         if (!entityData.get(SEAT_1).equals(names[1])) entityData.set(SEAT_1, names[1]);
+        if (!entityData.get(SEAT_UUID_1).equals(uuids[1])) entityData.set(SEAT_UUID_1, uuids[1]);
         if (!entityData.get(SEAT_2).equals(names[2])) entityData.set(SEAT_2, names[2]);
+        if (!entityData.get(SEAT_UUID_2).equals(uuids[2])) entityData.set(SEAT_UUID_2, uuids[2]);
         if (!entityData.get(SEAT_3).equals(names[3])) entityData.set(SEAT_3, names[3]);
+        if (!entityData.get(SEAT_UUID_3).equals(uuids[3])) entityData.set(SEAT_UUID_3, uuids[3]);
+    }
+
+    /** Resolves seat identity on both sides; player persistent NBT is server-only. */
+    private int getSeatIndex(Entity passenger) {
+        String uuid = passenger.getUUID().toString();
+        if (uuid.equals(entityData.get(SEAT_UUID_0))) return 0;
+        if (uuid.equals(entityData.get(SEAT_UUID_1))) return 1;
+        if (uuid.equals(entityData.get(SEAT_UUID_2))) return 2;
+        if (uuid.equals(entityData.get(SEAT_UUID_3))) return 3;
+        return passenger.getPersistentData().getInt("militarymod_seat");
     }
 
     public float getVehicleHealth() {
