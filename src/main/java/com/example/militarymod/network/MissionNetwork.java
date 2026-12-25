@@ -42,6 +42,10 @@ public final class MissionNetwork {
         CHANNEL.sendToServer(new StartPatrol(role));
     }
 
+    public static void acceptMission(String missionId) {
+        CHANNEL.sendToServer(new AcceptMission(missionId));
+    }
+
     public static class OpenCommandScreen {
         static void encode(OpenCommandScreen msg, FriendlyByteBuf buf) {}
         static OpenCommandScreen decode(FriendlyByteBuf buf) { return new OpenCommandScreen(); }
