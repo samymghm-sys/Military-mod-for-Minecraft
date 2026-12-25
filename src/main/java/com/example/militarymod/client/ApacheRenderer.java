@@ -80,6 +80,48 @@ public class ApacheRenderer extends EntityRenderer<ApacheEntity> {
 
         // Sensor turret beneath the nose.
         tubeY(pose,v,light,0xFF222A27,0,.50f,-1.48f,.18f,.24f,12);
+
+        // Distinct airframe details for the transport variants.
+        if (e instanceof com.example.militarymod.vehicle.ChinookEntity) {
+            // CH-47 cargo cabin, rear loading ramp and tandem rotor pylons.
+            box(pose,v,light,0xFF4B5745,-.57f,.91f,-.05f,1.14f,.18f,2.10f);
+            box(pose,v,light,0xFF30392F,-.48f,.34f,1.92f,.96f,.12f,.88f);
+            box(pose,v,light,0xFF65705A,-.46f,.39f,2.30f,.92f,.10f,.68f);
+            tubeY(pose,v,light,0xFF252B26,0,1.63f,-1.02f,.10f,.48f,10);
+            tubeY(pose,v,light,0xFF252B26,0,1.63f,2.02f,.10f,.48f,10);
+            for (int i=0;i<4;i++) {
+                ps.pushPose(); ps.translate(0,1.91,-1.02); ps.mulPose(Vector3f.YP.rotationDegrees(e.getRotorAngle(partial)+i*90));
+                blade(ps.last(),v,light); ps.popPose();
+                ps.pushPose(); ps.translate(0,1.91,2.02); ps.mulPose(Vector3f.YP.rotationDegrees(-e.getRotorAngle(partial)+i*90));
+                blade(ps.last(),v,light); ps.popPose();
+            }
+            for (int side : new int[]{-1,1}) {
+                for (int i=0;i<3;i++) box(pose,v,light,0xFF1C343B,side*.586f,1.12f,-.55f+i*.58f,.035f,.24f,.34f);
+                tubeZ(pose,v,light,0xFF252B27,side*.78f,.72f,.25f,.075f,.55f,10);
+            }
+        } else if (e instanceof com.example.militarymod.vehicle.BlackHawkEntity) {
+            // UH-60 troop cabin, sliding-door rails and side gun housings.
+            box(pose,v,light,0xFF414C3D,0,.82f,.10f,1.20f,.56f,1.72f);
+            for (int side : new int[]{-1,1}) {
+                box(pose,v,light,0xFF202A25,side*.615f,.98f,.12f,.045f,.42f,1.12f);
+                box(pose,v,light,0xFF65705A,side*.65f,1.24f,.12f,.045f,.055f,1.24f);
+                tubeZ(pose,v,light,0xFF252B27,side*.82f,.80f,-.02f,.09f,.72f,10);
+                tubeX(pose,v,light,0xFF252B27,side*.82f,.80f,-.02f,.09f,.44f,10);
+                box(pose,v,light,0xFF333D34,side*.68f,.66f,.10f,.16f,.12f,.34f);
+            }
+            box(pose,v,light,0xFF46513F,-.72f,.84f,.48f,1.44f,.10f,.24f);
+        } else if (e instanceof com.example.militarymod.vehicle.LittleBirdEntity) {
+            // MH-6 compact cabin, exposed troop benches and high landing skids.
+            box(pose,v,light,0xFF202A25,-.80f,.68f,-.05f,1.60f,.10f,.16f);
+            box(pose,v,light,0xFF202A25,-.80f,.68f,.66f,1.60f,.10f,.16f);
+            for (int side : new int[]{-1,1}) {
+                tubeZ(pose,v,light,0xFF303831,side*.72f,.68f,.28f,.045f,1.30f,8);
+                box(pose,v,light,0xFF59634D,side*.70f,.92f,.20f,.20f,.12f,1.12f);
+                tubeY(pose,v,light,0xFF252B27,side*.70f,.40f,-.62f,.035f,.54f,8);
+                tubeY(pose,v,light,0xFF252B27,side*.70f,.40f,.92f,.035f,.54f,8);
+            }
+            box(pose,v,light,0xFF30392F,0,.60f,1.10f,.20f,.16f,.76f);
+        }
         ps.popPose();
         super.render(e,yaw,partial,ps,buffers,light);
     }
