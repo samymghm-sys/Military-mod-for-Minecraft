@@ -59,13 +59,21 @@ public class HumveeEntity extends Entity {
                 driver.displayClientMessage(new TextComponent("HUMVEE | CONDITION " + (int)getVehicleHealth()
                         + "/" + (int)MAX_HEALTH + " | W/S: DRIVE | SHIFT: EXIT"), true);
             }
-            Vec3 look = driver.getLookAngle();
-            Vec3 forward = new Vec3(look.x, 0, look.z);
-            if (forward.lengthSqr() > 1.0E-5) forward = forward.normalize();
             double input = driver.zza;
             double speed = input > 0 ? 0.24 : input < 0 ? -0.12 : 0.0;
-            setYRot(driver.getYRot());
-            setDeltaMovement(forward.scale(speed).add(0, getDeltaMovement().y, 0));
+            if (this instanceof TankEntity) {
+                // Tank hull steering is independent from the gunner's mouse aim.
+                setYRot(getYRot() - driver.xxa * 2.0F);
+                double yaw = Math.toRadians(getYRot());
+                Vec3 forward = new Vec3(-Math.sin(yaw), 0.0D, Math.cos(yaw));
+                setDeltaMovement(forward.scale(speed).add(0, getDeltaMovement().y, 0));
+            } else {
+                Vec3 look = driver.getLookAngle();
+                Vec3 forward = new Vec3(look.x, 0, look.z);
+                if (forward.lengthSqr() > 1.0E-5) forward = forward.normalize();
+                setYRot(driver.getYRot());
+                setDeltaMovement(forward.scale(speed).add(0, getDeltaMovement().y, 0));
+            }
         } else {
             setDeltaMovement(getDeltaMovement().multiply(0.82, 1.0, 0.82));
         }
