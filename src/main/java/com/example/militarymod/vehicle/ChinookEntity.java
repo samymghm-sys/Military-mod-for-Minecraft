@@ -6,4 +6,13 @@ public class ChinookEntity extends ApacheEntity {
  public ChinookEntity(EntityType<? extends ChinookEntity> type, Level level) {
   super((EntityType<? extends ApacheEntity>)(EntityType<?>)type, level);
  }
+
+ @Override public int getSeatCapacity() { return 4; }
+ @Override public String getSeatRoleName(int seat) {
+  if (seat == 0) return "Pilot";
+  if (seat == 1) return "Left gunner";
+  if (seat == 2) return "Right gunner";
+  if (seat == 3) return "Cargo passenger";
+  return super.getSeatRoleName(seat);
+ }
 }
