@@ -197,7 +197,14 @@ public class WeaponItem extends Item {
                 .min(Comparator.comparingDouble(entity -> entity.distanceToSqr(player)))
                 .orElse(null);
         if (target != null) {
-            target.hurt(net.minecraft.world.damagesource.DamageSource.playerAttack(player), damage);
+            boolean damaged = target.hurt(net.minecraft.world.damagesource.DamageSource.playerAttack(player), damage);
+            if (damaged && level instanceof ServerLevel server) {
+                Vec3 impact = target.getBoundingBox().getCenter();
+                server.sendParticles(ParticleTypes.CRIT, impact.x, impact.y, impact.z, 7,
+                        0.12, 0.12, 0.12, 0.04);
+                server.sendParticles(ParticleTypes.SMOKE, impact.x, impact.y, impact.z, 2,
+                        0.04, 0.04, 0.04, 0.01);
+            }
         }
     }
 
