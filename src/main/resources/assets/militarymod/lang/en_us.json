@@ -1,4 +1,8 @@
 {
+  "item.militarymod.m113_apc_spawn": "M113 Armored Personnel Carrier",
+  "entity.militarymod.m113_apc": "M113 Armored Personnel Carrier",
+  "item.militarymod.stryker_apc_spawn": "Stryker Armored Personnel Carrier",
+  "entity.militarymod.stryker_apc": "Stryker Armored Personnel Carrier",
   "item.militarymod.tactical_helmet": "Aegis Tactical Helmet",
   "item.militarymod.tactical_chestplate": "Aegis Reinforced Combat Vest",
   "item.militarymod.tactical_leggings": "Aegis Armored Combat Pants",
