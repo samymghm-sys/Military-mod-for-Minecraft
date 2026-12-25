@@ -3,6 +3,7 @@ package com.example.militarymod.client;
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.registry.ModEntities;
 import com.example.militarymod.registry.ModMenus;
+import com.example.militarymod.registry.ModEntities;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -17,6 +18,7 @@ public final class ClientModEvents {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.HUMVEE.get(), HumveeRenderer::new);
         event.registerEntityRenderer(ModEntities.MILITARY_TRUCK.get(), MilitaryTruckRenderer::new);
+        event.registerEntityRenderer(ModEntities.MILITARY_TRAILER.get(), MilitaryTrailerRenderer::new);
         event.registerEntityRenderer(ModEntities.APACHE.get(), ApacheRenderer::new);
         event.registerEntityRenderer(ModEntities.BLACK_HAWK.get(), c -> new ApacheRenderer(c));
         event.registerEntityRenderer(ModEntities.CHINOOK.get(), c -> new ApacheRenderer(c));
