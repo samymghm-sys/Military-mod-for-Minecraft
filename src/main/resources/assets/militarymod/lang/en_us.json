@@ -1,4 +1,23 @@
 {
-  "item.militarymod.field_repair_kit": "Field Repair Kit",
-  "item.militarymod.humvee_spawn": "Humvee Spawn Device"
+  "item.militarymod.field_repair_kit":"Field Repair Kit",
+  "item.militarymod.humvee_spawn":"Humvee Spawn Device",
+  "item.militarymod.handgun_ammo":"Handgun Ammunition",
+  "item.militarymod.rifle_ammo":"Rifle Ammunition",
+  "item.militarymod.sniper_ammo":"Sniper Ammunition",
+  "item.militarymod.shotgun_ammo":"Shotgun Ammunition",
+  "item.militarymod.heavy_ammo":"Heavy Ammunition",
+  "item.militarymod.glock_17":"Glock 17",
+  "item.militarymod.desert_eagle":"Desert Eagle",
+  "item.militarymod.mp5":"MP5",
+  "item.militarymod.ak_47":"AK-47",
+  "item.militarymod.ak_74":"AK-74",
+  "item.militarymod.m4a1":"M4A1",
+  "item.militarymod.scar_h":"SCAR-H",
+  "item.militarymod.m249":"M249 SAW",
+  "item.militarymod.pkm":"PKM",
+  "item.militarymod.svd_dragunov":"SVD Dragunov",
+  "item.militarymod.l96":"L96",
+  "item.militarymod.barrett_m82":"Barrett M82",
+  "item.militarymod.rpg_7":"RPG-7",
+  "item.militarymod.m72_law":"M72 LAW"
 }
