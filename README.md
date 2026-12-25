@@ -78,7 +78,7 @@ Four tank variants are registered with independent health, cannon damage, and co
 | Challenger 2 | 940 | 98 | 84 ticks |
 
 - Mouse movement aims the turret independently from the hull. W/S drives and A/D steers the hull. G fires the main cannon.
-- Turret aim and firing use server-validated network packets. Only the controlling driver can fire; tank health and turret pose are synchronized/saved.
+- Turret aim and firing use server-validated network packets. Only the controlling driver can fire; tank health is saved and turret pose is synchronized to clients.
 - The Field Repair Kit repairs the tank's actual armor pool. Tank meshes and cannon behavior are arcade prototypes, not detailed simulation.
 
 ## Helicopters
