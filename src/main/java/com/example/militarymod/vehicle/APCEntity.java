@@ -55,6 +55,15 @@ public abstract class APCEntity extends HumveeEntity {
         }
     }
 
+    private int firstFreeTroopSeat() {
+        for (int seat = 2; seat < 10; seat++) {
+            boolean occupied = false;
+            for (Entity passenger : getPassengers()) if (passenger.getPersistentData().getInt("militarymod_seat") == seat) { occupied = true; break; }
+            if (!occupied) return seat;
+        }
+        return -1;
+    }
+
     @Override public String getSeatOccupantName(int seat) {
         return seat >= 0 && seat < 10 ? entityData.get(APC_SEAT_NAMES[seat]) : "";
     }
@@ -115,7 +124,7 @@ public abstract class APCEntity extends HumveeEntity {
                     int boarded = 0;
                     for (SoldierEntity soldier : level.getEntitiesOfClass(SoldierEntity.class, getBoundingBox().inflate(12.0D))) {
                         if (!soldier.isPassenger() && getPassengers().size() < getPassengerCapacity()) {
-                            int seat = firstFreeSeat();
+                            int seat = firstFreeTroopSeat();
                             if (seat < 0) break;
                             soldier.getPersistentData().putInt("militarymod_seat", seat);
                             if (soldier.startRiding(this)) boarded++;
