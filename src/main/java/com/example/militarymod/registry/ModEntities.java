@@ -1,7 +1,7 @@
 package com.example.militarymod.registry;
 
 import com.example.militarymod.MilitaryMod;
-import com.example.militarymod.vehicle.HumveeEntity;
+import com.example.militarymod.vehicle.HumveeEntity;\nimport com.example.militarymod.vehicle.MilitaryTruckEntity;
 import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.BlackHawkEntity;
 import com.example.militarymod.vehicle.ChinookEntity;
@@ -17,7 +17,7 @@ public final class ModEntities {
     private static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ForgeRegistries.ENTITIES, MilitaryMod.MOD_ID);
 
-    public static final RegistryObject<EntityType<HumveeEntity>> HUMVEE = ENTITIES.register("humvee",
+    public static final RegistryObject<EntityType<MilitaryTruckEntity>> MILITARY_TRUCK = ENTITIES.register("military_truck",\n            () -> EntityType.Builder.<MilitaryTruckEntity>of(MilitaryTruckEntity::new, MobCategory.MISC)\n                    .sized(2.4F, 2.1F).clientTrackingRange(10).updateInterval(2).build("militarymod:military_truck"));\n\n    public static final RegistryObject<EntityType<HumveeEntity>> HUMVEE = ENTITIES.register("humvee",
             () -> EntityType.Builder.<HumveeEntity>of(HumveeEntity::new, MobCategory.MISC)
                     .sized(2.0F, 1.6F).clientTrackingRange(10).updateInterval(2).build("militarymod:humvee"));
 
