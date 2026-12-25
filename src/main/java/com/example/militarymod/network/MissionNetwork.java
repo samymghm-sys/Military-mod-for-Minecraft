@@ -29,7 +29,9 @@ public final class MissionNetwork {
         CHANNEL.registerMessage(0, OpenCommandScreen.class, OpenCommandScreen::encode,
                 OpenCommandScreen::decode, OpenCommandScreen::handle);
         CHANNEL.registerMessage(1, StartPatrol.class, StartPatrol::encode,
-                StartPatrol::decode, StartPatrol::handle);\n        CHANNEL.registerMessage(2, AcceptMission.class, AcceptMission::encode,\n                AcceptMission::decode, AcceptMission::handle);
+                StartPatrol::decode, StartPatrol::handle);
+        CHANNEL.registerMessage(2, AcceptMission.class, AcceptMission::encode,
+                AcceptMission::decode, AcceptMission::handle);
     }
 
     public static void openFor(ServerPlayer player) {
@@ -57,7 +59,47 @@ public final class MissionNetwork {
         }
     }
 
-    public static class AcceptMission {\n        private final String missionId;\n        public AcceptMission(String missionId) { this.missionId = missionId; }\n        static void encode(AcceptMission msg, FriendlyByteBuf buf) { buf.writeUtf(msg.missionId, 32); }\n        static AcceptMission decode(FriendlyByteBuf buf) { return new AcceptMission(buf.readUtf(32)); }\n        static void handle(AcceptMission msg, Supplier<NetworkEvent.Context> supplier) {\n            NetworkEvent.Context ctx = supplier.get();\n            ctx.enqueueWork(() -> {\n                ServerPlayer player = ctx.getSender();\n                if (player == null || player.isRemoved()) return;\n                if (player.getPersistentData().getString("militarymod_faction").isEmpty()) {\n                    player.displayClientMessage(new TextComponent("COMMAND: Choose a faction before accepting assignments."), false);\n                    return;\n                }\n                String title;\n                String objective;\n                switch (msg.missionId) {\n                    case "border_watch": title = "Border watch"; objective = "Observe the frontier and report unusual activity."; break;\n                    case "checkpoint": title = "Checkpoint duty"; objective = "Staff the community checkpoint and keep the road orderly."; break;\n                    case "search_rescue": title = "Search and rescue"; objective = "Locate a missing traveller and escort them to safety."; break;\n                    case "medical_evac": title = "Medical evacuation"; objective = "Reach the aid station and escort the patient to the clinic."; break;\n                    case "convoy_escort": title = "Supply convoy"; objective = "Escort a supply truck to the outpost."; break;\n                    case "roadside_assist": title = "Roadside assistance"; objective = "Help a stranded civilian and get their vehicle moving."; break;\n                    case "fire_response": title = "Fire response"; objective = "Deliver emergency supplies to the fire crew."; break;\n                    case "recon_patrol": title = "Area patrol"; objective = "Survey the surrounding area and report back to command."; break;\n                    case "base_supply": title = "Base resupply"; objective = "Collect and deliver essential supplies to the base."; break;\n                    case "peacekeeping": title = "Community support"; objective = "Help residents and keep the settlement safe."; break;\n                    default: return;\n                }\n                player.getPersistentData().putString("militarymod_active_mission", msg.missionId);\n                player.getPersistentData().putLong("militarymod_mission_started", player.level.getGameTime());\n                player.displayClientMessage(new TextComponent("COMMAND: Assignment accepted - " + title + "."), false);\n                player.displayClientMessage(new TextComponent("OBJECTIVE: " + objective), false);\n                player.displayClientMessage(new TextComponent("RADIO: Return to command when the assignment is complete."), false);\n            });\n            ctx.setPacketHandled(true);\n        }\n    }\n\n    public static class StartPatrol {
+    public static class AcceptMission {
+        private final String missionId;
+        public AcceptMission(String missionId) { this.missionId = missionId; }
+        static void encode(AcceptMission msg, FriendlyByteBuf buf) { buf.writeUtf(msg.missionId, 32); }
+        static AcceptMission decode(FriendlyByteBuf buf) { return new AcceptMission(buf.readUtf(32)); }
+        static void handle(AcceptMission msg, Supplier<NetworkEvent.Context> supplier) {
+            NetworkEvent.Context ctx = supplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer player = ctx.getSender();
+                if (player == null || player.isRemoved()) return;
+                if (player.getPersistentData().getString("militarymod_faction").isEmpty()) {
+                    player.displayClientMessage(new TextComponent("COMMAND: Choose a faction before accepting assignments."), false);
+                    return;
+                }
+                String title;
+                String objective;
+                switch (msg.missionId) {
+                    case "border_watch": title = "Border watch"; objective = "Observe the frontier and report unusual activity."; break;
+                    case "checkpoint": title = "Checkpoint duty"; objective = "Staff the community checkpoint and keep the road orderly."; break;
+                    case "search_rescue": title = "Search and rescue"; objective = "Locate a missing traveller and escort them to safety."; break;
+                    case "medical_evac": title = "Medical evacuation"; objective = "Reach the aid station and escort the patient to the clinic."; break;
+                    case "convoy_escort": title = "Supply convoy"; objective = "Escort a supply truck to the outpost."; break;
+                    case "roadside_assist": title = "Roadside assistance"; objective = "Help a stranded civilian and get their vehicle moving."; break;
+                    case "fire_response": title = "Fire response"; objective = "Deliver emergency supplies to the fire crew."; break;
+                    case "recon_patrol": title = "Area patrol"; objective = "Survey the surrounding area and report back to command."; break;
+                    case "base_supply": title = "Base resupply"; objective = "Collect and deliver essential supplies to the base."; break;
+                    case "peacekeeping": title = "Community support"; objective = "Help residents and keep the settlement safe."; break;
+                    case "backup_request": title = "Backup request"; objective = "Respond to the support call and assist the assigned team at the marked rendezvous point."; break;
+                    default: return;
+                }
+                player.getPersistentData().putString("militarymod_active_mission", msg.missionId);
+                player.getPersistentData().putLong("militarymod_mission_started", player.level.getGameTime());
+                player.displayClientMessage(new TextComponent("COMMAND: Assignment accepted - " + title + "."), false);
+                player.displayClientMessage(new TextComponent("OBJECTIVE: " + objective), false);
+                player.displayClientMessage(new TextComponent("RADIO: Return to command when the assignment is complete."), false);
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static class StartPatrol {
         private final String role;
         public StartPatrol(String role) { this.role = role; }
         static void encode(StartPatrol msg, FriendlyByteBuf buf) { buf.writeUtf(msg.role, 16); }

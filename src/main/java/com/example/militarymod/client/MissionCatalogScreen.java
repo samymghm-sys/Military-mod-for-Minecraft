@@ -18,7 +18,8 @@ public class MissionCatalogScreen extends Screen {
         {"fire_response", "Fire response", "Deliver emergency supplies to the fire crew."},
         {"recon_patrol", "Area patrol", "Survey the surrounding area and report back to command."},
         {"base_supply", "Base resupply", "Collect and deliver essential supplies to the base."},
-        {"peacekeeping", "Community support", "Help residents, resolve disputes and keep the settlement safe."}
+        {"peacekeeping", "Community support", "Help residents, resolve disputes and keep the settlement safe."},
+        {"backup_request", "Backup request", "Respond to a support call and assist the assigned team at the marked rendezvous point."}
     };
 
     public MissionCatalogScreen() { super(new TextComponent("Mission Command")); }
