@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
 public class StructureKitItem extends Item {
-    public enum Structure { WATCHTOWER, BUNKER, CHECKPOINT, ROAD }
+    public enum Structure { WATCHTOWER, BUNKER, CHECKPOINT, ROAD, BRIDGE }
     private final Structure structure;
 
     public StructureKitItem(Properties properties, Structure structure) {
@@ -32,7 +32,9 @@ public class StructureKitItem extends Item {
             Direction facing = player.getDirection();
             BlockPos origin = player.blockPosition()
                     .relative(facing, 3);
-            if (structure == Structure.ROAD ? !hasRoadRoom(level, origin, facing) : !hasRoom(level, origin)) {
+            boolean enoughRoom = structure == Structure.ROAD ? hasRoadRoom(level, origin, facing)
+                    : structure == Structure.BRIDGE ? hasBridgeRoom(level, origin, facing) : hasRoom(level, origin);
+            if (!enoughRoom) {
                 player.displayClientMessage(new net.minecraft.network.chat.TextComponent("NOT ENOUGH CLEAR SPACE FOR THIS STRUCTURE"), true);
                 return InteractionResultHolder.fail(stack);
             }
@@ -43,6 +45,7 @@ public class StructureKitItem extends Item {
             }
             else if (structure == Structure.BUNKER) buildBunker(level, origin, facing);
             else if (structure == Structure.CHECKPOINT) buildCheckpoint(level, origin, facing);
+            else if (structure == Structure.BRIDGE) buildBridge(level, origin, facing);
             else buildRoad(level, origin, facing);
             if (!player.getAbilities().instabuild) stack.shrink(1);
             player.displayClientMessage(new net.minecraft.network.chat.TextComponent("FIELD STRUCTURE DEPLOYED"), true);
@@ -55,6 +58,13 @@ public class StructureKitItem extends Item {
             BlockPos p=origin.offset(x,y,z);
             if (y==0) continue;
             if (!level.getBlockState(p).getMaterial().isReplaceable()) return false;
+        }
+        return true;
+    }
+
+    private static boolean hasBridgeRoom(Level level, BlockPos origin, Direction facing) {
+        for (int x=-5;x<=5;x++) for (int z=-16;z<=16;z++) for (int y=1;y<=4;y++) {
+            if (!level.getBlockState(at(origin,facing,x,y,z)).getMaterial().isReplaceable()) return false;
         }
         return true;
     }
@@ -142,6 +152,33 @@ public class StructureKitItem extends Item {
             for(int dz=0;dz<=1;dz++) put(l,at(o,f,x,1,z+dz),Blocks.WHITE_CONCRETE.defaultBlockState());
         for(int z=-20;z<=20;z+=8) for(int side : new int[]{-7,7})
             put(l,at(o,f,side,1,z),Blocks.IRON_TRAPDOOR.defaultBlockState());
+    }
+
+    private static void buildBridge(Level l, BlockPos o, Direction f) {
+        // Modular 33-block bridge deck with guard rails, support piers and night lighting.
+        for (int z=-16;z<=16;z++) {
+            for (int x=-4;x<=4;x++) put(l,at(o,f,x,0,z),Blocks.GRAY_CONCRETE.defaultBlockState());
+            for (int side : new int[]{-5,5}) {
+                put(l,at(o,f,side,0,z),Blocks.STONE_BRICKS.defaultBlockState());
+                put(l,at(o,f,side,1,z),Blocks.IRON_BARS.defaultBlockState());
+                put(l,at(o,f,side,2,z),Blocks.IRON_BARS.defaultBlockState());
+            }
+            if (z % 4 == 0) {
+                put(l,at(o,f,0,1,z),Blocks.WHITE_CONCRETE.defaultBlockState());
+            }
+        }
+        for (int z : new int[]{-14,-6,2,10}) {
+            for (int x : new int[]{-4,4}) {
+                for (int y=-4;y<0;y++) put(l,at(o,f,x,y,z),Blocks.STONE_BRICKS.defaultBlockState());
+            }
+        }
+        for (int z : new int[]{-12,0,12}) for (int side : new int[]{-5,5}) {
+            put(l,at(o,f,side,3,z),Blocks.IRON_BARS.defaultBlockState());
+            put(l,at(o,f,side,4,z),Blocks.LANTERN.defaultBlockState());
+        }
+        for (int z : new int[]{-16,16}) for (int x=-4;x<=4;x++) {
+            put(l,at(o,f,x,1,z),Blocks.POLISHED_ANDESITE.defaultBlockState());
+        }
     }
 
     private static void buildCheckpoint(Level l, BlockPos o, Direction f) {

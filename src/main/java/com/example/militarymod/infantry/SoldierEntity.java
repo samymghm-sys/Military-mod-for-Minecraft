@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import java.util.EnumSet;
 
 public class SoldierEntity extends PathfinderMob {
+    private int dialogueCooldown;
     private static final EntityDataAccessor<Integer> KNOCKDOWN_TICKS = SynchedEntityData.defineId(SoldierEntity.class, EntityDataSerializers.INT);
     public SoldierEntity(EntityType<? extends SoldierEntity> type, Level level) {
         super(type, level);
@@ -54,6 +55,31 @@ public class SoldierEntity extends PathfinderMob {
         if(!level.isClientSide && tickCount%30==0 && !isPassenger() && !getPersistentData().getBoolean("militarymod_hold_position")) {
             DshKEmplacementEntity station=level.getEntitiesOfClass(DshKEmplacementEntity.class,getBoundingBox().inflate(10.0D),e->e.isAlive() && e.getPassengers().isEmpty()).stream().min(java.util.Comparator.comparingDouble(this::horizontalDistanceToSqr)).orElse(null);
             if(station!=null && horizontalDistanceToSqr(station)<36.0D) { getNavigation().stop(); startRiding(station,true); }
+        }
+        if (!level.isClientSide && dialogueCooldown > 0) dialogueCooldown--;
+        if (!level.isClientSide && dialogueCooldown == 0 && tickCount > 100 && random.nextInt(420) == 0) {
+            java.util.List<SoldierEntity> nearby = level.getEntitiesOfClass(SoldierEntity.class,
+                    getBoundingBox().inflate(7.0D), other -> other != this && other.isAlive() && !other.isRagdolling());
+            java.util.List<Player> listeners = level.getEntitiesOfClass(Player.class,
+                    getBoundingBox().inflate(14.0D), Player::isAlive);
+            if (!nearby.isEmpty() && !listeners.isEmpty()) {
+                SoldierEntity partner = nearby.get(random.nextInt(nearby.size()));
+                String[] lines = new String[] {
+                        "INFANTRY: Sector looks quiet. Keep your eyes open.",
+                        "INFANTRY: Did the supply truck arrive yet?",
+                        "INFANTRY: I heard movement beyond the checkpoint.",
+                        "INFANTRY: Stay close. We watch each other's backs.",
+                        "INFANTRY: The outpost radio has been silent for hours."
+                };
+                String line = lines[random.nextInt(lines.length)];
+                for (Player listener : listeners) {
+                    listener.displayClientMessage(new net.minecraft.network.chat.TextComponent(
+                            "[ " + getDisplayName().getString() + " ] " + line), false);
+                }
+                getLookControl().setLookAt(partner, 25.0F, 25.0F);
+                partner.getLookControl().setLookAt(this, 25.0F, 25.0F);
+                dialogueCooldown = 500 + random.nextInt(500);
+            }
         }
         if(!level.isClientSide && isRagdolling()) {
             int ticks=entityData.get(KNOCKDOWN_TICKS)-1; entityData.set(KNOCKDOWN_TICKS,Math.max(0,ticks));
@@ -92,6 +118,23 @@ public class SoldierEntity extends PathfinderMob {
                 getPersistentData().putBoolean("militarymod_hold_position", hold);
                 getNavigation().stop();
                 player.displayClientMessage(new net.minecraft.network.chat.TextComponent(hold ? "SOLDIER: HOLD POSITION" : "SOLDIER: FOLLOW ME"), true);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (player.getItemInHand(hand).isEmpty() && !player.isCrouching()) {
+            if (!level.isClientSide) {
+                String faction = player.getPersistentData().getString("militarymod_faction");
+                if (!"coalition".equals(faction)) {
+                    player.getPersistentData().putString("militarymod_faction", "coalition");
+                    player.getPersistentData().putInt("militarymod_reputation", 1);
+                    player.displayClientMessage(new net.minecraft.network.chat.TextComponent(
+                            "FACTION JOINED: COALITION  |  Reputation: 1"), true);
+                } else {
+                    int reputation = player.getPersistentData().getInt("militarymod_reputation");
+                    player.displayClientMessage(new net.minecraft.network.chat.TextComponent(
+                            "COALITION: Welcome back, soldier. Reputation: " + reputation
+                                    + " | Our patrols need your help."), true);
+                }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
