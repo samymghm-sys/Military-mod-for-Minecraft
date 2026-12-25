@@ -73,7 +73,7 @@ public class HumveeEntity extends Entity {
             // Apply gravity explicitly: this custom Entity does not inherit the
             // falling behavior of LivingEntity, so without this it can hover
             // after driving off a ledge.
-            if (!isNoGravity() && !isNoPhysics()) {
+            if (!isNoGravity()) {
                 double vertical = isOnGround() ? 0.0D : getDeltaMovement().y - 0.08D;
                 setDeltaMovement(getDeltaMovement().x, vertical, getDeltaMovement().z);
             }
