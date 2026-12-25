@@ -13,6 +13,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -54,12 +59,15 @@ public class WeaponItem extends Item {
         if (player.getCooldowns().isOnCooldown(this)) {
             return InteractionResultHolder.fail(weapon);
         }
-        if (!level.isClientSide) {
+        if (level.isClientSide) {
+            player.swing(hand);
+        } else {
             int loaded = getLoaded(weapon);
             if (loaded <= 0) {
                 player.displayClientMessage(new TextComponent("EMPTY — SNEAK + RIGHT CLICK TO RELOAD"), true);
                 return InteractionResultHolder.fail(weapon);
             }
+            playShotFeedback(level, player);
             fire(level, player);
             weapon.getOrCreateTag().putInt("LoadedAmmo", loaded - 1);
             player.getCooldowns().addCooldown(this, cooldownTicks);
@@ -140,6 +148,31 @@ public class WeaponItem extends Item {
         tooltip.add(new TextComponent("Reload: " + String.format(java.util.Locale.ROOT, "%.1f", reloadTicks / 20.0) + "s"));
         if (tag != null && tag.getBoolean("Reloading")) {
             tooltip.add(new TextComponent("Reloading: " + tag.getInt("ReloadTicksRemaining") + " ticks"));
+        }
+    }
+
+    private void playShotFeedback(Level level, Player player) {
+        String id = getRegistryName() == null ? "" : getRegistryName().getPath();
+        SoundEvent sound = SoundEvents.CROSSBOW_SHOOT;
+        float pitch = 0.92F;
+        float volume = 0.8F;
+        if ("glock_17".equals(id)) { sound = SoundEvents.CROSSBOW_SHOOT; pitch = 1.35F; volume = 0.55F; }
+        else if ("desert_eagle".equals(id)) { sound = SoundEvents.GENERIC_EXPLODE; pitch = 1.25F; volume = 0.45F; }
+        else if ("mp5".equals(id)) { sound = SoundEvents.CROSSBOW_SHOOT; pitch = 1.55F; volume = 0.65F; }
+        else if ("ak_47".equals(id) || "ak_74".equals(id)) { sound = SoundEvents.CROSSBOW_SHOOT; pitch = 0.78F; volume = 0.95F; }
+        else if ("m4a1".equals(id) || "scar_h".equals(id)) { sound = SoundEvents.CROSSBOW_SHOOT; pitch = 1.05F; volume = 0.85F; }
+        else if ("m249".equals(id) || "pkm".equals(id)) { sound = SoundEvents.GENERIC_EXPLODE; pitch = 1.65F; volume = 0.35F; }
+        else if ("svd_dragunov".equals(id) || "l96".equals(id) || "barrett_m82".equals(id)) {
+            sound = SoundEvents.TRIDENT_THROW; pitch = 0.62F; volume = 1.0F;
+        } else if ("rpg_7".equals(id) || "m72_law".equals(id)) {
+            sound = SoundEvents.FIREWORK_ROCKET_BLAST; pitch = 0.72F; volume = 1.0F;
+        }
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), sound,
+                SoundSource.PLAYERS, volume, pitch);
+        if (level instanceof ServerLevel server) {
+            Vec3 muzzle = player.getEyePosition().add(player.getLookAngle().scale(0.72));
+            server.sendParticles(ParticleTypes.CRIT, muzzle.x, muzzle.y, muzzle.z, 5, 0.025, 0.025, 0.025, 0.02);
+            server.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 2, 0.02, 0.02, 0.02, 0.005);
         }
     }
 
