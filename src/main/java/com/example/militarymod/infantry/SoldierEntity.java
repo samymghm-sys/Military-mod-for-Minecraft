@@ -124,16 +124,17 @@ public class SoldierEntity extends PathfinderMob {
         if (player.getItemInHand(hand).isEmpty() && !player.isCrouching()) {
             if (!level.isClientSide) {
                 String faction = player.getPersistentData().getString("militarymod_faction");
-                if (!"coalition".equals(faction)) {
-                    player.getPersistentData().putString("militarymod_faction", "coalition");
-                    player.getPersistentData().putInt("militarymod_reputation", 1);
+                if (faction.isEmpty()) {
                     player.displayClientMessage(new net.minecraft.network.chat.TextComponent(
-                            "FACTION JOINED: COALITION  |  Reputation: 1"), true);
+                            "SOLDIER: Choose your faction through the command briefing first."), true);
                 } else {
+                    String factionName = faction.equals("coalition") ? "COALITION"
+                            : faction.equals("police") ? "CITY POLICE"
+                            : faction.equals("outlaw") ? "OUTLAW SYNDICATE" : "UNKNOWN FACTION";
                     int reputation = player.getPersistentData().getInt("militarymod_reputation");
                     player.displayClientMessage(new net.minecraft.network.chat.TextComponent(
-                            "COALITION: Welcome back, soldier. Reputation: " + reputation
-                                    + " | Our patrols need your help."), true);
+                            factionName + ": Welcome. Reputation: " + reputation
+                                    + " | Our team could use your help."), true);
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
