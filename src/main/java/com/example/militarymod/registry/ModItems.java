@@ -2,6 +2,7 @@ package com.example.militarymod.registry;
 
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.item.SoldierSpawnItem;
+import com.example.militarymod.item.APCSpawnItem;
 import com.example.militarymod.item.TacticalArmorItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import com.example.militarymod.item.HumveeSpawnItem;
@@ -32,6 +33,8 @@ public final class ModItems {
     public static final RegistryObject<Item> FIELD_REPAIR_KIT = register("field_repair_kit", 16);
     public static final RegistryObject<Item> MILITARY_TRAILER_SPAWN = ITEMS.register("military_trailer_spawn", () -> new MilitaryTrailerSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> MILITARY_TRUCK_SPAWN = ITEMS.register("military_truck_spawn", () -> new MilitaryTruckSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
+    public static final RegistryObject<Item> M113_APC_SPAWN = ITEMS.register("m113_apc_spawn", () -> new APCSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.M113));
+    public static final RegistryObject<Item> STRYKER_APC_SPAWN = ITEMS.register("stryker_apc_spawn", () -> new APCSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.STRYKER));
     public static final RegistryObject<Item> HUMVEE_SPAWN = ITEMS.register("humvee_spawn", () -> new HumveeSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> APACHE_SPAWN = ITEMS.register("apache_spawn", () -> new ApacheSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> BLACK_HAWK_SPAWN = ITEMS.register("black_hawk_spawn", () -> new BlackHawkSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
