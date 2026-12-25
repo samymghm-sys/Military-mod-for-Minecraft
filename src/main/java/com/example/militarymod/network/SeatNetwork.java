@@ -1,0 +1,76 @@
+package com.example.militarymod.network;
+
+import com.example.militarymod.MilitaryMod;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.util.function.Supplier;
+
+/** Small server-authoritative packet for changing a vehicle seat from the Alt menu. */
+public final class SeatNetwork {
+    private static final String VERSION = "1";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(MilitaryMod.MOD_ID, "seats"),
+            () -> VERSION, VERSION::equals, VERSION::equals);
+
+    private SeatNetwork() {}
+
+    public static void register() {
+        CHANNEL.registerMessage(0, SelectSeat.class, SelectSeat::encode, SelectSeat::decode, SelectSeat::handle);
+    }
+
+    public static void selectSeat(int vehicleId, int seatIndex) {
+        CHANNEL.sendToServer(new SelectSeat(vehicleId, seatIndex));
+    }
+
+    public static class SelectSeat {
+        private final int vehicleId;
+        private final int seatIndex;
+
+        public SelectSeat(int vehicleId, int seatIndex) {
+            this.vehicleId = vehicleId;
+            this.seatIndex = seatIndex;
+        }
+
+        static void encode(SelectSeat msg, FriendlyByteBuf buf) {
+            buf.writeVarInt(msg.vehicleId);
+            buf.writeVarInt(msg.seatIndex);
+        }
+
+        static SelectSeat decode(FriendlyByteBuf buf) {
+            return new SelectSeat(buf.readVarInt(), buf.readVarInt());
+        }
+
+        static void handle(SelectSeat msg, Supplier<NetworkEvent.Context> supplier) {
+            NetworkEvent.Context context = supplier.get();
+            context.enqueueWork(() -> {
+                if (!(context.getSender() instanceof ServerPlayer player)) return;
+                Entity vehicle = player.level.getEntity(msg.vehicleId);
+                if (vehicle == null || !vehicle.isAlive()) return;
+                if (msg.seatIndex < 0 || msg.seatIndex >= seatCapacity(vehicle)) return;
+
+                Entity current = player.getVehicle();
+                if (current != null && current != vehicle) return;
+                if (current == vehicle) player.stopRiding();
+
+                int nextFree = vehicle.getPassengers().size();
+                if (msg.seatIndex != nextFree) return;
+                if (nextFree >= seatCapacity(vehicle)) return;
+                player.startRiding(vehicle, true);
+            });
+            context.setPacketHandled(true);
+        }
+
+        private static int seatCapacity(Entity entity) {
+            if (entity instanceof com.example.militarymod.vehicle.HumveeEntity) return 4;
+            if (entity instanceof com.example.militarymod.vehicle.ApacheEntity) return 2;
+            return 1;
+        }
+    }
+}
