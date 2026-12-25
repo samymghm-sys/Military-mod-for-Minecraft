@@ -2,6 +2,7 @@ package com.example.militarymod.client;
 
 import com.example.militarymod.vehicle.HumveeEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -15,7 +16,7 @@ public class HumveeRenderer extends EntityRenderer<HumveeEntity> {
 
     public HumveeRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.blocks = context.getBlockRenderDispatcher();
+        this.blocks = Minecraft.getInstance().getBlockRenderer();
         this.shadowRadius = 1.0F;
     }
 
@@ -33,7 +34,6 @@ public class HumveeRenderer extends EntityRenderer<HumveeEntity> {
         pose.scale(1.0F, 0.75F, 0.75F);
         blocks.renderSingleBlock(Blocks.LIGHT_GRAY_STAINED_GLASS.defaultBlockState(), pose, buffers, light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
-
         super.render(entity, entityYaw, partialTick, pose, buffers, light);
     }
 
