@@ -14,16 +14,16 @@ This is an actively developed early build. It is **not yet the complete Phase 1 
 - Five ammunition item categories.
 - Fourteen registered MVP weapon items with magazine sizes matching the requested list.
 - Shared server-side hitscan weapon implementation: right-click fires, crouch + right-click starts a timed reload using matching ammunition in the player's inventory, and server-side cooldown/damage checks are used. Weapon tooltips show magazine count, ammunition category, damage, reload duration, and active reload progress.
-- Item localization and generated inventory model JSONs (currently reusing vanilla Minecraft textures; bespoke artwork is not included yet).
+- Item localization and custom 3D cuboid item models for all fourteen firearms/launchers. The models now have visible receiver, barrel, stock, grip, magazine, sight and launcher-body geometry where appropriate. They still use vanilla texture assets and are an early geometry pass, not bespoke high-resolution weapon textures.
 - GitHub Actions Java 17 / Gradle build workflow.
 
 ### Partial / not yet implemented
-- Weapon data is currently hardcoded; weapon configuration, attachments, fire-mode switching, recoil, aiming, reload animation and custom weapon HUD are not implemented. Reloading uses each weapon's configured reloadTicks; matching ammo is reserved when reload starts and added to the magazine when the timer completes. Firing is blocked during reload. Tooltips show reload progress.
-- The Humvee Spawn Device creates a basic rideable Humvee entity. The current vehicle is a prototype with a custom faceted low-poly polygon mesh (sloped body panels, cabin glass, grille, lights, segmented tires and hubs), four seat positions (driver, gunner, and two passengers), and basic forward/reverse movement. The mesh is an initial in-code model, not yet a fully textured production asset or SBW-level vehicle.
+- Weapon data is currently hardcoded; attachments, fire-mode switching, aiming, custom weapon HUD, bespoke reload animations and dedicated authored sound files are not implemented. Firing now triggers a client hand-swing, muzzle particles and per-weapon sound profiles selected from existing vanilla sound events; these are distinct placeholders, not custom recorded gun audio. Reloading uses each weapon's configured reloadTicks; matching ammo is reserved when reload starts and added to the magazine when the timer completes. Firing is blocked during reload. Tooltips show reload progress.
+- The Humvee Spawn Device creates a basic rideable Humvee entity. The current vehicle is a prototype with a custom faceted polygon mesh (sloped body panels, cabin glass, grille, lights, segmented tires and hubs), movement-driven synchronized wheel rotation, four seat positions (driver, gunner, and two passengers), and basic forward/reverse movement. The mesh is an initial in-code model, not yet a fully textured production asset or SBW-level vehicle.
 - Humvee now has synchronized condition (160 HP), accepts damage, saves its condition, and can be repaired by interacting with it while holding a Field Repair Kit (restores up to 45 HP). While driving, a compact action-bar HUD displays condition and basic driving/exit controls.
-- Apache helicopter prototype is now registered as an item/entity with a custom faceted 3D renderer (tapered fuselage, glazed cockpit, engine/exhaust housings, tail boom and fin, stub wings, decorative rocket pods, landing gear, sensor turret), animated main and tail rotors, pilot and gunner seat positions, server-side flight movement, 260 condition, damage persistence, and a pilot condition/control action-bar. Spawn it with the AH-64 Apache Helicopter item. This is a custom in-code mesh, not a finished SBW-quality textured asset; weapon pods are currently visual only and there is no firing system, passenger/gunner seat, rotor audio, damage effects, or dedicated flight HUD yet.
+- Apache helicopter prototype is now registered as an item/entity with a custom faceted 3D renderer (tapered fuselage, glazed cockpit, engine/exhaust housings, tail boom and fin, stub wings, decorative rocket pods, landing gear, sensor turret), main and tail rotors with synchronized spin-up/spin-down, pilot and gunner seat positions, server-side flight movement, 260 condition, damage persistence, and a pilot condition/control action-bar. Spawn it with the AH-64 Apache Helicopter item. This is a custom in-code mesh, not a finished SBW-quality textured asset; weapon pods are currently visual only and there is no firing system, passenger/gunner seat, rotor audio, damage effects, or dedicated flight HUD yet.
 - Additional vehicles (tank, Jeep), additional vehicle families, functional vehicle-mounted weapon/turret systems, component-specific damage, overheating, fire, explosions, lean-out, lowered-weapon transitions, blueprint crafting, and detailed bespoke weapon meshes/textures remain outstanding.
-- Dedicated-server and in-game runtime testing has not yet been verified.
+- Dedicated-server and in-game runtime testing has not yet been verified. The current vehicle seat menu is compile-checked but still needs multiplayer validation; seat occupancy labels can be stale until a server-authoritative occupancy response is added.
 
 ## Controls currently available
 - Right-click with a weapon: fire.
@@ -43,6 +43,13 @@ Requires JDK 17. The GitHub Actions workflow is configured to run Gradle 7.5.1 a
 
 ## Release status
 A CI-compiled MVP JAR is available from the successful GitHub Actions run linked below. This confirms Java/Forge compilation and packaging only; it does not confirm in-game client/server behavior. The complete Phase 1 feature set is not finished. The Apache implementation is a flight-and-rendering prototype and still requires in-game testing and visual polish. The latest source commit `2c0605a3ed7a4cca8fd2c4acf87eebf61540e549` includes the live Humvee condition HUD. The previous CI run for commit `651beea97766c60a8372f16e30dce5df2af498ff` succeeded; a fresh build for the latest HUD commit is pending.
+
+### Recent development notes
+- Fixed duplicate Apache renderer registration.
+- Seat switching now checks the requested seat before dismounting, preventing a stale menu selection from ejecting a player when another player has occupied that seat.
+- Apache rotor speed now ramps up/down rather than jumping instantly to a fixed spin rate; available lift is tied to rotor speed.
+- Humvee wheel rotation is synchronized and driven by vehicle movement.
+- All fourteen handheld weapons now have individual 3D item geometry. Visual inspection and in-game hand-position tuning remain outstanding.
 
 ### Previous verified baseline build
 - Workflow run: https://github.com/samymghm-sys/Military-mod-for-Minecraft/actions/runs/51823754134
