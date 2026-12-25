@@ -4,6 +4,8 @@ import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
 import com.example.militarymod.vehicle.TankEntity;
+import com.example.militarymod.vehicle.APCEntity;
+import com.example.militarymod.network.APCNetwork;
 import com.example.militarymod.network.TankNetwork;
 import com.example.militarymod.network.SeatNetwork;
 import net.minecraft.client.KeyMapping;
@@ -50,6 +52,9 @@ public final class VehicleSeatKeys {
             float turretYaw = net.minecraft.util.Mth.wrapDegrees(minecraft.player.getYRot() - tank.getYRot());
             TankNetwork.aim(tank.getId(), turretYaw, minecraft.player.getXRot());
             while (TANK_FIRE.consumeClick()) TankNetwork.fire(tank.getId());
+        }
+        if (minecraft.player != null && minecraft.player.getVehicle() instanceof APCEntity apc && GUNNER_FIRE.isDown()) {
+            APCNetwork.fire(apc.getId());
         }
         if (minecraft.player != null && minecraft.player.getVehicle() instanceof ApacheEntity helicopter) {
             if (GUNNER_FIRE.isDown()) SeatNetwork.fireGunner(helicopter.getId());
