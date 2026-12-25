@@ -3,6 +3,7 @@ package com.example.militarymod.client;
 import com.example.militarymod.network.SeatNetwork;
 import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
+import com.example.militarymod.vehicle.APCEntity;
 import net.minecraft.client.gui.screens.Screen;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.network.chat.TextComponent;
@@ -21,6 +22,7 @@ public class SeatMenuScreen extends Screen {
     }
 
     private int capacity() {
+        if (vehicle instanceof APCEntity) return 10;
         if (vehicle instanceof HumveeEntity) return 4;
         if (vehicle instanceof ApacheEntity apache) return apache.getSeatCapacity();
         return 1;
@@ -29,11 +31,13 @@ public class SeatMenuScreen extends Screen {
     private String seatName(int index) {
         if (vehicle instanceof ApacheEntity apache) return apache.getSeatRoleName(index);
         if (index == 0) return "Driver";
+        if (vehicle instanceof APCEntity && index == 1) return "Roof gunner";
         if (index == 1) return "Front passenger";
         return "Passenger " + (index - 1);
     }
 
     private String occupantName(int index) {
+        if (vehicle instanceof APCEntity apc) return apc.getSeatOccupantName(index);
         if (vehicle instanceof HumveeEntity humvee) return humvee.getSeatOccupantName(index);
         if (vehicle instanceof ApacheEntity apache) return apache.getSeatOccupantName(index);
         return "";

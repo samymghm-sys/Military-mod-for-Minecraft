@@ -15,13 +15,66 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 
 /** Shared transport systems for the M113 and Stryker APC prototypes. */
 public abstract class APCEntity extends HumveeEntity {
     private int roofGunCooldown;
+    private static final EntityDataAccessor<String>[] APC_SEAT_NAMES = createSeatKeys();
+    private static final EntityDataAccessor<String>[] APC_SEAT_UUIDS = createSeatKeys();
+    @SuppressWarnings("unchecked") private static EntityDataAccessor<String>[] createSeatKeys() {
+        EntityDataAccessor<String>[] keys = new EntityDataAccessor[10];
+        for (int i = 0; i < keys.length; i++) keys[i] = SynchedEntityData.defineId(APCEntity.class, EntityDataSerializers.STRING);
+        return keys;
+    }
     protected APCEntity(EntityType<? extends APCEntity> type, Level level) { super(type, level); }
 
     @Override protected int getPassengerCapacity() { return 10; }
+
+    @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < getPassengerCapacity(); }
+
+    @Override protected void defineSynchedData() {
+        super.defineSynchedData();
+        for (int i = 0; i < 10; i++) { entityData.define(APC_SEAT_NAMES[i], ""); entityData.define(APC_SEAT_UUIDS[i], ""); }
+    }
+
+    @Override public void tick() { super.tick(); if (!level.isClientSide) syncAPCSeats(); }
+
+    private void syncAPCSeats() {
+        String[] names = new String[10]; String[] uuids = new String[10];
+        java.util.Arrays.fill(names, ""); java.util.Arrays.fill(uuids, "");
+        for (Entity passenger : getPassengers()) {
+            int seat = passenger.getPersistentData().getInt("militarymod_seat");
+            if (seat >= 0 && seat < 10) { names[seat] = passenger.getName().getString(); uuids[seat] = passenger.getUUID().toString(); }
+        }
+        for (int i = 0; i < 10; i++) {
+            if (!entityData.get(APC_SEAT_NAMES[i]).equals(names[i])) entityData.set(APC_SEAT_NAMES[i], names[i]);
+            if (!entityData.get(APC_SEAT_UUIDS[i]).equals(uuids[i])) entityData.set(APC_SEAT_UUIDS[i], uuids[i]);
+        }
+    }
+
+    @Override public String getSeatOccupantName(int seat) {
+        return seat >= 0 && seat < 10 ? entityData.get(APC_SEAT_NAMES[seat]) : "";
+    }
+
+    @Override public void positionRider(Entity passenger) {
+        if (!hasPassenger(passenger)) return;
+        int seat = passenger.getPersistentData().getInt("militarymod_seat");
+        if (level.isClientSide) {
+            String uuid = passenger.getUUID().toString();
+            for (int i = 0; i < 10; i++) if (uuid.equals(entityData.get(APC_SEAT_UUIDS[i]))) { seat = i; break; }
+        }
+        if (seat < 0 || seat >= 10) seat = Math.max(0, getPassengers().indexOf(passenger));
+        double x, z, y = 0.92D;
+        if (seat == 0) { x = -0.35D; z = -0.18D; }
+        else if (seat == 1) { x = 0.35D; z = -0.18D; }
+        else { int row = (seat - 2) / 2; x = ((seat - 2) % 2 == 0) ? -0.58D : 0.58D; z = 0.18D + row * 0.38D; }
+        double yaw = Math.toRadians(getYRot());
+        passenger.setPos(getX() + x * Math.cos(yaw) - z * Math.sin(yaw), getY() + y,
+                getZ() + x * Math.sin(yaw) + z * Math.cos(yaw));
+    }
 
     /** Server-authoritative arcade roof-station burst, operated from the right-side gunner seat. */
     public void fireRoofStation(Player player) {

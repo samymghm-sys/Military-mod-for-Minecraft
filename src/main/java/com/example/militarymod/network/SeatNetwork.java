@@ -122,6 +122,7 @@ public final class SeatNetwork {
         }
 
         private static int seatCapacity(Entity entity) {
+            if (entity instanceof com.example.militarymod.vehicle.APCEntity) return 10;
             if (entity instanceof com.example.militarymod.vehicle.HumveeEntity) return 4;
             if (entity instanceof com.example.militarymod.vehicle.ApacheEntity apache) return apache.getSeatCapacity();
             return 1;

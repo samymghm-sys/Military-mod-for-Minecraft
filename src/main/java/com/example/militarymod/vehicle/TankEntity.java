@@ -40,6 +40,9 @@ public abstract class TankEntity extends HumveeEntity {
     }
 
     public float getTankHealth() { return entityData.get(TANK_HEALTH); }
+    @Override public float getVehicleHealth() { return getTankHealth(); }
+    @Override public float getMaxVehicleHealth() { return tankMaxHealth(); }
+    @Override protected void repairVehicleHealth(float amount) { setTankHealth(getTankHealth() + amount); }
     private void setTankHealth(float value) { entityData.set(TANK_HEALTH, Math.max(0.0F, Math.min(tankMaxHealth(), value))); }
 
     @Override public boolean hurt(DamageSource source, float amount) {

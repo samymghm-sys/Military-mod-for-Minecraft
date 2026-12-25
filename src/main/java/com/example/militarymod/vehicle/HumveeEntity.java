@@ -156,7 +156,9 @@ public class HumveeEntity extends Entity {
     public float getMaxVehicleHealth() { return MAX_HEALTH; }
     protected int getPassengerCapacity() { return 4; }
 
-    private void setVehicleHealth(float value) {
+    protected void repairVehicleHealth(float amount) { setVehicleHealth(getVehicleHealth() + amount); }
+
+    protected void setVehicleHealth(float value) {
         entityData.set(HEALTH, Math.max(0.0F, Math.min(getMaxVehicleHealth(), value)));
     }
 
@@ -185,9 +187,9 @@ public class HumveeEntity extends Entity {
                 if (before >= getMaxVehicleHealth()) {
                     player.displayClientMessage(new TextComponent("HUMVEE IS ALREADY IN GOOD CONDITION"), true);
                 } else {
-                    setVehicleHealth(before + 45.0F);
+                    repairVehicleHealth(45.0F);
                     if (!player.getAbilities().instabuild) held.shrink(1);
-                    player.displayClientMessage(new TextComponent("HUMVEE REPAIRED: " + (int)getVehicleHealth() + "/" + (int)MAX_HEALTH), true);
+                    player.displayClientMessage(new TextComponent("HUMVEE REPAIRED: " + (int)getVehicleHealth() + "/" + (int)getMaxVehicleHealth()), true);
                 }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
@@ -219,7 +221,7 @@ public class HumveeEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return getPassengers().size() < 4;
+        return getPassengers().size() < getPassengerCapacity();
     }
 
     protected int firstFreeSeat() {
