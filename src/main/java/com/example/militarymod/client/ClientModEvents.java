@@ -22,6 +22,10 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModEntities.BLACK_HAWK.get(), c -> new ApacheRenderer(c));
         event.registerEntityRenderer(ModEntities.CHINOOK.get(), c -> new ApacheRenderer(c));
         event.registerEntityRenderer(ModEntities.LITTLE_BIRD.get(), c -> new ApacheRenderer(c));
+        event.registerEntityRenderer(ModEntities.M1_ABRAMS.get(), TankRenderer::new);
+        event.registerEntityRenderer(ModEntities.T90.get(), TankRenderer::new);
+        event.registerEntityRenderer(ModEntities.LEOPARD.get(), TankRenderer::new);
+        event.registerEntityRenderer(ModEntities.CHALLENGER.get(), TankRenderer::new);
     }
     @SubscribeEvent
     public static void registerScreens(FMLClientSetupEvent event) {
