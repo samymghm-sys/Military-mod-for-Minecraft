@@ -6,7 +6,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import com.example.militarymod.infantry.SoldierEntity;\nimport net.minecraft.world.entity.monster.Monster;\nimport net.minecraft.util.Mth;\nimport net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -34,10 +34,10 @@ public class DshKEmplacementEntity extends TankEntity {
         setPos(fixedX,fixedY,fixedZ);
         setYRot(fixedYaw);
         setDeltaMovement(Vec3.ZERO);
-        for (Entity passenger : getPassengers()) positionRider(passenger);
+        for (Entity passenger : getPassengers()) positionRider(passenger);\n        if(!level.isClientSide && tickCount%5==0 && getControllingPassenger() instanceof SoldierEntity soldier) {\n            Monster target=level.getEntitiesOfClass(Monster.class,getBoundingBox().inflate(30.0D),m->m.isAlive() && m.hasLineOfSight(soldier)).stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);\n            if(target!=null) {\n                double dx=target.getX()-getX(), dz=target.getZ()-getZ(), dy=target.getEyeY()-(getY()+1.05D);\n                float worldYaw=(float)(Math.toDegrees(Math.atan2(-dx,dz)));\n                float relative=Mth.wrapDegrees(worldYaw-getYRot());\n                float pitch=(float)(-Math.toDegrees(Math.atan2(dy,Math.sqrt(dx*dx+dz*dz))));\n                setTurretAim(relative,pitch);\n                if(Math.abs(relative-getTurretYaw())<5.0F && Math.abs(pitch-getTurretPitch())<5.0F) fireAtMonster(soldier,target);\n            }\n        }
     }
 
-    @Override public void fireMainCannon(Player player) {
+    private void fireAtMonster(SoldierEntity soldier, Monster target) {\n        if(burstCooldown>0 || !target.isAlive()) return;\n        burstCooldown=5;\n        Vec3 start=position().add(0.0D,1.05D,0.0D);\n        Vec3 end=target.getEyePosition();\n        BlockHitResult obstruction=level.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));\n        if(obstruction.getType()!=HitResult.Type.MISS && start.distanceToSqr(obstruction.getLocation())<start.distanceToSqr(end)) return;\n        target.hurt(DamageSource.mobAttack(soldier),3.0F);\n        if(level instanceof net.minecraft.server.level.ServerLevel server) server.sendParticles(ParticleTypes.CRIT,end.x,end.y,end.z,3,0.04D,0.04D,0.04D,0.01D);\n        level.playSound(null,blockPosition(),SoundEvents.CROSSBOW_SHOOT,SoundSource.PLAYERS,0.7F,0.55F+level.random.nextFloat()*0.1F);\n    }\n\n    @Override public void fireMainCannon(Player player) {
         if (level.isClientSide || player != getControllingPassenger()) return;
         if (burstCooldown>0) return;
         burstCooldown=3;

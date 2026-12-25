@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "CRC",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:gray_concrete"
+    },
+    "C": {
+      "item": "minecraft:stone_brick_slab"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "militarymod:road_kit",
+    "count": 1
+  }
+}

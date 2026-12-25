@@ -66,5 +66,6 @@
   "item.militarymod.watchtower_kit": "Armored Watchtower Deployment Kit",
   "item.militarymod.bunker_kit": "Field Bunker Deployment Kit",
   "item.militarymod.checkpoint_kit": "Military Checkpoint Deployment Kit",
-  "entity.militarymod.dshk_turret": "Heavy Machine-Gun Emplacement"
+  "entity.militarymod.dshk_turret": "Heavy Machine-Gun Emplacement",
+  "item.militarymod.road_kit": "Wide Military Road Kit"
 }

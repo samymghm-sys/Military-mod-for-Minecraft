@@ -15,7 +15,7 @@ This is a playable-feature prototype, not a finished SBW-quality release. The re
 - Mossberg 500 uses a short-range seven-pellet spread. RPG-7 and M72 LAW are currently arcade hitscan weapons, not physical rocket projectiles.
 - Firing uses muzzle particles and existing vanilla sound events selected by weapon type. Custom recorded sounds, weapon attachments, fire-mode switching, aiming optics, reload animations, and a dedicated weapon HUD are not implemented.
 
-## Field support and survival supplies
+## Roads and urban infrastructure\n\n- **Wide Military Road Kit** deploys a 31-block-long, 7-block-wide two-lane boulevard with asphalt, dashed lane markings, sidewalks, curbs and street lamps.\n- Place multiple road kits end-to-end to create longer streets; the road kit checks overhead clearance before deployment.\n\n## Field support and survival supplies
 
 - Field Bandage restores 5 health; Combat Medkit restores 12 health. Both are consumed on use and have survival crafting recipes.
 - Combat Ration, Field Energy Bar, and Canned Combat Meal are additional craftable food supplies.

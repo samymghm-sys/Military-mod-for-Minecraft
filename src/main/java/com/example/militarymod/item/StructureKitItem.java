@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
 public class StructureKitItem extends Item {
-    public enum Structure { WATCHTOWER, BUNKER, CHECKPOINT }
+    public enum Structure { WATCHTOWER, BUNKER, CHECKPOINT, ROAD }
     private final Structure structure;
 
     public StructureKitItem(Properties properties, Structure structure) {
@@ -30,9 +30,9 @@ public class StructureKitItem extends Item {
         if (player.isPassenger()) return InteractionResultHolder.fail(stack);
         if (!level.isClientSide) {
             Direction facing = player.getDirection();
-            BlockPos origin = BlockPos.containing(player.getX(), player.getY(), player.getZ())
+            BlockPos origin = player.blockPosition()
                     .relative(facing, 3);
-            if (!hasRoom(level, origin)) {
+            if (structure == Structure.ROAD ? !hasRoadRoom(level, origin, facing) : !hasRoom(level, origin)) {
                 player.displayClientMessage(new net.minecraft.network.chat.TextComponent("NOT ENOUGH CLEAR SPACE FOR THIS STRUCTURE"), true);
                 return InteractionResultHolder.fail(stack);
             }
@@ -58,7 +58,7 @@ public class StructureKitItem extends Item {
         return true;
     }
 
-    private static BlockPos at(BlockPos o, Direction f, int right, int up, int forward) {
+    private static boolean hasRoadRoom(Level level, BlockPos origin, Direction facing) {\n        for (int x=-4;x<=4;x++) for (int z=-15;z<=15;z++) for (int y=1;y<=5;y++) {\n            BlockPos p=at(origin,facing,x,y,z);\n            if (!level.getBlockState(p).getMaterial().isReplaceable()) return false;\n        }\n        return true;\n    }\n\n    private static BlockPos at(BlockPos o, Direction f, int right, int up, int forward) {
         Direction r=f.getClockWise();
         return o.relative(r,right).relative(f,forward).above(up);
     }
@@ -111,7 +111,7 @@ public class StructureKitItem extends Item {
         put(l,at(o,f,0,1,0),Blocks.CRAFTING_TABLE.defaultBlockState());
     }
 
-    private static void buildCheckpoint(Level l, BlockPos o, Direction f) {
+    private static void buildRoad(Level l, BlockPos o, Direction f) {\n        // A broad two-lane asphalt boulevard with sidewalks, curbs and street lamps.\n        for(int z=-15;z<=15;z++) {\n            for(int x=-3;x<=3;x++) put(l,at(o,f,x,0,z),Blocks.GRAY_CONCRETE.defaultBlockState());\n            put(l,at(o,f,-4,0,z),Blocks.STONE_BRICK_SLAB.defaultBlockState());\n            put(l,at(o,f,4,0,z),Blocks.STONE_BRICK_SLAB.defaultBlockState());\n            put(l,at(o,f,-5,0,z),Blocks.STONE_BRICKS.defaultBlockState());\n            put(l,at(o,f,5,0,z),Blocks.STONE_BRICKS.defaultBlockState());\n            put(l,at(o,f,0,1,z),z%2==0?Blocks.YELLOW_CONCRETE.defaultBlockState():Blocks.GRAY_CONCRETE.defaultBlockState());\n            if(z%6==0) {\n                put(l,at(o,f,-2,1,z),Blocks.WHITE_CONCRETE.defaultBlockState());\n                put(l,at(o,f,2,1,z),Blocks.WHITE_CONCRETE.defaultBlockState());\n            }\n            if(z%10==0) for(int side : new int[]{-5,5}) {\n                put(l,at(o,f,side,1,z),Blocks.IRON_BARS.defaultBlockState());\n                put(l,at(o,f,side,2,z),Blocks.IRON_BARS.defaultBlockState());\n                put(l,at(o,f,side,3,z),Blocks.LANTERN.defaultBlockState());\n            }\n        }\n    }\n\n    private static void buildCheckpoint(Level l, BlockPos o, Direction f) {
         for(int side : new int[]{-4,4}) {
             for(int y=0;y<=4;y++) put(l,at(o,f,side,y,0),Blocks.STONE_BRICKS.defaultBlockState());
             put(l,at(o,f,side,5,0),Blocks.REDSTONE_LAMP.defaultBlockState());

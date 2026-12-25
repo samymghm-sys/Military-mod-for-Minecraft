@@ -1,6 +1,6 @@
 package com.example.militarymod.infantry;
 
-import net.minecraft.world.entity.EntityType;
+import com.example.militarymod.vehicle.DshKEmplacementEntity;\nimport net.minecraft.network.syncher.EntityDataAccessor;\nimport net.minecraft.network.syncher.EntityDataSerializers;\nimport net.minecraft.network.syncher.SynchedEntityData;\nimport net.minecraft.world.damagesource.DamageSource;\nimport net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -20,13 +20,13 @@ import net.minecraft.world.level.Level;
 
 import java.util.EnumSet;
 
-public class SoldierEntity extends PathfinderMob {
+public class SoldierEntity extends PathfinderMob {\n    private static final EntityDataAccessor<Integer> KNOCKDOWN_TICKS = SynchedEntityData.defineId(SoldierEntity.class, EntityDataSerializers.INT);
     public SoldierEntity(EntityType<? extends SoldierEntity> type, Level level) {
         super(type, level);
         setCanPickUpLoot(false);
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
+    @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(KNOCKDOWN_TICKS, 0); }\n\n    public boolean isRagdolling() { return entityData.get(KNOCKDOWN_TICKS) > 0; }\n\n    @Override public boolean hurt(DamageSource source, float amount) {\n        boolean hit=super.hurt(source,amount);\n        if(hit && !level.isClientSide && amount >= 4.0F) {\n            entityData.set(KNOCKDOWN_TICKS, 45);\n            getNavigation().stop();\n            setDeltaMovement(getDeltaMovement().add((random.nextDouble()-0.5D)*0.75D,0.32D,(random.nextDouble()-0.5D)*0.75D));\n            hasImpulse=true;\n        }\n        return hit;\n    }\n\n    @Override public void tick() {\n        super.tick();\n        if(!level.isClientSide && tickCount%30==0 && !isPassenger() && !getPersistentData().getBoolean("militarymod_hold_position")) {\n            DshKEmplacementEntity station=level.getEntitiesOfClass(DshKEmplacementEntity.class,getBoundingBox().inflate(7.0D),e->e.isAlive() && e.getPassengers().isEmpty()).stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);\n            if(station!=null && distanceToSqr(station)<49.0D) { getNavigation().stop(); startRiding(station,true); }\n        }\n        if(!level.isClientSide && isRagdolling()) {\n            int ticks=entityData.get(KNOCKDOWN_TICKS)-1; entityData.set(KNOCKDOWN_TICKS,Math.max(0,ticks));\n            getNavigation().stop();\n            if(ticks<=0) setDeltaMovement(getDeltaMovement().multiply(0.35D,1.0D,0.35D));\n        }\n    }\n\n    public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 24.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25D)
