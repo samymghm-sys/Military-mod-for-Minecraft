@@ -115,3 +115,12 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - Each piece has its own custom inventory icon and can be equipped in the normal Minecraft armor slots.
 - Set stats: 20 total armor points, 2.5 toughness, 0.08 knockback resistance, and enhanced durability. Pieces can be repaired with iron ingots and support vanilla enchantments and armor trims.
 - The custom texture pass is an initial 64x32 pixel-art atlas; in-game fit and UV alignment still need visual testing.
+
+
+## Armored personnel carriers (APCs)
+
+- Added two separate APC vehicle prototypes: tracked M113 and eight-wheeled Stryker.
+- Both reuse the existing four-seat vehicle framework: driver plus three passengers; the driver steers with W/S and A/D, and passengers can ride in the troop compartment.
+- Both have dedicated spawn items, entity registrations, localized names, and custom low-poly armored hull renderers.
+- The M113 renderer includes continuous tracks and road wheels; the Stryker renderer includes eight road wheels, reinforced side armor, vision blocks, and rear ramp details.
+- These are first-pass transport prototypes. Their current driving and vehicle durability are inherited from the Humvee base; dedicated APC balancing, troop capacity expansion, and optional roof weapon stations are planned follow-ups.
