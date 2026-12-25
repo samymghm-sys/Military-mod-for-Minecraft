@@ -97,3 +97,12 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - Press G to fire the main cannon.
 - Cannon firing and turret aim are handled by server-validated packets; only the tank's controlling driver can use them.
 - Turret yaw and elevation are synchronized for other players to see.
+
+
+## Infantry soldier NPC
+
+- Added a spawn item for a persistent infantry soldier NPC.
+- Soldiers have 24 health, basic wandering and look behavior, and follow the nearest non-spectator player within their follow range.
+- The soldier is registered as a creature entity and uses a temporary vanilla humanoid texture/model placeholder.
+- Spawn soldiers with the Infantry Soldier item from the Military creative tab.
+- This is the first infantry prototype; team/faction logic, equipment, combat roles, and custom soldier visuals are planned as later steps.
