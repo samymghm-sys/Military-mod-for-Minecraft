@@ -59,9 +59,10 @@ public final class SeatNetwork {
                 if (current != null && current != vehicle) return;
                 if (current == vehicle) player.stopRiding();
 
-                int nextFree = vehicle.getPassengers().size();
-                if (msg.seatIndex != nextFree) return;
-                if (nextFree >= seatCapacity(vehicle)) return;
+                for (Entity passenger : vehicle.getPassengers()) {
+                    if (passenger != player && passenger.getPersistentData().getInt("militarymod_seat") == msg.seatIndex) return;
+                }
+                player.getPersistentData().putInt("militarymod_seat", msg.seatIndex);
                 player.startRiding(vehicle, true);
             });
             context.setPacketHandled(true);
