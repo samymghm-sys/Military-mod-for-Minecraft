@@ -150,7 +150,9 @@ public class MilitaryTruckEntity extends HumveeEntity implements Container, Menu
     public int getMaxStackSize() { return 64; }
 
     @Override
-    public void setChanged() { }
+    public void setChanged() {
+        if (!level.isClientSide && level.hasChunkAt(blockPosition())) level.getChunkAt(blockPosition()).setUnsaved(true);
+    }
 
     @Override
     public boolean stillValid(Player player) {
