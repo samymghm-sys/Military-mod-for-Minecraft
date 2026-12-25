@@ -4,6 +4,7 @@ import com.example.militarymod.registry.ModItems;
 import com.example.militarymod.registry.ModEntities;
 import com.example.militarymod.registry.ModMenus;
 import com.example.militarymod.network.SeatNetwork;
+import com.example.militarymod.network.TankNetwork;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -17,5 +18,6 @@ public final class MilitaryMod {
         ModEntities.register(bus);
         ModMenus.register(bus);
         SeatNetwork.register();
+        TankNetwork.register();
     }
 }
