@@ -52,6 +52,9 @@ public class TankRenderer extends EntityRenderer<TankEntity> {
         quad(pose,out,light,0xFF899080,p(-0.17F,1.43F,-2.55F),p(0.17F,1.43F,-2.55F),p(0.17F,1.60F,-2.55F),p(-0.17F,1.60F,-2.55F));
         // Commander hatch and side armor blocks.
         quad(pose,out,light,dark,p(-0.32F,1.79F,0.10F),p(0.32F,1.79F,0.10F),p(0.32F,1.82F,0.48F),p(-0.32F,1.82F,0.48F));
+        stack.popPose();
+        pose = stack.last();
+        // Fixed side skirts stay aligned with the hull.
         for (int side : new int[]{-1,1}) {
             float x=side*1.08F;
             for(int i=0;i<4;i++) {
@@ -59,7 +62,6 @@ public class TankRenderer extends EntityRenderer<TankEntity> {
                 quad(pose,out,light,0xFF777F60,p(x,0.82F,z),p(x,0.82F,z+0.42F),p(x,1.08F,z+0.42F),p(x,1.08F,z));
             }
         }
-        stack.popPose();
         stack.popPose();
         super.render(entity,yaw,partialTick,stack,buffers,light);
     }
