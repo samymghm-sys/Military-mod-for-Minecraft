@@ -1,7 +1,7 @@
 package com.example.militarymod.weapon;
 
 import com.example.militarymod.registry.ModItems;
-import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -44,6 +44,10 @@ public class WeaponItem extends Item {
             if (!level.isClientSide) reload(weapon, player);
             return InteractionResultHolder.sidedSuccess(weapon, level.isClientSide);
         }
+        if (weapon.getOrCreateTag().getBoolean("Reloading")) {
+            if (!level.isClientSide) player.displayClientMessage(new TextComponent("RELOADING..."), true);
+            return InteractionResultHolder.fail(weapon);
+        }
         if (player.getCooldowns().isOnCooldown(this)) {
             return InteractionResultHolder.fail(weapon);
         }
@@ -68,9 +72,17 @@ public class WeaponItem extends Item {
     }
 
     private void reload(ItemStack weapon, Player player) {
+        CompoundTag tag = weapon.getOrCreateTag();
+        if (tag.getBoolean("Reloading")) {
+            player.displayClientMessage(new TextComponent("ALREADY RELOADING"), true);
+            return;
+        }
         int loaded = getLoaded(weapon);
         int needed = magazineSize - loaded;
-        if (needed <= 0) return;
+        if (needed <= 0) {
+            player.displayClientMessage(new TextComponent("MAGAZINE FULL"), true);
+            return;
+        }
         Item ammoItem = ammoKind.item();
         for (int slot = 0; slot < player.getInventory().getContainerSize() && needed > 0; slot++) {
             ItemStack ammo = player.getInventory().getItem(slot);
@@ -82,10 +94,35 @@ public class WeaponItem extends Item {
         }
         int transferred = magazineSize - loaded - needed;
         if (transferred > 0) {
-            weapon.getOrCreateTag().putInt("LoadedAmmo", loaded + transferred);
-            player.displayClientMessage(new TextComponent("RELOADED " + (loaded + transferred) + "/" + magazineSize), true);
+            tag.putBoolean("Reloading", true);
+            tag.putInt("ReloadAmount", transferred);
+            tag.putInt("ReloadTicksRemaining", Math.max(1, reloadTicks));
+            player.displayClientMessage(new TextComponent("RELOADING..."), true);
         } else {
             player.displayClientMessage(new TextComponent("NO " + ammoKind.name() + " AMMO"), true);
+        }
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity,
+                              int slotId, boolean isSelected) {
+        if (level.isClientSide || !stack.hasTag()) return;
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.getBoolean("Reloading")) return;
+        int remaining = tag.getInt("ReloadTicksRemaining") - 1;
+        if (remaining > 0) {
+            tag.putInt("ReloadTicksRemaining", remaining);
+            return;
+        }
+        int loaded = getLoaded(stack);
+        int amount = tag.getInt("ReloadAmount");
+        tag.putInt("LoadedAmmo", Math.min(magazineSize, loaded + amount));
+        tag.remove("Reloading");
+        tag.remove("ReloadAmount");
+        tag.remove("ReloadTicksRemaining");
+        if (entity instanceof Player player) {
+            player.displayClientMessage(new TextComponent("RELOAD COMPLETE: "
+                    + tag.getInt("LoadedAmmo") + "/" + magazineSize), true);
         }
     }
 
