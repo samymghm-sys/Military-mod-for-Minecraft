@@ -2,6 +2,8 @@
   "item.militarymod.field_repair_kit": "Field Repair Kit",
   "item.militarymod.humvee_spawn": "Humvee Spawn Device",
   "item.militarymod.military_truck_spawn": "M939 Military Cargo Truck",
+  "item.militarymod.military_trailer_spawn": "Military Cargo Trailer",
+  "entity.militarymod.military_trailer": "Military Cargo Trailer",
   "entity.militarymod.military_truck": "M939 Military Cargo Truck",
   "entity.militarymod.humvee": "Humvee",
   "item.militarymod.handgun_ammo": "Handgun Ammunition",
