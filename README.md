@@ -131,5 +131,5 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - M113 and Stryker now have a shared APC transport base with 10 total passenger positions (driver plus up to nine riders), independent of the Humvee's four-seat capacity.
 - APC health is now vehicle-specific: M113 360 condition; Stryker 420 condition. Damage, repair, and saved health use each APC's own maximum.
 - Crouch + empty-hand right-click commands nearby infantry soldiers within 12 blocks to board available troop seats. Repeating the command unloads the soldiers.
-- Both renderers include a roof-mounted arcade turret silhouette as a visual station; active turret firing is not yet implemented.
-- Spawn icons use distinct vanilla item silhouettes for now; bespoke authored icon textures remain a visual polish task.
+- Both renderers include a roof-mounted remote station. A player in the second (gunner) seat can hold G to fire a server-validated arcade burst (12 damage, short cooldown, 38-block maximum range); the weapon is a gameplay abstraction.
+- Added dedicated 32×32 pixel-art inventory icons for both APC spawn items.
