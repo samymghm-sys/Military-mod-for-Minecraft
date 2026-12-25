@@ -45,7 +45,8 @@ public class MilitaryTrailerEntity extends Entity {
                 break;
             }
         }
-        if (truck == null || !truck.isAlive()) {
+        if (truck == null) return; // The truck may simply be outside the currently loaded area.
+        if (!truck.isAlive()) {
             detach();
             return;
         }
