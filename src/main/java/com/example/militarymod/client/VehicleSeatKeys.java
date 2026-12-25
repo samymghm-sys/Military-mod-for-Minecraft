@@ -18,6 +18,7 @@ import org.lwjgl.glfw.GLFW;
 public final class VehicleSeatKeys {
     private static KeyMapping OPEN_SEATS;
     private static KeyMapping GUNNER_FIRE;
+    private static KeyMapping GUNNER_RELOAD;
 
     private VehicleSeatKeys() {}
 
@@ -30,16 +31,19 @@ public final class VehicleSeatKeys {
                 ClientRegistry.registerKeyBinding(OPEN_SEATS);
                 GUNNER_FIRE = new KeyMapping("key.militarymod.gunner_fire", GLFW.GLFW_KEY_G, "key.categories.gameplay");
                 ClientRegistry.registerKeyBinding(GUNNER_FIRE);
+                GUNNER_RELOAD = new KeyMapping("key.militarymod.gunner_reload", GLFW.GLFW_KEY_R, "key.categories.gameplay");
+                ClientRegistry.registerKeyBinding(GUNNER_RELOAD);
             });
         }
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null) return;
+        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null || GUNNER_RELOAD == null) return;
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player != null && minecraft.player.getVehicle() instanceof ApacheEntity helicopter && GUNNER_FIRE.isDown()) {
-            SeatNetwork.fireGunner(helicopter.getId());
+        if (minecraft.player != null && minecraft.player.getVehicle() instanceof ApacheEntity helicopter) {
+            if (GUNNER_FIRE.isDown()) SeatNetwork.fireGunner(helicopter.getId());
+            while (GUNNER_RELOAD.consumeClick()) SeatNetwork.reloadGunner(helicopter.getId());
         }
         while (OPEN_SEATS.consumeClick()) {
             if (minecraft.player == null || minecraft.screen != null) continue;
