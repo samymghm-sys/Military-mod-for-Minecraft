@@ -75,8 +75,9 @@ public final class PartyNetwork {
     private static void handleAction(ServerPlayer player, PartyAction action) {
         String verb = action.action;
         if ("invite".equals(verb)) {
-            if (LEADER_BY_MEMBER.containsKey(player.getUUID())) {
-                message(player, "Leave your current party before inviting someone.");
+            UUID existingParty = LEADER_BY_MEMBER.get(player.getUUID());
+            if (existingParty != null && !existingParty.equals(player.getUUID())) {
+                message(player, "Only the party leader can invite players.");
                 return;
             }
             ServerPlayer target = player.getServer().getPlayerList().getPlayerByName(action.targetName);
