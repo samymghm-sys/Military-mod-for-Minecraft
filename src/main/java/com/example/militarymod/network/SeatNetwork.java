@@ -57,7 +57,8 @@ public final class SeatNetwork {
                 if (msg.seatIndex < 0 || msg.seatIndex >= seatCapacity(vehicle)) return;
 
                 Entity current = player.getVehicle();
-                if (current != null && current != vehicle) return;
+                // Seat changes are only valid for the vehicle the player is already riding.
+                if (current != vehicle || player.distanceToSqr(vehicle) > 64.0D) return;
 
                 // Validate the requested seat before dismounting. A stale client menu
                 // must not eject a player when the target seat has become occupied.
