@@ -1,4 +1,12 @@
 {
+  "item.militarymod.m1_abrams_spawn": "M1 Abrams Main Battle Tank",
+  "item.militarymod.t90_spawn": "T-90 Main Battle Tank",
+  "item.militarymod.leopard_2a6_spawn": "Leopard 2A6 Main Battle Tank",
+  "item.militarymod.challenger_2_spawn": "Challenger 2 Main Battle Tank",
+  "entity.militarymod.m1_abrams": "M1 Abrams",
+  "entity.militarymod.t90": "T-90",
+  "entity.militarymod.leopard_2a6": "Leopard 2A6",
+  "entity.militarymod.challenger_2": "Challenger 2",
   "item.militarymod.field_repair_kit": "Field Repair Kit",
   "item.militarymod.humvee_spawn": "Humvee Spawn Device",
   "item.militarymod.military_truck_spawn": "M939 Military Cargo Truck",
