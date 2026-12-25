@@ -8,6 +8,7 @@ import com.example.militarymod.item.ApacheSpawnItem;
 import com.example.militarymod.item.BlackHawkSpawnItem;
 import com.example.militarymod.item.ChinookSpawnItem;
 import com.example.militarymod.item.LittleBirdSpawnItem;
+import com.example.militarymod.item.TankSpawnItem;
 import com.example.militarymod.weapon.WeaponItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -27,6 +28,11 @@ public final class ModItems {
     public static final RegistryObject<Item> BLACK_HAWK_SPAWN = ITEMS.register("black_hawk_spawn", () -> new BlackHawkSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> CHINOOK_SPAWN = ITEMS.register("chinook_spawn", () -> new ChinookSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> LITTLE_BIRD_SPAWN = ITEMS.register("little_bird_spawn", () -> new LittleBirdSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
+
+    public static final RegistryObject<Item> M1_ABRAMS_SPAWN = ITEMS.register("m1_abrams_spawn", () -> new TankSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.M1_ABRAMS));
+    public static final RegistryObject<Item> T90_SPAWN = ITEMS.register("t90_spawn", () -> new TankSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.T90));
+    public static final RegistryObject<Item> LEOPARD_2A6_SPAWN = ITEMS.register("leopard_2a6_spawn", () -> new TankSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.LEOPARD));
+    public static final RegistryObject<Item> CHALLENGER_2_SPAWN = ITEMS.register("challenger_2_spawn", () -> new TankSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.CHALLENGER));
 
     public static final RegistryObject<Item> HANDGUN_AMMO = register("handgun_ammo", 64);
     public static final RegistryObject<Item> RIFLE_AMMO = register("rifle_ammo", 64);
