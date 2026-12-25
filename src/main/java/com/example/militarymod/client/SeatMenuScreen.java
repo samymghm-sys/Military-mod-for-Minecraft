@@ -5,7 +5,7 @@ import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
 import net.minecraft.client.gui.screens.Screen;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.client.gui.components.Button;
@@ -15,7 +15,7 @@ public class SeatMenuScreen extends Screen {
     private final Player player;
 
     public SeatMenuScreen(Entity vehicle, Player player) {
-        super(Component.literal("Vehicle seats"));
+        super(new TextComponent("Vehicle seats"));
         this.vehicle = vehicle;
         this.player = player;
     }
@@ -50,7 +50,7 @@ public class SeatMenuScreen extends Screen {
             boolean ownSeat = player.getVehicle() == vehicle
                     && player.getPersistentData().getInt("militarymod_seat") == i;
             String status = ownSeat ? " (YOU)" : occupied ? " (OCCUPIED)" : " (FREE)";
-            Button button = Button.builder(Component.literal(seatName(i) + status), b -> {
+            Button button = Button.builder(new TextComponent(seatName(i) + status), b -> {
                 if (!ownSeat && !occupied) SeatNetwork.selectSeat(vehicle.getId(), seat);
                 onClose();
             }).bounds(this.width / 2 - 105, top + i * 26, 210, 20).build();
