@@ -15,7 +15,8 @@ import net.minecraft.client.gui.screens.MenuScreens;
 public final class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.SOLDIER.get(), SoldierRenderer::new);\n        event.registerEntityRenderer(ModEntities.DSHK_TURRET.get(), DshKEmplacementRenderer::new);
+        event.registerEntityRenderer(ModEntities.SOLDIER.get(), SoldierRenderer::new);
+        event.registerEntityRenderer(ModEntities.DSHK_TURRET.get(), DshKEmplacementRenderer::new);
         event.registerEntityRenderer(ModEntities.M113.get(), c -> new APCRenderer<>(c, true));
         event.registerEntityRenderer(ModEntities.STRYKER.get(), c -> new APCRenderer<>(c, false));
         event.registerEntityRenderer(ModEntities.HUMVEE.get(), HumveeRenderer::new);
