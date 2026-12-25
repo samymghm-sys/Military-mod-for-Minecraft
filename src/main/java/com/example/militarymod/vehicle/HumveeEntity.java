@@ -16,6 +16,10 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -36,6 +40,10 @@ public class HumveeEntity extends Entity {
         if (!level.isClientSide) {
             float speed = (float)getDeltaMovement().horizontalDistance();
             entityData.set(WHEEL_ANGLE, (entityData.get(WHEEL_ANGLE) + speed * 95.0F) % 360.0F);
+            if (getVehicleHealth() < MAX_HEALTH * 0.4F && tickCount % 10 == 0 && level instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 1.05, getZ() - 0.55,
+                        2, 0.18, 0.08, 0.18, 0.005);
+            }
         }
         if (isVehicle() && getControllingPassenger() instanceof Player driver) {
             if (!level.isClientSide && tickCount % 20 == 0) {
@@ -79,6 +87,10 @@ public class HumveeEntity extends Entity {
         if (level.isClientSide || isInvulnerableTo(source) || amount <= 0.0F) return false;
         setVehicleHealth(getVehicleHealth() - amount);
         if (getVehicleHealth() <= 0.0F) {
+            if (level instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 0.7, getZ(), 1, 0, 0, 0, 0);
+                level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.1F, 0.85F);
+            }
             discard();
         } else if (getControllingPassenger() instanceof Player driver) {
             driver.displayClientMessage(new TextComponent("HUMVEE CONDITION: " + (int)getVehicleHealth() + "/" + (int)MAX_HEALTH), true);
