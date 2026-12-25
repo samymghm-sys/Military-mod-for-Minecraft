@@ -52,8 +52,8 @@ public class SoldierEntity extends PathfinderMob {
     @Override public void tick() {
         super.tick();
         if(!level.isClientSide && tickCount%30==0 && !isPassenger() && !getPersistentData().getBoolean("militarymod_hold_position")) {
-            DshKEmplacementEntity station=level.getEntitiesOfClass(DshKEmplacementEntity.class,getBoundingBox().inflate(7.0D),e->e.isAlive() && e.getPassengers().isEmpty()).stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
-            if(station!=null && distanceToSqr(station)<49.0D) { getNavigation().stop(); startRiding(station,true); }
+            DshKEmplacementEntity station=level.getEntitiesOfClass(DshKEmplacementEntity.class,getBoundingBox().inflate(10.0D),e->e.isAlive() && e.getPassengers().isEmpty()).stream().min(java.util.Comparator.comparingDouble(this::horizontalDistanceToSqr)).orElse(null);
+            if(station!=null && horizontalDistanceToSqr(station)<36.0D) { getNavigation().stop(); startRiding(station,true); }
         }
         if(!level.isClientSide && isRagdolling()) {
             int ticks=entityData.get(KNOCKDOWN_TICKS)-1; entityData.set(KNOCKDOWN_TICKS,Math.max(0,ticks));

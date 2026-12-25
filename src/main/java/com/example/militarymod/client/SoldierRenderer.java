@@ -19,6 +19,20 @@ public class SoldierRenderer extends MobRenderer<SoldierEntity, HumanoidModel<So
     }
 
     @Override
+    public void render(SoldierEntity entity, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (entity.isRagdolling()) {
+            pose.pushPose();
+            pose.translate(0.0D, 0.55D, 0.0D);
+            pose.mulPose(Vector3f.ZP.rotationDegrees(82.0F));
+            pose.translate(0.0D, -0.55D, 0.0D);
+            super.render(entity, yaw, partialTick, pose, buffers, light);
+            pose.popPose();
+        } else {
+            super.render(entity, yaw, partialTick, pose, buffers, light);
+        }
+    }
+
+    @Override
     public ResourceLocation getTextureLocation(SoldierEntity entity) {
         return TEXTURE;
     }
