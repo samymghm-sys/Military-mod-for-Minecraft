@@ -2,6 +2,8 @@ package com.example.militarymod.registry;
 
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.item.SoldierSpawnItem;
+import com.example.militarymod.item.TacticalArmorItem;
+import net.minecraft.world.entity.EquipmentSlot;
 import com.example.militarymod.item.HumveeSpawnItem;
 import com.example.militarymod.item.MilitaryTruckSpawnItem;
 import com.example.militarymod.item.MilitaryTrailerSpawnItem;
@@ -20,6 +22,11 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
     private static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MilitaryMod.MOD_ID);
+
+    public static final RegistryObject<Item> TACTICAL_HELMET = ITEMS.register("tactical_helmet", () -> new TacticalArmorItem(EquipmentSlot.HEAD, new Item.Properties().tab(ModTabs.MILITARY)));
+    public static final RegistryObject<Item> TACTICAL_CHESTPLATE = ITEMS.register("tactical_chestplate", () -> new TacticalArmorItem(EquipmentSlot.CHEST, new Item.Properties().tab(ModTabs.MILITARY)));
+    public static final RegistryObject<Item> TACTICAL_LEGGINGS = ITEMS.register("tactical_leggings", () -> new TacticalArmorItem(EquipmentSlot.LEGS, new Item.Properties().tab(ModTabs.MILITARY)));
+    public static final RegistryObject<Item> TACTICAL_BOOTS = ITEMS.register("tactical_boots", () -> new TacticalArmorItem(EquipmentSlot.FEET, new Item.Properties().tab(ModTabs.MILITARY)));
 
     public static final RegistryObject<Item> SOLDIER_SPAWN = ITEMS.register("soldier_spawn", () -> new SoldierSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> FIELD_REPAIR_KIT = register("field_repair_kit", 16);
