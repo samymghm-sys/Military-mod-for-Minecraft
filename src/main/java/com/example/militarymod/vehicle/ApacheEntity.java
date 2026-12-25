@@ -30,6 +30,14 @@ public class ApacheEntity extends Entity {
     private static final EntityDataAccessor<String> SEAT_1 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SEAT_UUID_0 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SEAT_UUID_1 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_2 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_3 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_4 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_5 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_2 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_3 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_4 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_5 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     public static final float MAX_HEALTH = 260.0F;
 
     public ApacheEntity(EntityType<? extends ApacheEntity> type, Level level) { super(type, level); }
@@ -41,6 +49,10 @@ public class ApacheEntity extends Entity {
         entityData.define(SEAT_0, ""); entityData.define(SEAT_1, "");
         entityData.define(SEAT_UUID_0, "");
         entityData.define(SEAT_UUID_1, "");
+        entityData.define(SEAT_2, ""); entityData.define(SEAT_3, "");
+        entityData.define(SEAT_4, ""); entityData.define(SEAT_5, "");
+        entityData.define(SEAT_UUID_2, ""); entityData.define(SEAT_UUID_3, "");
+        entityData.define(SEAT_UUID_4, ""); entityData.define(SEAT_UUID_5, "");
     }
     /** Resolves seat identity on both sides; player persistent NBT is server-only. */
     private int getSeatIndex(Entity passenger) {
@@ -50,25 +62,46 @@ public class ApacheEntity extends Entity {
         String uuid = passenger.getUUID().toString();
         if (uuid.equals(entityData.get(SEAT_UUID_0))) return 0;
         if (uuid.equals(entityData.get(SEAT_UUID_1))) return 1;
+        if (uuid.equals(entityData.get(SEAT_UUID_2))) return 2;
+        if (uuid.equals(entityData.get(SEAT_UUID_3))) return 3;
+        if (uuid.equals(entityData.get(SEAT_UUID_4))) return 4;
+        if (uuid.equals(entityData.get(SEAT_UUID_5))) return 5;
         return passenger.getPersistentData().getInt("militarymod_seat");
     }
 
     public float getVehicleHealth() { return entityData.get(HEALTH); }
+    public int getSeatCapacity() { return 2; }
+    public String getSeatRoleName(int seat) {
+        if (seat == 0) return "Pilot";
+        if (seat == 1) return "Co-pilot / Gunner";
+        return "Passenger " + (seat - 1);
+    }
     public String getSeatOccupantName(int seat) {
-        return seat == 0 ? entityData.get(SEAT_0) : seat == 1 ? entityData.get(SEAT_1) : "";
+        switch (seat) {
+            case 0: return entityData.get(SEAT_0); case 1: return entityData.get(SEAT_1);
+            case 2: return entityData.get(SEAT_2); case 3: return entityData.get(SEAT_3);
+            case 4: return entityData.get(SEAT_4); case 5: return entityData.get(SEAT_5);
+            default: return "";
+        }
     }
     private void syncSeatOccupants() {
-        String first = "", second = "";
-        String firstUuid = "", secondUuid = "";
+        String[] names = new String[6], uuids = new String[6];
+        java.util.Arrays.fill(names, ""); java.util.Arrays.fill(uuids, "");
         for (Entity passenger : getPassengers()) {
             int seat = passenger.getPersistentData().getInt("militarymod_seat");
-            if (seat == 0) { first = passenger.getName().getString(); firstUuid = passenger.getUUID().toString(); }
-            else if (seat == 1) { second = passenger.getName().getString(); secondUuid = passenger.getUUID().toString(); }
+            if (seat >= 0 && seat < getSeatCapacity()) {
+                names[seat] = passenger.getName().getString();
+                uuids[seat] = passenger.getUUID().toString();
+            }
         }
-        if (!entityData.get(SEAT_0).equals(first)) entityData.set(SEAT_0, first);
-        if (!entityData.get(SEAT_1).equals(second)) entityData.set(SEAT_1, second);
-        if (!entityData.get(SEAT_UUID_0).equals(firstUuid)) entityData.set(SEAT_UUID_0, firstUuid);
-        if (!entityData.get(SEAT_UUID_1).equals(secondUuid)) entityData.set(SEAT_UUID_1, secondUuid);
+        String[] currentNames = {entityData.get(SEAT_0), entityData.get(SEAT_1), entityData.get(SEAT_2), entityData.get(SEAT_3), entityData.get(SEAT_4), entityData.get(SEAT_5)};
+        String[] currentUuids = {entityData.get(SEAT_UUID_0), entityData.get(SEAT_UUID_1), entityData.get(SEAT_UUID_2), entityData.get(SEAT_UUID_3), entityData.get(SEAT_UUID_4), entityData.get(SEAT_UUID_5)};
+        EntityDataAccessor<String>[] nameKeys = new EntityDataAccessor[]{SEAT_0, SEAT_1, SEAT_2, SEAT_3, SEAT_4, SEAT_5};
+        EntityDataAccessor<String>[] uuidKeys = new EntityDataAccessor[]{SEAT_UUID_0, SEAT_UUID_1, SEAT_UUID_2, SEAT_UUID_3, SEAT_UUID_4, SEAT_UUID_5};
+        for (int i = 0; i < 6; i++) {
+            if (!currentNames[i].equals(names[i])) entityData.set(nameKeys[i], names[i]);
+            if (!currentUuids[i].equals(uuids[i])) entityData.set(uuidKeys[i], uuids[i]);
+        }
     }
     public float getRotorAngle(float partial) { return entityData.get(ROTOR) + partial * entityData.get(ROTOR_SPEED); }
     public float getRotorSpeed() { return entityData.get(ROTOR_SPEED); }
@@ -128,7 +161,7 @@ public class ApacheEntity extends Entity {
     }
 
     @Override public InteractionResult interact(Player player, InteractionHand hand) {
-        if (!level.isClientSide && !player.isCrouching() && getPassengers().size() < 2) {
+        if (!level.isClientSide && !player.isCrouching() && getPassengers().size() < getSeatCapacity()) {
             int seat = firstFreeSeat();
             if (seat >= 0) {
                 player.getPersistentData().putInt("militarymod_seat", seat);
@@ -142,7 +175,7 @@ public class ApacheEntity extends Entity {
     @Override public Packet<?> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
     @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < 2; }
     private int firstFreeSeat() {
-        for (int seat = 0; seat < 2; seat++) {
+        for (int seat = 0; seat < getSeatCapacity(); seat++) {
             boolean occupied = false;
             for (Entity passenger : getPassengers()) {
                 if (passenger.getPersistentData().getInt("militarymod_seat") == seat) occupied = true;
@@ -162,9 +195,9 @@ public class ApacheEntity extends Entity {
     @Override public double getPassengersRidingOffset() { return 0.05; }
     @Override public void positionRider(Entity passenger) {
         if (!hasPassenger(passenger)) return;
-        int seat = Math.max(0, Math.min(1, getSeatIndex(passenger)));
-        double localX = seat == 0 ? -0.22 : 0.22;
-        double localZ = -0.18;
+        int seat = Math.max(0, Math.min(getSeatCapacity() - 1, getSeatIndex(passenger)));
+        double localX = seat == 0 ? -0.22 : seat == 1 ? 0.22 : (seat % 2 == 0 ? -0.52 : 0.52);
+        double localZ = seat < 2 ? -0.18 : 0.45 + (seat - 2) * 0.42;
         double yaw = Math.toRadians(getYRot());
         double x = localX * Math.cos(yaw) - localZ * Math.sin(yaw);
         double z = localX * Math.sin(yaw) + localZ * Math.cos(yaw);
