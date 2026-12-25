@@ -22,6 +22,8 @@ import net.minecraftforge.network.NetworkHooks;
 public class HumveeEntity extends Entity {
     private static final EntityDataAccessor<Float> HEALTH =
             SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> WHEEL_ANGLE =
+            SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.FLOAT);
     public static final float MAX_HEALTH = 160.0F;
 
     public HumveeEntity(EntityType<? extends HumveeEntity> type, Level level) {
@@ -31,6 +33,10 @@ public class HumveeEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (!level.isClientSide) {
+            float speed = (float)getDeltaMovement().horizontalDistance();
+            entityData.set(WHEEL_ANGLE, (entityData.get(WHEEL_ANGLE) + speed * 95.0F) % 360.0F);
+        }
         if (isVehicle() && getControllingPassenger() instanceof Player driver) {
             if (!level.isClientSide && tickCount % 20 == 0) {
                 driver.displayClientMessage(new TextComponent("HUMVEE | CONDITION " + (int)getVehicleHealth()
@@ -55,7 +61,10 @@ public class HumveeEntity extends Entity {
     @Override
     protected void defineSynchedData() {
         entityData.define(HEALTH, MAX_HEALTH);
+        entityData.define(WHEEL_ANGLE, 0.0F);
     }
+
+    public float getWheelAngle(float partialTick) { return entityData.get(WHEEL_ANGLE); }
 
     public float getVehicleHealth() {
         return entityData.get(HEALTH);
