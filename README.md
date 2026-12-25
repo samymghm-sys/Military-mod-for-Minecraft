@@ -63,16 +63,15 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 ## Ground truck platform
 
 - Added the first M939-style military cargo truck entity and spawn item.
-- Uses the existing server-authoritative ground driving, four-seat passenger, vehicle health, repair-kit, and wheel animation systems.
+- Reuses the existing server-authoritative ground driving, four-seat passenger, vehicle health, repair-kit, and wheel animation systems.
 - Includes a dedicated low-poly renderer with an extended cargo bed, sideboards, rear gate, and canvas cover.
 - Spawn item: `military_truck_spawn`.
-- This is the first truck prototype; specialized cargo inventory, load/unload interactions, and additional truck variants are planned follow-up work.
 
-
-### Truck cargo storage
+### Truck cargo inventory
 
 - The M939 cargo truck has 27 persistent cargo slots.
-- Crouch + right-click while holding an item to store as much of that stack as fits.
-- Crouch + right-click with an empty hand to withdraw the first stored stack.
-- Items are saved in the truck entity's NBT and remain after saving/reloading the world.
-- If the player's inventory is full during withdrawal, the item is dropped beside the truck.
+- Crouch + right-click opens a dedicated 27-slot cargo screen.
+- Supports normal item pickup/placement and shift-click transfers between the truck and player inventory.
+- Cargo is stored in the truck entity's NBT and persists across world saves and reloads.
+- The menu closes when the player moves more than 8 blocks from the truck or the truck is removed.
+- Field Repair Kit interactions still repair the truck instead of opening the cargo screen.
