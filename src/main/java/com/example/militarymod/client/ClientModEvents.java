@@ -16,6 +16,8 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.SOLDIER.get(), SoldierRenderer::new);
+        event.registerEntityRenderer(ModEntities.M113.get(), c -> new APCRenderer<>(c, true));
+        event.registerEntityRenderer(ModEntities.STRYKER.get(), c -> new APCRenderer<>(c, false));
         event.registerEntityRenderer(ModEntities.HUMVEE.get(), HumveeRenderer::new);
         event.registerEntityRenderer(ModEntities.MILITARY_TRUCK.get(), MilitaryTruckRenderer::new);
         event.registerEntityRenderer(ModEntities.MILITARY_TRAILER.get(), MilitaryTrailerRenderer::new);
