@@ -65,5 +65,6 @@
   "item.militarymod.soldier_dog_tags": "Soldier Dog Tags",
   "item.militarymod.watchtower_kit": "Armored Watchtower Deployment Kit",
   "item.militarymod.bunker_kit": "Field Bunker Deployment Kit",
-  "item.militarymod.checkpoint_kit": "Military Checkpoint Deployment Kit"
+  "item.militarymod.checkpoint_kit": "Military Checkpoint Deployment Kit",
+  "entity.militarymod.dshk_turret": "Heavy Machine-Gun Emplacement"
 }

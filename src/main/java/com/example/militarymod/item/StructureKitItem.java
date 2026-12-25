@@ -1,6 +1,6 @@
 package com.example.militarymod.item;
 
-import net.minecraft.core.BlockPos;
+import com.example.militarymod.registry.ModEntities;\nimport net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -35,7 +35,7 @@ public class StructureKitItem extends Item {
                 player.displayClientMessage(new net.minecraft.network.chat.TextComponent("NOT ENOUGH CLEAR SPACE FOR THIS STRUCTURE"), true);
                 return InteractionResultHolder.fail(stack);
             }
-            if (structure == Structure.WATCHTOWER) buildWatchtower(level, origin, facing);
+            if (structure == Structure.WATCHTOWER) {\n                buildWatchtower(level, origin, facing);\n                var turret=ModEntities.DSHK_TURRET.get().create(level);\n                if(turret!=null) { turret.moveTo(origin.getX()+0.5D,origin.getY()+7.0D,origin.getZ()+0.5D,player.getYRot(),0.0F); level.addFreshEntity(turret); }\n            }
             else if (structure == Structure.BUNKER) buildBunker(level, origin, facing);
             else buildCheckpoint(level, origin, facing);
             if (!player.getAbilities().instabuild) stack.shrink(1);

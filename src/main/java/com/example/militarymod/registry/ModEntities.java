@@ -14,7 +14,7 @@ import com.example.militarymod.vehicle.LittleBirdEntity;
 import com.example.militarymod.vehicle.AbramsTankEntity;
 import com.example.militarymod.vehicle.T90TankEntity;
 import com.example.militarymod.vehicle.LeopardTankEntity;
-import com.example.militarymod.vehicle.ChallengerTankEntity;
+import com.example.militarymod.vehicle.ChallengerTankEntity;\nimport com.example.militarymod.vehicle.DshKEmplacementEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -74,6 +74,10 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<LeopardTankEntity>> LEOPARD = ENTITIES.register("leopard_2a6",
             () -> EntityType.Builder.<LeopardTankEntity>of(LeopardTankEntity::new, MobCategory.MISC)
                     .sized(3.0F, 2.4F).clientTrackingRange(12).updateInterval(2).build("militarymod:leopard_2a6"));
+    public static final RegistryObject<EntityType<DshKEmplacementEntity>> DSHK_TURRET = ENTITIES.register("dshk_turret",
+            () -> EntityType.Builder.<DshKEmplacementEntity>of(DshKEmplacementEntity::new, MobCategory.MISC)
+                    .sized(0.9F, 1.5F).clientTrackingRange(10).updateInterval(1).build("militarymod:dshk_turret"));
+
     public static final RegistryObject<EntityType<ChallengerTankEntity>> CHALLENGER = ENTITIES.register("challenger_2",
             () -> EntityType.Builder.<ChallengerTankEntity>of(ChallengerTankEntity::new, MobCategory.MISC)
                     .sized(3.0F, 2.4F).clientTrackingRange(12).updateInterval(2).build("militarymod:challenger_2"));
