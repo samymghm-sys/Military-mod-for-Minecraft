@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class SoldierRenderer extends MobRenderer<SoldierEntity, HumanoidModel<SoldierEntity>> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("minecraft", "textures/entity/zombie/zombie.png");
+            new ResourceLocation("militarymod", "textures/entity/soldier.png");
 
     public SoldierRenderer(EntityRendererProvider.Context context) {
         super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.5F);
