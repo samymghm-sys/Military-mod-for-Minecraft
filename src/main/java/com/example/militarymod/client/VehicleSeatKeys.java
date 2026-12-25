@@ -3,6 +3,8 @@ package com.example.militarymod.client;
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
+import com.example.militarymod.vehicle.TankEntity;
+import com.example.militarymod.network.TankNetwork;
 import com.example.militarymod.network.SeatNetwork;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -19,6 +21,7 @@ public final class VehicleSeatKeys {
     private static KeyMapping OPEN_SEATS;
     private static KeyMapping GUNNER_FIRE;
     private static KeyMapping GUNNER_RELOAD;
+    private static KeyMapping TANK_FIRE;
 
     private VehicleSeatKeys() {}
 
@@ -32,16 +35,16 @@ public final class VehicleSeatKeys {
                 GUNNER_FIRE = new KeyMapping("key.militarymod.gunner_fire", GLFW.GLFW_KEY_G, "key.categories.gameplay");
                 ClientRegistry.registerKeyBinding(GUNNER_FIRE);
                 GUNNER_RELOAD = new KeyMapping("key.militarymod.gunner_reload", GLFW.GLFW_KEY_R, "key.categories.gameplay");
-                ClientRegistry.registerKeyBinding(GUNNER_RELOAD);
+                ClientRegistry.registerKeyBinding(GUNNER_RELOAD);\n                TANK_FIRE = new KeyMapping("key.militarymod.tank_fire", GLFW.GLFW_KEY_G, "key.categories.gameplay");\n                ClientRegistry.registerKeyBinding(TANK_FIRE);
             });
         }
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null || GUNNER_RELOAD == null) return;
+        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null || GUNNER_RELOAD == null || TANK_FIRE == null) return;
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player != null && minecraft.player.getVehicle() instanceof ApacheEntity helicopter) {
+        if (minecraft.player != null && minecraft.player.getVehicle() instanceof TankEntity tank) {\n            float turretYaw = net.minecraft.util.Mth.wrapDegrees(minecraft.player.getYRot() - tank.getYRot());\n            TankNetwork.aim(tank.getId(), turretYaw, minecraft.player.getXRot());\n            while (TANK_FIRE.consumeClick()) TankNetwork.fire(tank.getId());\n        }\n        if (minecraft.player != null && minecraft.player.getVehicle() instanceof ApacheEntity helicopter) {
             if (GUNNER_FIRE.isDown()) SeatNetwork.fireGunner(helicopter.getId());
             while (GUNNER_RELOAD.consumeClick()) SeatNetwork.reloadGunner(helicopter.getId());
         }
