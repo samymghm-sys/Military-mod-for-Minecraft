@@ -106,3 +106,12 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - The soldier is registered as a creature entity and uses a temporary vanilla humanoid texture/model placeholder.
 - Spawn soldiers with the Infantry Soldier item from the Military creative tab.
 - This is the first infantry prototype; team/faction logic, equipment, combat roles, and custom soldier visuals are planned as later steps.
+
+
+## Aegis tactical armor set
+
+- Added a complete four-piece wearable armor set: Aegis Tactical Helmet, Reinforced Combat Vest, Armored Combat Pants, and Tactical Boots.
+- Includes custom pixel-art armor-layer textures with layered olive plates, dark tactical fabric, metallic trim, visor accents, reinforced knee/shin guards, and small amber details.
+- Each piece has its own custom inventory icon and can be equipped in the normal Minecraft armor slots.
+- Set stats: 20 total armor points, 2.5 toughness, 0.08 knockback resistance, and enhanced durability. Pieces can be repaired with iron ingots and support vanilla enchantments and armor trims.
+- The custom texture pass is an initial 64x32 pixel-art atlas; in-game fit and UV alignment still need visual testing.
