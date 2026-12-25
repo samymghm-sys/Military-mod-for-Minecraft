@@ -173,7 +173,7 @@ public class ApacheEntity extends Entity {
     @Override protected void readAdditionalSaveData(CompoundTag tag) { if(tag.contains("ApacheHealth")) setHealth(tag.getFloat("ApacheHealth")); }
     @Override protected void addAdditionalSaveData(CompoundTag tag) { tag.putFloat("ApacheHealth", getVehicleHealth()); }
     @Override public Packet<?> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
-    @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < 2; }
+    @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < getSeatCapacity(); }
     private int firstFreeSeat() {
         for (int seat = 0; seat < getSeatCapacity(); seat++) {
             boolean occupied = false;
