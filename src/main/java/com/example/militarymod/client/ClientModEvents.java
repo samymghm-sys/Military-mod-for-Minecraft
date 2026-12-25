@@ -2,6 +2,7 @@ package com.example.militarymod.client;
 
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.registry.ModEntities;
+import com.example.militarymod.registry.ModMenus;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
