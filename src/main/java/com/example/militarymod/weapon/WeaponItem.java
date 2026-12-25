@@ -199,7 +199,22 @@ public class WeaponItem extends Item {
     private void fire(Level level, Player player) {
         Vec3 start = player.getEyePosition();
         Vec3 direction = player.getLookAngle().normalize();
-        Vec3 end = start.add(direction.scale(range));
+        if (ammoKind == AmmoKind.SHOTGUN) {
+            // Seven compact arcade pellets give the shotgun a short-range spread pattern.
+            for (int pellet = 0; pellet < 7; pellet++) {
+                Vec3 spread = direction.add(
+                        (level.random.nextDouble() - 0.5D) * 0.14D,
+                        (level.random.nextDouble() - 0.5D) * 0.14D,
+                        (level.random.nextDouble() - 0.5D) * 0.14D).normalize();
+                fireRay(level, player, start, spread, range, damage / 6.0F);
+            }
+            return;
+        }
+        fireRay(level, player, start, direction, range, damage);
+    }
+
+    private void fireRay(Level level, Player player, Vec3 start, Vec3 direction, double shotRange, float shotDamage) {
+        Vec3 end = start.add(direction.scale(shotRange));
         BlockHitResult blockHit = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, player));
         Vec3 rayEnd = blockHit.getType() == HitResult.Type.MISS ? end : blockHit.getLocation();
@@ -217,12 +232,12 @@ public class WeaponItem extends Item {
                 .min(Comparator.comparingDouble(entity -> entity.distanceToSqr(player)))
                 .orElse(null);
         if (target != null) {
-            boolean damaged = target.hurt(net.minecraft.world.damagesource.DamageSource.playerAttack(player), damage);
+            boolean damaged = target.hurt(net.minecraft.world.damagesource.DamageSource.playerAttack(player), shotDamage);
             if (damaged && level instanceof ServerLevel server) {
                 Vec3 impact = target.getBoundingBox().getCenter();
-                server.sendParticles(ParticleTypes.CRIT, impact.x, impact.y, impact.z, 7,
+                server.sendParticles(ParticleTypes.CRIT, impact.x, impact.y, impact.z, 3,
                         0.12, 0.12, 0.12, 0.04);
-                server.sendParticles(ParticleTypes.SMOKE, impact.x, impact.y, impact.z, 2,
+                server.sendParticles(ParticleTypes.SMOKE, impact.x, impact.y, impact.z, 1,
                         0.04, 0.04, 0.04, 0.01);
             }
         }
