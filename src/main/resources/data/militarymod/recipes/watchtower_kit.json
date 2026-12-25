@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ILI",
+    "LCL",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "minecraft:stripped_spruce_log"
+    },
+    "C": {
+      "item": "minecraft:spyglass"
+    }
+  },
+  "result": {
+    "item": "militarymod:watchtower_kit",
+    "count": 1
+  }
+}

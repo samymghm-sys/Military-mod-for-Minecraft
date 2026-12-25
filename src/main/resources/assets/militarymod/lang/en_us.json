@@ -62,5 +62,8 @@
   "item.militarymod.canned_meal": "Canned Combat Meal",
   "item.militarymod.field_radio": "Tactical Field Radio",
   "item.militarymod.tactical_binoculars": "Tactical Binoculars",
-  "item.militarymod.soldier_dog_tags": "Soldier Dog Tags"
+  "item.militarymod.soldier_dog_tags": "Soldier Dog Tags",
+  "item.militarymod.watchtower_kit": "Armored Watchtower Deployment Kit",
+  "item.militarymod.bunker_kit": "Field Bunker Deployment Kit",
+  "item.militarymod.checkpoint_kit": "Military Checkpoint Deployment Kit"
 }

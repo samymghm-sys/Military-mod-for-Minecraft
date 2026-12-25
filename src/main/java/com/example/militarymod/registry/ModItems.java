@@ -6,7 +6,7 @@ import com.example.militarymod.item.APCSpawnItem;
 import com.example.militarymod.item.TacticalArmorItem;
 import com.example.militarymod.item.MedicalSupplyItem;
 import com.example.militarymod.item.FieldRadioItem;
-import com.example.militarymod.item.TacticalBinocularsItem;
+import com.example.militarymod.item.TacticalBinocularsItem;\nimport com.example.militarymod.item.StructureKitItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.food.FoodProperties;
 import com.example.militarymod.item.HumveeSpawnItem;
@@ -43,6 +43,9 @@ public final class ModItems {
     public static final RegistryObject<Item> FIELD_RADIO = ITEMS.register("field_radio", () -> new FieldRadioItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> TACTICAL_BINOCULARS = ITEMS.register("tactical_binoculars", () -> new TacticalBinocularsItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> SOLDIER_DOG_TAGS = register("soldier_dog_tags", 1);
+    public static final RegistryObject<Item> WATCHTOWER_KIT = ITEMS.register("watchtower_kit", () -> new StructureKitItem(new Item.Properties().tab(ModTabs.MILITARY), StructureKitItem.Structure.WATCHTOWER));
+    public static final RegistryObject<Item> BUNKER_KIT = ITEMS.register("bunker_kit", () -> new StructureKitItem(new Item.Properties().tab(ModTabs.MILITARY), StructureKitItem.Structure.BUNKER));
+    public static final RegistryObject<Item> CHECKPOINT_KIT = ITEMS.register("checkpoint_kit", () -> new StructureKitItem(new Item.Properties().tab(ModTabs.MILITARY), StructureKitItem.Structure.CHECKPOINT));
     public static final RegistryObject<Item> MILITARY_TRAILER_SPAWN = ITEMS.register("military_trailer_spawn", () -> new MilitaryTrailerSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> MILITARY_TRUCK_SPAWN = ITEMS.register("military_truck_spawn", () -> new MilitaryTruckSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> M113_APC_SPAWN = ITEMS.register("m113_apc_spawn", () -> new APCSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.M113));
