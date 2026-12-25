@@ -75,3 +75,12 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - Cargo is stored in the truck entity's NBT and persists across world saves and reloads.
 - The menu closes when the player moves more than 8 blocks from the truck or the truck is removed.
 - Field Repair Kit interactions still repair the truck instead of opening the cargo screen.
+
+### Towable military cargo trailer
+
+- Added a separate military cargo trailer entity and spawn item.
+- Right-click the trailer while an M939 truck is nearby to attach it.
+- Crouch + right-click the trailer to detach it.
+- The trailer follows the truck behind its rear hitch and saves its towing relationship.
+- Trailer model is a low-poly flatbed with sideboards and two wheels.
+- The trailer is currently a towable visual/transport prototype; a separate trailer cargo inventory is a later step.
