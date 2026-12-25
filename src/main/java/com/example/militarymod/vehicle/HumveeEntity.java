@@ -28,6 +28,10 @@ public class HumveeEntity extends Entity {
             SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> WHEEL_ANGLE =
             SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<String> SEAT_0 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_1 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_2 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_3 = SynchedEntityData.defineId(HumveeEntity.class, EntityDataSerializers.STRING);
     public static final float MAX_HEALTH = 160.0F;
 
     public HumveeEntity(EntityType<? extends HumveeEntity> type, Level level) {
@@ -39,6 +43,7 @@ public class HumveeEntity extends Entity {
         super.tick();
         if (!level.isClientSide) {
             float speed = (float)getDeltaMovement().horizontalDistance();
+            syncSeatOccupants();
             entityData.set(WHEEL_ANGLE, (entityData.get(WHEEL_ANGLE) + speed * 95.0F) % 360.0F);
             if (getVehicleHealth() < MAX_HEALTH * 0.4F && tickCount % 10 == 0 && level instanceof ServerLevel server) {
                 server.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 1.05, getZ() - 0.55,
@@ -70,9 +75,33 @@ public class HumveeEntity extends Entity {
     protected void defineSynchedData() {
         entityData.define(HEALTH, MAX_HEALTH);
         entityData.define(WHEEL_ANGLE, 0.0F);
+        entityData.define(SEAT_0, ""); entityData.define(SEAT_1, "");
+        entityData.define(SEAT_2, ""); entityData.define(SEAT_3, "");
     }
 
     public float getWheelAngle(float partialTick) { return entityData.get(WHEEL_ANGLE); }
+
+    public String getSeatOccupantName(int seat) {
+        switch (seat) {
+            case 0: return entityData.get(SEAT_0);
+            case 1: return entityData.get(SEAT_1);
+            case 2: return entityData.get(SEAT_2);
+            case 3: return entityData.get(SEAT_3);
+            default: return "";
+        }
+    }
+
+    private void syncSeatOccupants() {
+        String[] names = {"", "", "", ""};
+        for (Entity passenger : getPassengers()) {
+            int seat = passenger.getPersistentData().getInt("militarymod_seat");
+            if (seat >= 0 && seat < names.length) names[seat] = passenger.getName().getString();
+        }
+        if (!entityData.get(SEAT_0).equals(names[0])) entityData.set(SEAT_0, names[0]);
+        if (!entityData.get(SEAT_1).equals(names[1])) entityData.set(SEAT_1, names[1]);
+        if (!entityData.get(SEAT_2).equals(names[2])) entityData.set(SEAT_2, names[2]);
+        if (!entityData.get(SEAT_3).equals(names[3])) entityData.set(SEAT_3, names[3]);
+    }
 
     public float getVehicleHealth() {
         return entityData.get(HEALTH);
