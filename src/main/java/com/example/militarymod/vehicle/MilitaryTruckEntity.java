@@ -67,7 +67,9 @@ public class MilitaryTruckEntity extends HumveeEntity {
         for (int i = 0; i < cargo.size() && remaining > 0; i++) {
             if (cargo.get(i).isEmpty()) {
                 int moved = Math.min(source.getMaxStackSize(), remaining);
-                cargo.set(i, source.copyWithCount(moved));
+                ItemStack stored = source.copy();
+                stored.setCount(moved);
+                cargo.set(i, stored);
                 remaining -= moved;
             }
         }
