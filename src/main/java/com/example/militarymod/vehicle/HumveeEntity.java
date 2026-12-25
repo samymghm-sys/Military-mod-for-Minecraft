@@ -57,7 +57,7 @@ public class HumveeEntity extends Entity {
         if (isVehicle() && getControllingPassenger() instanceof Player driver) {
             if (!level.isClientSide && tickCount % 20 == 0) {
                 driver.displayClientMessage(new TextComponent("HUMVEE | CONDITION " + (int)getVehicleHealth()
-                        + "/" + (int)MAX_HEALTH + " | W/S: DRIVE | SHIFT: EXIT"), true);
+                        + "/" + (int)getMaxVehicleHealth() + " | W/S: DRIVE | SHIFT: EXIT"), true);
             }
             double input = driver.zza;
             double speed = input > 0 ? 0.24 : input < 0 ? -0.12 : 0.0;
@@ -94,7 +94,7 @@ public class HumveeEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
-        entityData.define(HEALTH, MAX_HEALTH);
+        entityData.define(HEALTH, getMaxVehicleHealth());
         entityData.define(WHEEL_ANGLE, 0.0F);
         entityData.define(SEAT_0, ""); entityData.define(SEAT_1, "");
         entityData.define(SEAT_2, ""); entityData.define(SEAT_3, "");
@@ -147,14 +147,18 @@ public class HumveeEntity extends Entity {
         if (uuid.equals(entityData.get(SEAT_UUID_2))) return 2;
         if (uuid.equals(entityData.get(SEAT_UUID_3))) return 3;
         return passenger.getPersistentData().getInt("militarymod_seat");
+
     }
 
     public float getVehicleHealth() {
         return entityData.get(HEALTH);
     }
 
+    public float getMaxVehicleHealth() { return MAX_HEALTH; }
+    protected int getPassengerCapacity() { return 4; }
+
     private void setVehicleHealth(float value) {
-        entityData.set(HEALTH, Math.max(0.0F, Math.min(MAX_HEALTH, value)));
+        entityData.set(HEALTH, Math.max(0.0F, Math.min(getMaxVehicleHealth(), value)));
     }
 
     @Override
@@ -179,7 +183,7 @@ public class HumveeEntity extends Entity {
         if (held.is(ModItems.FIELD_REPAIR_KIT.get())) {
             if (!level.isClientSide) {
                 float before = getVehicleHealth();
-                if (before >= MAX_HEALTH) {
+                if (before >= getMaxVehicleHealth()) {
                     player.displayClientMessage(new TextComponent("HUMVEE IS ALREADY IN GOOD CONDITION"), true);
                 } else {
                     setVehicleHealth(before + 45.0F);
@@ -189,7 +193,7 @@ public class HumveeEntity extends Entity {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (!level.isClientSide && !player.isCrouching() && getPassengers().size() < 4) {
+        if (!level.isClientSide && !player.isCrouching() && getPassengers().size() < getPassengerCapacity()) {
             int seat = firstFreeSeat();
             if (seat >= 0) {
                 player.getPersistentData().putInt("militarymod_seat", seat);
@@ -219,8 +223,8 @@ public class HumveeEntity extends Entity {
         return getPassengers().size() < 4;
     }
 
-    private int firstFreeSeat() {
-        for (int seat = 0; seat < 4; seat++) {
+    protected int firstFreeSeat() {
+        for (int seat = 0; seat < getPassengerCapacity(); seat++) {
             boolean occupied = false;
             for (Entity passenger : getPassengers()) {
                 if (passenger.getPersistentData().getInt("militarymod_seat") == seat) occupied = true;
@@ -249,13 +253,23 @@ public class HumveeEntity extends Entity {
         int seat = getSeatIndex(passenger);
         double[][] offsets = {{-0.35, 0.85, -0.18}, {0.35, 0.85, -0.18},
                 {-0.35, 0.85, 0.48}, {0.35, 0.85, 0.48}};
-        seat = Math.max(0, Math.min(3, seat));
-        double localX = offsets[seat][0];
-        double localZ = offsets[seat][2];
+        if (seat < 0 || seat >= getPassengerCapacity()) seat = 0;
+        double localX;
+        double localZ;
+        double localY = 0.92D;
+        if (seat < 4) {
+            localX = offsets[seat][0];
+            localZ = offsets[seat][2];
+        } else {
+            int row = (seat - 4) / 2;
+            localX = ((seat - 4) % 2 == 0) ? -0.58D : 0.58D;
+            localZ = 0.12D + row * 0.42D;
+            localY = 0.92D;
+        }
         double yaw = Math.toRadians(getYRot());
         double x = localX * Math.cos(yaw) - localZ * Math.sin(yaw);
         double z = localX * Math.sin(yaw) + localZ * Math.cos(yaw);
-        passenger.setPos(getX() + x, getY() + offsets[seat][1], getZ() + z);
+        passenger.setPos(getX() + x, getY() + localY, getZ() + z);
     }
 
     @Override

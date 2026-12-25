@@ -21,6 +21,10 @@ public class APCRenderer<T extends HumveeEntity> extends EntityRenderer<T> {
         cube(pose,out,light,-0.98F,0.34F,-1.38F,0.98F,0.82F,1.38F,0xFF45533A);
         quad(pose,out,light,0xFF65734D,p(-0.96F,0.82F,-1.30F),p(0.96F,0.82F,-1.30F),p(0.82F,1.22F,-0.78F),p(-0.82F,1.22F,-0.78F));
         cube(pose,out,light,-0.82F,0.82F,-0.78F,0.82F,1.35F,1.05F,0xFF596747);
+        // Roof-mounted remote weapon station silhouette (arcade visual only).
+        cylinder(pose,out,light,0.0F,1.37F,0.08F,0.38F,0xFF30382B);
+        cube(pose,out,light,-0.24F,1.34F,-0.18F,0.24F,1.58F,0.32F,0xFF46513A);
+        cube(pose,out,light,-0.075F,1.49F,-0.88F,0.075F,1.62F,-0.16F,0xFF20251E);
         quad(pose,out,light,0xFF3A4632,p(-0.82F,0.82F,1.05F),p(0.82F,0.82F,1.05F),p(0.82F,1.20F,1.32F),p(-0.82F,1.20F,1.32F));
         cube(pose,out,light,-1.035F,0.58F,-0.45F,-0.99F,1.10F,0.72F,0xFF687650);
         cube(pose,out,light,0.99F,0.58F,-0.45F,1.035F,1.10F,0.72F,0xFF687650);
