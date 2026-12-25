@@ -2,6 +2,7 @@ package com.example.militarymod.weapon;
 
 import com.example.militarymod.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -49,7 +50,7 @@ public class WeaponItem extends Item {
         if (!level.isClientSide) {
             int loaded = getLoaded(weapon);
             if (loaded <= 0) {
-                player.displayClientMessage(net.minecraft.network.chat.Component.literal("EMPTY — SNEAK + RIGHT CLICK TO RELOAD"), true);
+                player.displayClientMessage(new TextComponent("EMPTY — SNEAK + RIGHT CLICK TO RELOAD"), true);
                 return InteractionResultHolder.fail(weapon);
             }
             fire(level, player);
