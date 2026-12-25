@@ -13,7 +13,7 @@ This is an actively developed early build. It is **not yet the complete Phase 1 
 - Dedicated MilitaryMod creative tab.
 - Five ammunition item categories.
 - Fourteen registered MVP weapon items with magazine sizes matching the requested list.
-- Shared server-side hitscan weapon implementation: right-click fires, crouch + right-click starts a timed reload using matching ammunition in the player's inventory, and server-side cooldown/damage checks are used.
+- Shared server-side hitscan weapon implementation: right-click fires, crouch + right-click starts a timed reload using matching ammunition in the player's inventory, and server-side cooldown/damage checks are used. Weapon tooltips show magazine count, ammunition category, damage, reload duration, and active reload progress.
 - Item localization and generated inventory model JSONs (currently reusing vanilla Minecraft textures; bespoke artwork is not included yet).
 - GitHub Actions Java 17 / Gradle build workflow.
 
@@ -27,7 +27,7 @@ This is an actively developed early build. It is **not yet the complete Phase 1 
 
 ## Controls currently available
 - Right-click with a weapon: fire.
-- Crouch + right-click with a weapon: start a timed reload from matching ammo in inventory.
+- Crouch + right-click with a weapon: start a timed reload from matching ammo in inventory. Hover over a weapon in the inventory to view its stats and magazine state.
 - Right-click with the Humvee Spawn Device: spawn and mount the Humvee. Look in the direction you want to steer; hold forward/back to drive. Sneak to dismount.
 - Interact with the Humvee while holding a Field Repair Kit to restore up to 45 vehicle condition (consumes one kit outside creative). The Humvee has 160 condition and can be damaged.
 - There is no custom keybind layer yet.
