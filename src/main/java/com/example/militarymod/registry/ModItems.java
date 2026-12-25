@@ -64,6 +64,7 @@ public final class ModItems {
     public static final RegistryObject<Item> SVD = weapon("svd_dragunov", 10, 55, 14.0f, 22, WeaponItem.AmmoKind.SNIPER, 85);
     public static final RegistryObject<Item> L96 = weapon("l96", 5, 60, 19.0f, 28, WeaponItem.AmmoKind.SNIPER, 100);
     public static final RegistryObject<Item> BARRETT_M82 = weapon("barrett_m82", 10, 70, 24.0f, 35, WeaponItem.AmmoKind.SNIPER, 110);
+    public static final RegistryObject<Item> MOSSBERG_500 = weapon("mossberg_500", 8, 65, 8.5f, 14, WeaponItem.AmmoKind.SHOTGUN, 18);
     public static final RegistryObject<Item> RPG_7 = weapon("rpg_7", 1, 80, 32.0f, 40, WeaponItem.AmmoKind.HEAVY, 65);
     public static final RegistryObject<Item> M72_LAW = weapon("m72_law", 1, 75, 28.0f, 38, WeaponItem.AmmoKind.HEAVY, 60);
 
