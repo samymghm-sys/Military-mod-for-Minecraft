@@ -7,6 +7,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraft.client.gui.screens.MenuScreens;
 
 @Mod.EventBusSubscriber(modid = MilitaryMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientModEvents {
@@ -18,6 +20,10 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModEntities.BLACK_HAWK.get(), c -> new ApacheRenderer(c));
         event.registerEntityRenderer(ModEntities.CHINOOK.get(), c -> new ApacheRenderer(c));
         event.registerEntityRenderer(ModEntities.LITTLE_BIRD.get(), c -> new ApacheRenderer(c));
+    }
+    @SubscribeEvent
+    public static void registerScreens(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> MenuScreens.register(ModMenus.TRUCK_CARGO.get(), TruckCargoScreen::new));
     }
     private ClientModEvents() {}
 }
