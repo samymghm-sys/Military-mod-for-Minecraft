@@ -21,14 +21,15 @@ This is an actively developed early build. It is **not yet the complete Phase 1 
 - Weapon data is currently hardcoded; weapon configuration, attachments, fire-mode switching, recoil, aiming, reload animation and custom weapon HUD are not implemented.
 - reloadTicks is stored as weapon metadata but timed reload behavior is not implemented yet.
 - The Humvee Spawn Device creates a basic rideable Humvee entity. The current vehicle is a prototype with a custom faceted low-poly polygon mesh (sloped body panels, cabin glass, grille, lights, segmented tires and hubs), one driver seat, and basic forward/reverse movement. The mesh is an initial in-code model, not yet a fully textured production asset or SBW-level vehicle.
-- The Field Repair Kit remains a registered item only and does not repair vehicles yet.
-- Additional vehicles (tank, Jeep, Apache), multi-seat/turret systems, helicopter flight, component damage, overheating, fire, explosions, vehicle HUD, lean-out, lowered-weapon transitions, blueprint crafting, and gameplay networking are not implemented. Detailed bespoke weapon meshes and textures are also still outstanding.
+- Humvee now has synchronized condition (160 HP), accepts damage, saves its condition, and can be repaired by interacting with it while holding a Field Repair Kit (restores up to 45 HP).
+- Additional vehicles (tank, Jeep, Apache), multi-seat/turret systems, helicopter flight, component-specific damage, overheating, fire, explosions, vehicle HUD, lean-out, lowered-weapon transitions, blueprint crafting, and gameplay networking are not implemented. Detailed bespoke weapon meshes and textures are also still outstanding.
 - Dedicated-server and in-game runtime testing has not yet been verified.
 
 ## Controls currently available
 - Right-click with a weapon: fire.
 - Crouch + right-click with a weapon: transfer matching ammo from inventory into the magazine.
 - Right-click with the Humvee Spawn Device: spawn and mount the Humvee. Look in the direction you want to steer; hold forward/back to drive. Sneak to dismount.
+- Interact with the Humvee while holding a Field Repair Kit to restore up to 45 vehicle condition (consumes one kit outside creative). The Humvee has 160 condition and can be damaged.
 - There is no custom keybind layer yet.
 
 ## Build
