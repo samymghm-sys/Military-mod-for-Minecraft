@@ -8,6 +8,7 @@ import com.example.militarymod.vehicle.APCEntity;
 import com.example.militarymod.network.APCNetwork;
 import com.example.militarymod.network.TankNetwork;
 import com.example.militarymod.network.SeatNetwork;
+import com.example.militarymod.network.PartyNetwork;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -23,6 +24,7 @@ public final class VehicleSeatKeys {
     private static KeyMapping OPEN_SEATS;
     private static KeyMapping GUNNER_FIRE;
     private static KeyMapping GUNNER_RELOAD;
+    private static KeyMapping OPEN_PARTY;
 
     private VehicleSeatKeys() {}
 
@@ -37,14 +39,21 @@ public final class VehicleSeatKeys {
                 ClientRegistry.registerKeyBinding(GUNNER_FIRE);
                 GUNNER_RELOAD = new KeyMapping("key.militarymod.gunner_reload", GLFW.GLFW_KEY_R, "key.categories.gameplay");
                 ClientRegistry.registerKeyBinding(GUNNER_RELOAD);
+                OPEN_PARTY = new KeyMapping("key.militarymod.open_party", GLFW.GLFW_KEY_P, "key.categories.gameplay");
+                ClientRegistry.registerKeyBinding(OPEN_PARTY);
             });
         }
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null || GUNNER_RELOAD == null) return;
+        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null || GUNNER_RELOAD == null || OPEN_PARTY == null) return;
         Minecraft minecraft = Minecraft.getInstance();
+        while (OPEN_PARTY.consumeClick()) {
+            if (minecraft.player != null && minecraft.screen == null && minecraft.getConnection() != null) {
+                PartyNetwork.requestScreen();
+            }
+        }
         if (minecraft.player != null && minecraft.player.getVehicle() instanceof TankEntity tank) {
             float turretYaw = net.minecraft.util.Mth.wrapDegrees(minecraft.player.getYRot() - tank.getYRot());
             TankNetwork.aim(tank.getId(), turretYaw, minecraft.player.getXRot());
