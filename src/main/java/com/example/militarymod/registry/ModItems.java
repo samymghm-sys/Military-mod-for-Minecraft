@@ -1,6 +1,7 @@
 package com.example.militarymod.registry;
 
 import com.example.militarymod.MilitaryMod;
+import com.example.militarymod.weapon.WeaponItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -11,15 +12,40 @@ public final class ModItems {
     private static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MilitaryMod.MOD_ID);
 
-    public static final RegistryObject<Item> FIELD_REPAIR_KIT = ITEMS.register(
-            "field_repair_kit", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> FIELD_REPAIR_KIT = register("field_repair_kit", 16);
+    public static final RegistryObject<Item> HUMVEE_SPAWN = register("humvee_spawn", 1);
 
-    public static final RegistryObject<Item> HUMVEE_SPAWN = ITEMS.register(
-            "humvee_spawn", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> HANDGUN_AMMO = register("handgun_ammo", 64);
+    public static final RegistryObject<Item> RIFLE_AMMO = register("rifle_ammo", 64);
+    public static final RegistryObject<Item> SNIPER_AMMO = register("sniper_ammo", 32);
+    public static final RegistryObject<Item> SHOTGUN_AMMO = register("shotgun_ammo", 64);
+    public static final RegistryObject<Item> HEAVY_AMMO = register("heavy_ammo", 16);
 
-    public static void register(IEventBus bus) {
-        ITEMS.register(bus);
+    public static final RegistryObject<Item> GLOCK_17 = weapon("glock_17", 17, 32, 6.0f, 8, WeaponItem.AmmoKind.HANDGUN, 28);
+    public static final RegistryObject<Item> DESERT_EAGLE = weapon("desert_eagle", 7, 42, 11.0f, 18, WeaponItem.AmmoKind.HANDGUN, 34);
+    public static final RegistryObject<Item> MP5 = weapon("mp5", 30, 40, 5.0f, 3, WeaponItem.AmmoKind.RIFLE, 32);
+    public static final RegistryObject<Item> AK_47 = weapon("ak_47", 30, 48, 7.0f, 4, WeaponItem.AmmoKind.RIFLE, 42);
+    public static final RegistryObject<Item> AK_74 = weapon("ak_74", 30, 45, 6.5f, 4, WeaponItem.AmmoKind.RIFLE, 44);
+    public static final RegistryObject<Item> M4A1 = weapon("m4a1", 30, 40, 6.0f, 3, WeaponItem.AmmoKind.RIFLE, 48);
+    public static final RegistryObject<Item> SCAR_H = weapon("scar_h", 20, 48, 9.0f, 6, WeaponItem.AmmoKind.RIFLE, 55);
+    public static final RegistryObject<Item> M249 = weapon("m249", 200, 90, 5.5f, 2, WeaponItem.AmmoKind.RIFLE, 48);
+    public static final RegistryObject<Item> PKM = weapon("pkm", 100, 85, 7.0f, 3, WeaponItem.AmmoKind.RIFLE, 52);
+    public static final RegistryObject<Item> SVD = weapon("svd_dragunov", 10, 55, 14.0f, 22, WeaponItem.AmmoKind.SNIPER, 85);
+    public static final RegistryObject<Item> L96 = weapon("l96", 5, 60, 19.0f, 28, WeaponItem.AmmoKind.SNIPER, 100);
+    public static final RegistryObject<Item> BARRETT_M82 = weapon("barrett_m82", 10, 70, 24.0f, 35, WeaponItem.AmmoKind.SNIPER, 110);
+    public static final RegistryObject<Item> RPG_7 = weapon("rpg_7", 1, 80, 32.0f, 40, WeaponItem.AmmoKind.HEAVY, 65);
+    public static final RegistryObject<Item> M72_LAW = weapon("m72_law", 1, 75, 28.0f, 38, WeaponItem.AmmoKind.HEAVY, 60);
+
+    private static RegistryObject<Item> register(String id, int stackSize) {
+        return ITEMS.register(id, () -> new Item(new Item.Properties().tab(ModTabs.MILITARY).stacksTo(stackSize)));
     }
 
+    private static RegistryObject<Item> weapon(String id, int mag, int reload, float damage, int cooldown,
+                                                WeaponItem.AmmoKind ammo, double range) {
+        return ITEMS.register(id, () -> new WeaponItem(new Item.Properties().tab(ModTabs.MILITARY),
+                mag, reload, damage, cooldown, ammo, range));
+    }
+
+    public static void register(IEventBus bus) { ITEMS.register(bus); }
     private ModItems() {}
 }
