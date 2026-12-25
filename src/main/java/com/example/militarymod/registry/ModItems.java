@@ -2,6 +2,7 @@ package com.example.militarymod.registry;
 
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.item.HumveeSpawnItem;
+import com.example.militarymod.item.ApacheSpawnItem;
 import com.example.militarymod.weapon.WeaponItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -15,6 +16,7 @@ public final class ModItems {
 
     public static final RegistryObject<Item> FIELD_REPAIR_KIT = register("field_repair_kit", 16);
     public static final RegistryObject<Item> HUMVEE_SPAWN = ITEMS.register("humvee_spawn", () -> new HumveeSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
+    public static final RegistryObject<Item> APACHE_SPAWN = ITEMS.register("apache_spawn", () -> new ApacheSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
 
     public static final RegistryObject<Item> HANDGUN_AMMO = register("handgun_ammo", 64);
     public static final RegistryObject<Item> RIFLE_AMMO = register("rifle_ammo", 64);
