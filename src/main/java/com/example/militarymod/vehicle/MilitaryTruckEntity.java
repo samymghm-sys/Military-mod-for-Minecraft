@@ -1,6 +1,7 @@
 package com.example.militarymod.vehicle;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.ContainerHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -9,10 +10,17 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.Container;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkHooks;
+import com.example.militarymod.menu.TruckCargoMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class MilitaryTruckEntity extends HumveeEntity {
+public class MilitaryTruckEntity extends HumveeEntity implements Container, MenuProvider {
     public static final int CARGO_SLOTS = 27;
     private final NonNullList<ItemStack> cargo = NonNullList.withSize(CARGO_SLOTS, ItemStack.EMPTY);
 
@@ -23,32 +31,16 @@ public class MilitaryTruckEntity extends HumveeEntity {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (!player.isCrouching() || held.is(com.example.militarymod.registry.ModItems.FIELD_REPAIR_KIT.get())) {
+        if (held.is(com.example.militarymod.registry.ModItems.FIELD_REPAIR_KIT.get())) {
             return super.interact(player, hand);
         }
-        if (level.isClientSide) return InteractionResult.SUCCESS;
-
-        if (held.isEmpty()) {
-            ItemStack recovered = takeFirstCargoStack();
-            if (recovered.isEmpty()) {
-                player.displayClientMessage(new TextComponent("CARGO BAY IS EMPTY"), true);
-            } else if (!player.getInventory().add(recovered)) {
-                player.drop(recovered, false);
-            } else {
-                player.displayClientMessage(new TextComponent("CARGO WITHDRAWN"), true);
+        if (player.isCrouching()) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                NetworkHooks.openGui(serverPlayer, this, buffer -> buffer.writeVarInt(getId()));
             }
-            return InteractionResult.CONSUME;
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
-
-        int moved = storeStack(held);
-        if (moved <= 0) {
-            player.displayClientMessage(new TextComponent("CARGO BAY IS FULL"), true);
-        } else {
-            held.shrink(moved);
-            player.displayClientMessage(new TextComponent("CARGO STORED: " + moved + " | " + getCargoItemCount()
-                    + "/" + CARGO_SLOTS + " SLOTS USED"), true);
-        }
-        return InteractionResult.CONSUME;
+        return super.interact(player, hand);
     }
 
     private int storeStack(ItemStack source) {
@@ -119,4 +111,72 @@ public class MilitaryTruckEntity extends HumveeEntity {
         }
         tag.put("TruckCargo", list);
     }
+
+    @Override
+    public int getContainerSize() { return CARGO_SLOTS; }
+
+    @Override
+    public boolean isEmpty() {
+        for (ItemStack stack : cargo) if (!stack.isEmpty()) return false;
+        return true;
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return slot >= 0 && slot < cargo.size() ? cargo.get(slot) : ItemStack.EMPTY;
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
+        ItemStack result = ContainerHelper.removeItem(cargo, slot, amount);
+        if (!result.isEmpty()) setChanged();
+        return result;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return ContainerHelper.takeItem(cargo, slot);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        if (slot < 0 || slot >= cargo.size()) return;
+        cargo.set(slot, stack);
+        if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
+        setChanged();
+    }
+
+    @Override
+    public int getMaxStackSize() { return 64; }
+
+    @Override
+    public void setChanged() { }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return isAlive() && player.distanceToSqr(this) <= 64.0D;
+    }
+
+    @Override
+    public void startOpen(Player player) { }
+
+    @Override
+    public void stopOpen(Player player) { }
+
+    @Override
+    public void clearContent() {
+        for (int i = 0; i < cargo.size(); i++) cargo.set(i, ItemStack.EMPTY);
+        setChanged();
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return new TextComponent("M939 Cargo");
+    }
+
+    @Override
+    public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new TruckCargoMenu(id, inventory, this);
+    }
+
 }
