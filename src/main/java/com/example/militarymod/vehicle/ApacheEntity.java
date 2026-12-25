@@ -234,7 +234,7 @@ public class ApacheEntity extends Entity {
     @Override
     public Entity getControllingPassenger() {
         for (Entity passenger : getPassengers()) {
-            if (passenger.getPersistentData().getInt("militarymod_seat") == 0) return passenger;
+            if (getSeatIndex(passenger) == 0) return passenger;
         }
         return null;
     }
