@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "militarymod:field_bandage"},
+    {"item": "minecraft:golden_apple"},
+    {"item": "minecraft:iron_ingot"}
+  ],
+  "result": {"item": "militarymod:combat_medkit"}
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "minecraft:cooked_beef"},
+    {"item": "minecraft:bread"},
+    {"item": "minecraft:dried_kelp"}
+  ],
+  "result": {"item": "militarymod:combat_ration", "count": 2}
+}

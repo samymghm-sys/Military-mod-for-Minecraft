@@ -54,5 +54,8 @@
   "entity.militarymod.chinook": "CH-47 Chinook",
   "entity.militarymod.little_bird": "MH-6 Little Bird",
   "key.militarymod.gunner_fire": "Fire vehicle weapon",
-  "key.militarymod.gunner_reload": "Reload vehicle gunner weapon"
+  "key.militarymod.gunner_reload": "Reload vehicle gunner weapon",
+  "item.militarymod.field_bandage": "Field Bandage",
+  "item.militarymod.combat_medkit": "Combat Medkit",
+  "item.militarymod.combat_ration": "Combat Ration"
 }

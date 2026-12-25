@@ -4,7 +4,9 @@ import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.item.SoldierSpawnItem;
 import com.example.militarymod.item.APCSpawnItem;
 import com.example.militarymod.item.TacticalArmorItem;
+import com.example.militarymod.item.MedicalSupplyItem;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.food.FoodProperties;
 import com.example.militarymod.item.HumveeSpawnItem;
 import com.example.militarymod.item.MilitaryTruckSpawnItem;
 import com.example.militarymod.item.MilitaryTrailerSpawnItem;
@@ -31,6 +33,9 @@ public final class ModItems {
 
     public static final RegistryObject<Item> SOLDIER_SPAWN = ITEMS.register("soldier_spawn", () -> new SoldierSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> FIELD_REPAIR_KIT = register("field_repair_kit", 16);
+    public static final RegistryObject<Item> FIELD_BANDAGE = ITEMS.register("field_bandage", () -> new MedicalSupplyItem(new Item.Properties().tab(ModTabs.MILITARY).stacksTo(32), 5.0F));
+    public static final RegistryObject<Item> COMBAT_MEDKIT = ITEMS.register("combat_medkit", () -> new MedicalSupplyItem(new Item.Properties().tab(ModTabs.MILITARY).stacksTo(8), 12.0F));
+    public static final RegistryObject<Item> COMBAT_RATION = ITEMS.register("combat_ration", () -> new Item(new Item.Properties().tab(ModTabs.MILITARY).stacksTo(16).food(new FoodProperties.Builder().nutrition(8).saturationMod(0.8F).alwaysEat().build())));
     public static final RegistryObject<Item> MILITARY_TRAILER_SPAWN = ITEMS.register("military_trailer_spawn", () -> new MilitaryTrailerSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> MILITARY_TRUCK_SPAWN = ITEMS.register("military_truck_spawn", () -> new MilitaryTruckSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> M113_APC_SPAWN = ITEMS.register("m113_apc_spawn", () -> new APCSpawnItem(new Item.Properties().tab(ModTabs.MILITARY), ModEntities.M113));
