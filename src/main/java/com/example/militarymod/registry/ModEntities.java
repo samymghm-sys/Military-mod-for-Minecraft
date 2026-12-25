@@ -8,6 +8,10 @@ import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.BlackHawkEntity;
 import com.example.militarymod.vehicle.ChinookEntity;
 import com.example.militarymod.vehicle.LittleBirdEntity;
+import com.example.militarymod.vehicle.AbramsTankEntity;
+import com.example.militarymod.vehicle.T90TankEntity;
+import com.example.militarymod.vehicle.LeopardTankEntity;
+import com.example.militarymod.vehicle.ChallengerTankEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -46,6 +50,19 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<LittleBirdEntity>> LITTLE_BIRD = ENTITIES.register("little_bird",
             () -> EntityType.Builder.<LittleBirdEntity>of(LittleBirdEntity::new, MobCategory.MISC)
                     .sized(2.6F, 1.8F).clientTrackingRange(12).updateInterval(1).build("militarymod:little_bird"));
+
+    public static final RegistryObject<EntityType<AbramsTankEntity>> M1_ABRAMS = ENTITIES.register("m1_abrams",
+            () -> EntityType.Builder.<AbramsTankEntity>of(AbramsTankEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 2.4F).clientTrackingRange(12).updateInterval(2).build("militarymod:m1_abrams"));
+    public static final RegistryObject<EntityType<T90TankEntity>> T90 = ENTITIES.register("t90",
+            () -> EntityType.Builder.<T90TankEntity>of(T90TankEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 2.4F).clientTrackingRange(12).updateInterval(2).build("militarymod:t90"));
+    public static final RegistryObject<EntityType<LeopardTankEntity>> LEOPARD = ENTITIES.register("leopard_2a6",
+            () -> EntityType.Builder.<LeopardTankEntity>of(LeopardTankEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 2.4F).clientTrackingRange(12).updateInterval(2).build("militarymod:leopard_2a6"));
+    public static final RegistryObject<EntityType<ChallengerTankEntity>> CHALLENGER = ENTITIES.register("challenger_2",
+            () -> EntityType.Builder.<ChallengerTankEntity>of(ChallengerTankEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 2.4F).clientTrackingRange(12).updateInterval(2).build("militarymod:challenger_2"));
 
     public static void register(IEventBus bus) { ENTITIES.register(bus); }
     private ModEntities() {}
