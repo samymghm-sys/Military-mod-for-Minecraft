@@ -58,3 +58,12 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - Workflow run: https://github.com/samymghm-sys/Military-mod-for-Minecraft/actions/runs/51823754134
 - Artifact: `MilitaryMod-1.18.2` (contains `MilitaryMod-1.18.2-0.1.0.jar`)
 - Commit: `bda6684aea61cbde1f4f3fdd729181417e8a0044`
+
+
+## Ground truck platform
+
+- Added the first M939-style military cargo truck entity and spawn item.
+- Uses the existing server-authoritative ground driving, four-seat passenger, vehicle health, repair-kit, and wheel animation systems.
+- Includes a dedicated low-poly renderer with an extended cargo bed, sideboards, rear gate, and canvas cover.
+- Spawn item: `military_truck_spawn`.
+- This is the first truck prototype; specialized cargo inventory, load/unload interactions, and additional truck variants are planned follow-up work.
