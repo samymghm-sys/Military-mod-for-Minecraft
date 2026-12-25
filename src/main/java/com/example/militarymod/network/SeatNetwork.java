@@ -50,7 +50,8 @@ public final class SeatNetwork {
         static void handle(SelectSeat msg, Supplier<NetworkEvent.Context> supplier) {
             NetworkEvent.Context context = supplier.get();
             context.enqueueWork(() -> {
-                if (!(context.getSender() instanceof ServerPlayer player)) return;
+                ServerPlayer player = context.getSender();
+                if (player == null) return;
                 Entity vehicle = player.level.getEntity(msg.vehicleId);
                 if (vehicle == null || !vehicle.isAlive()) return;
                 if (msg.seatIndex < 0 || msg.seatIndex >= seatCapacity(vehicle)) return;
