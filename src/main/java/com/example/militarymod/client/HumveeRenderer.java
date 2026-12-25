@@ -67,10 +67,11 @@ public class HumveeRenderer extends EntityRenderer<HumveeEntity> {
         quad(pose,out,light,0xFF252B25,p(-0.88F,0.34F,-1.25F),p(0.88F,0.34F,-1.25F),p(0.88F,0.45F,-1.25F),p(-0.88F,0.45F,-1.25F));
 
         // Four segmented rubber tires with recessed hubs and central caps.
-        wheel(pose,out,light,-0.88F,0.48F,-0.78F);
-        wheel(pose,out,light, 0.88F,0.48F,-0.78F);
-        wheel(pose,out,light,-0.88F,0.48F, 0.78F);
-        wheel(pose,out,light, 0.88F,0.48F, 0.78F);
+        float wheelAngle = entity.getWheelAngle(partialTick);
+        wheelRotated(stack,out,light,-0.88F,0.48F,-0.78F,wheelAngle);
+        wheelRotated(stack,out,light, 0.88F,0.48F,-0.78F,wheelAngle);
+        wheelRotated(stack,out,light,-0.88F,0.48F, 0.78F,wheelAngle);
+        wheelRotated(stack,out,light, 0.88F,0.48F, 0.78F,wheelAngle);
 
         // Roof rack, antenna and rear spare-wheel carrier.
         quad(pose,out,light,0xFF30372B,p(-0.52F,1.39F,0.24F),p(0.52F,1.39F,0.24F),p(0.52F,1.39F,0.77F),p(-0.52F,1.39F,0.77F));
@@ -80,6 +81,15 @@ public class HumveeRenderer extends EntityRenderer<HumveeEntity> {
 
         stack.popPose();
         super.render(entity, entityYaw, partialTick, stack, buffers, light);
+    }
+
+    private static void wheelRotated(PoseStack stack, VertexConsumer out, int light, float x, float y, float z, float angle) {
+        stack.pushPose();
+        stack.translate(x, y, z);
+        stack.mulPose(com.mojang.math.Vector3f.XP.rotationDegrees(angle));
+        stack.translate(-x, -y, -z);
+        wheel(stack.last(), out, light, x, y, z);
+        stack.popPose();
     }
 
     private static void wheel(PoseStack.Pose pose, VertexConsumer out, int light, float x, float y, float z) {
