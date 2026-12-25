@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
  */
 public class HumveeRenderer extends EntityRenderer<HumveeEntity> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("minecraft", "textures/block/green_terracotta.png");
+            new ResourceLocation("militarymod", "textures/entity/vehicle_camo.png");
 
     public HumveeRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -146,7 +146,7 @@ public class HumveeRenderer extends EntityRenderer<HumveeEntity> {
         Matrix3f normal=pose.normal();
         out.vertex(matrix,v[0],v[1],v[2])
            .color((color>>16)&255,(color>>8)&255,color&255,(color>>>24)&255)
-           .uv(0.5F,0.5F)
+           .uv(v[0]*0.22F+0.5F, v[2]*0.22F+0.5F)
            .overlayCoords(OverlayTexture.NO_OVERLAY)
            .uv2(light)
            .normal(normal,nx,ny,nz)

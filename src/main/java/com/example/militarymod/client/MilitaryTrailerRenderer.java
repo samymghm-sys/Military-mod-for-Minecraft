@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class MilitaryTrailerRenderer extends EntityRenderer<MilitaryTrailerEntity> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("minecraft", "textures/block/green_terracotta.png");
+            new ResourceLocation("militarymod", "textures/entity/vehicle_camo.png");
 
     public MilitaryTrailerRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -70,7 +70,7 @@ public class MilitaryTrailerRenderer extends EntityRenderer<MilitaryTrailerEntit
     private static void vertex(PoseStack.Pose pose,VertexConsumer out,int light,int color,float[] v,float nx,float ny,float nz) {
         Matrix4f m=pose.pose();Matrix3f n=pose.normal();
         out.vertex(m,v[0],v[1],v[2]).color((color>>16)&255,(color>>8)&255,color&255,(color>>>24)&255)
-           .uv(0.5F,0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n,nx,ny,nz).endVertex();
+           .uv(v[0]*0.22F+0.5F, v[2]*0.22F+0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n,nx,ny,nz).endVertex();
     }
     @Override public ResourceLocation getTextureLocation(MilitaryTrailerEntity entity) { return TEXTURE; }
 }

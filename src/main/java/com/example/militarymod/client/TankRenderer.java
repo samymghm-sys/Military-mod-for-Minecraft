@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
 public class TankRenderer extends EntityRenderer<TankEntity> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/block/green_terracotta.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("militarymod", "textures/entity/vehicle_camo.png");
     public TankRenderer(EntityRendererProvider.Context context) { super(context); shadowRadius = 1.5F; }
     @Override public void render(TankEntity entity, float yaw, float partialTick, PoseStack stack, MultiBufferSource buffers, int light) {
         stack.pushPose();
@@ -75,6 +75,6 @@ public class TankRenderer extends EntityRenderer<TankEntity> {
         float ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,len=(float)Math.sqrt(nx*nx+ny*ny+nz*nz);
         if(len<1.0E-6F)return;nx/=len;ny/=len;nz/=len;vertex(pose,out,light,color,a,nx,ny,nz);vertex(pose,out,light,color,b,nx,ny,nz);vertex(pose,out,light,color,c,nx,ny,nz);}
     private static void vertex(PoseStack.Pose pose,VertexConsumer out,int light,int color,float[] v,float nx,float ny,float nz){
-        Matrix4f m=pose.pose();Matrix3f n=pose.normal();out.vertex(m,v[0],v[1],v[2]).color((color>>16)&255,(color>>8)&255,color&255,(color>>>24)&255).uv(0.5F,0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n,nx,ny,nz).endVertex();}
+        Matrix4f m=pose.pose();Matrix3f n=pose.normal();out.vertex(m,v[0],v[1],v[2]).color((color>>16)&255,(color>>8)&255,color&255,(color>>>24)&255).uv(v[0]*0.22F+0.5F, v[2]*0.22F+0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n,nx,ny,nz).endVertex();}
     @Override public ResourceLocation getTextureLocation(TankEntity entity){return TEXTURE;}
 }

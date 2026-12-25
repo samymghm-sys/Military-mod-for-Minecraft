@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Faceted, non-block-shaped Apache silhouette with glazed cockpit, tail rotor and animated main rotor. */
 public class ApacheRenderer extends EntityRenderer<ApacheEntity> {
-    private static final ResourceLocation TEX = new ResourceLocation("minecraft","textures/block/white_concrete.png");
+    private static final ResourceLocation TEX = new ResourceLocation("militarymod","textures/entity/vehicle_camo.png");
     public ApacheRenderer(EntityRendererProvider.Context c) { super(c); shadowRadius=1.65F; }
 
     @Override public void render(ApacheEntity e,float yaw,float partial,PoseStack ps,MultiBufferSource buffers,int light) {
@@ -174,7 +174,7 @@ public class ApacheRenderer extends EntityRenderer<ApacheEntity> {
     }
     private static void vert(PoseStack.Pose p,VertexConsumer v,int l,int c,float[] a,float nx,float ny,float nz){
         Matrix4f m=p.pose();Matrix3f n=p.normal();
-        v.vertex(m,a[0],a[1],a[2]).color((c>>16)&255,(c>>8)&255,c&255,(c>>>24)&255).uv(.5f,.5f)
+        v.vertex(m,a[0],a[1],a[2]).color((c>>16)&255,(c>>8)&255,c&255,(c>>>24)&255).uv(a[0]*.22f+.5f, a[2]*.22f+.5f)
          .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(l).normal(n,nx,ny,nz).endVertex();
     }
     @Override public ResourceLocation getTextureLocation(ApacheEntity e){return TEX;}

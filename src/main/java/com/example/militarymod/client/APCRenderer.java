@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 public class APCRenderer<T extends HumveeEntity> extends EntityRenderer<T> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft","textures/block/green_terracotta.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("militarymod","textures/entity/vehicle_camo.png");
     private final boolean tracked;
     public APCRenderer(EntityRendererProvider.Context context, boolean tracked) { super(context); this.tracked=tracked; this.shadowRadius=1.35F; }
     @Override public void render(T entity,float yaw,float partialTick,PoseStack stack,MultiBufferSource buffers,int light) {
@@ -59,6 +59,6 @@ public class APCRenderer<T extends HumveeEntity> extends EntityRenderer<T> {
         float ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,len=(float)Math.sqrt(nx*nx+ny*ny+nz*nz);if(len<1E-6F)return;nx/=len;ny/=len;nz/=len;
         vertex(q,o,l,c,a,nx,ny,nz);vertex(q,o,l,c,b,nx,ny,nz);vertex(q,o,l,c,d,nx,ny,nz);
     }
-    private static void vertex(PoseStack.Pose q,VertexConsumer o,int l,int c,float[] v,float nx,float ny,float nz){Matrix4f m=q.pose();Matrix3f n=q.normal();o.vertex(m,v[0],v[1],v[2]).color((c>>16)&255,(c>>8)&255,c&255,(c>>>24)&255).uv(0.5F,0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(l).normal(n,nx,ny,nz).endVertex();}
+    private static void vertex(PoseStack.Pose q,VertexConsumer o,int l,int c,float[] v,float nx,float ny,float nz){Matrix4f m=q.pose();Matrix3f n=q.normal();o.vertex(m,v[0],v[1],v[2]).color((c>>16)&255,(c>>8)&255,c&255,(c>>>24)&255).uv(v[0]*0.22F+0.5F, v[2]*0.22F+0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(l).normal(n,nx,ny,nz).endVertex();}
     @Override public ResourceLocation getTextureLocation(T entity){return TEXTURE;}
 }
