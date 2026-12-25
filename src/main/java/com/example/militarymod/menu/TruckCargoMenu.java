@@ -3,13 +3,13 @@ package com.example.militarymod.menu;
 import com.example.militarymod.registry.ModMenus;
 import com.example.militarymod.vehicle.MilitaryTruckEntity;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 
 public class TruckCargoMenu extends AbstractContainerMenu {
     private final Container cargo;
@@ -37,15 +37,13 @@ public class TruckCargoMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18,  f( ref )));
+                addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
             addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
         }
     }
-
-    private static int f(Object ignored) { return 0; }
 
     @Override
     public boolean stillValid(Player player) {
