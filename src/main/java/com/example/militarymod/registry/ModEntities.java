@@ -1,6 +1,7 @@
 package com.example.militarymod.registry;
 
 import com.example.militarymod.MilitaryMod;
+import com.example.militarymod.infantry.SoldierEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
 import com.example.militarymod.vehicle.MilitaryTruckEntity;
 import com.example.militarymod.vehicle.MilitaryTrailerEntity;
@@ -22,6 +23,10 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModEntities {
     private static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ForgeRegistries.ENTITIES, MilitaryMod.MOD_ID);
+
+    public static final RegistryObject<EntityType<SoldierEntity>> SOLDIER = ENTITIES.register("soldier",
+            () -> EntityType.Builder.<SoldierEntity>of(SoldierEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.95F).clientTrackingRange(8).updateInterval(3).build("militarymod:soldier"));
 
     public static final RegistryObject<EntityType<MilitaryTruckEntity>> MILITARY_TRUCK = ENTITIES.register("military_truck",
             () -> EntityType.Builder.<MilitaryTruckEntity>of(MilitaryTruckEntity::new, MobCategory.MISC)
