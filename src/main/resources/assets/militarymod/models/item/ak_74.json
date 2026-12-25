@@ -3,7 +3,6 @@
   "textures": {
     "metal": "minecraft:item/iron_ingot",
     "grip": "minecraft:item/coal",
-    "glass": "minecraft:item/ender_pearl",
     "accent": "minecraft:item/copper_ingot"
   },
   "elements": [
