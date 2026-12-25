@@ -3,6 +3,7 @@ package com.example.militarymod.registry;
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.item.HumveeSpawnItem;
 import com.example.militarymod.item.MilitaryTruckSpawnItem;
+import com.example.militarymod.item.MilitaryTrailerSpawnItem;
 import com.example.militarymod.item.ApacheSpawnItem;
 import com.example.militarymod.item.BlackHawkSpawnItem;
 import com.example.militarymod.item.ChinookSpawnItem;
@@ -19,6 +20,7 @@ public final class ModItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, MilitaryMod.MOD_ID);
 
     public static final RegistryObject<Item> FIELD_REPAIR_KIT = register("field_repair_kit", 16);
+    public static final RegistryObject<Item> MILITARY_TRAILER_SPAWN = ITEMS.register("military_trailer_spawn", () -> new MilitaryTrailerSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> MILITARY_TRUCK_SPAWN = ITEMS.register("military_truck_spawn", () -> new MilitaryTruckSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> HUMVEE_SPAWN = ITEMS.register("humvee_spawn", () -> new HumveeSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
     public static final RegistryObject<Item> APACHE_SPAWN = ITEMS.register("apache_spawn", () -> new ApacheSpawnItem(new Item.Properties().tab(ModTabs.MILITARY)));
