@@ -88,3 +88,12 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - The trailer follows the truck behind its rear hitch and saves its towing relationship.
 - Trailer model is a low-poly flatbed with sideboards and two wheels.
 - The trailer is currently a towable visual/transport prototype; a separate trailer cargo inventory is a later step.
+
+
+### Tank controls update
+
+- Mouse movement aims the turret independently from the hull.
+- W/S drives forward and backward; A/D steers the tank hull.
+- Press G to fire the main cannon.
+- Cannon firing and turret aim are handled by server-validated packets; only the tank's controlling driver can use them.
+- Turret yaw and elevation are synchronized for other players to see.
