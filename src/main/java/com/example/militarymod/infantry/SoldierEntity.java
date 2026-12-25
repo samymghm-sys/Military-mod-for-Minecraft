@@ -40,8 +40,8 @@ public class SoldierEntity extends PathfinderMob {
 
     @Override public boolean hurt(DamageSource source, float amount) {
         boolean hit=super.hurt(source,amount);
-        if(hit && !level.isClientSide && amount >= 4.0F) {
-            entityData.set(KNOCKDOWN_TICKS, 45);
+        if(hit && !level.isClientSide && amount >= 3.5F) {
+            entityData.set(KNOCKDOWN_TICKS, source.isExplosion() ? 65 : 45);
             getNavigation().stop();
             setDeltaMovement(getDeltaMovement().add((random.nextDouble()-0.5D)*0.75D,0.32D,(random.nextDouble()-0.5D)*0.75D));
             hasImpulse=true;
@@ -74,8 +74,9 @@ public class SoldierEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15D, true));
-        goalSelector.addGoal(2, new FollowNearbyPlayerGoal(this, 1.12D, 3.0D, 18.0D));
+        goalSelector.addGoal(1, new SeekDefensiveEmplacementGoal(this));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15D, true));
+        goalSelector.addGoal(3, new FollowNearbyPlayerGoal(this, 1.12D, 3.0D, 18.0D));
         goalSelector.addGoal(7, new GuardStrollGoal(this, 0.8D));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -100,6 +101,44 @@ public class SoldierEntity extends PathfinderMob {
     @Override
     public boolean isPersistenceRequired() {
         return true;
+    }
+
+
+    private static final class SeekDefensiveEmplacementGoal extends Goal {
+        private final SoldierEntity soldier;
+        private DshKEmplacementEntity station;
+        private SeekDefensiveEmplacementGoal(SoldierEntity soldier) {
+            this.soldier = soldier;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+        @Override public boolean canUse() {
+            if (soldier.isPassenger() || soldier.getPersistentData().getBoolean("militarymod_hold_position") || soldier.isRagdolling()) return false;
+            boolean threat = !soldier.level.getEntitiesOfClass(Monster.class, soldier.getBoundingBox().inflate(28.0D),
+                    m -> m.isAlive() && soldier.hasLineOfSight(m)).isEmpty();
+            if (!threat) return false;
+            station = soldier.level.getEntitiesOfClass(DshKEmplacementEntity.class, soldier.getBoundingBox().inflate(36.0D),
+                    e -> e.isAlive() && e.getPassengers().isEmpty()).stream()
+                    .min(java.util.Comparator.comparingDouble(soldier::distanceToSqr)).orElse(null);
+            return station != null;
+        }
+        @Override public boolean canContinueToUse() {
+            return station != null && station.isAlive() && station.getPassengers().isEmpty()
+                    && !soldier.isPassenger() && !soldier.getPersistentData().getBoolean("militarymod_hold_position")
+                    && !soldier.isRagdolling() && soldier.distanceToSqr(station) > 2.5D * 2.5D;
+        }
+        @Override public void tick() {
+            if (station == null) return;
+            soldier.getLookControl().setLookAt(station, 30.0F, 30.0F);
+            soldier.getNavigation().moveTo(station, 1.18D);
+            if (soldier.distanceToSqr(station) <= 2.5D * 2.5D) {
+                soldier.getNavigation().stop();
+                soldier.startRiding(station, true);
+            }
+        }
+        @Override public void stop() {
+            station = null;
+            soldier.getNavigation().stop();
+        }
     }
 
     private static final class GuardStrollGoal extends RandomStrollGoal {

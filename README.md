@@ -17,7 +17,7 @@ This is a playable-feature prototype, not a finished SBW-quality release. The re
 
 ## Roads and urban infrastructure
 
-- **Wide Military Road Kit** deploys a 31-block-long, 7-block-wide two-lane boulevard with asphalt, dashed lane markings, sidewalks, curbs and street lamps.
+- **Wide Military Road Kit** deploys a 47-block-long, 11-block-wide four-lane boulevard with sidewalks, curbs, dashed lane markings, double center divider, crosswalks and street lamps with asphalt, dashed lane markings, sidewalks, curbs and street lamps.
 - Place multiple road kits end-to-end to create longer streets; the road kit checks overhead clearance before deployment.
 
 ## Field support and survival supplies
@@ -29,9 +29,9 @@ This is a playable-feature prototype, not a finished SBW-quality release. The re
 
 ## Infantry
 
-- Persistent Infantry Soldier NPC with 24 health, a custom pixel-art tactical uniform skin, follow behavior, wandering/look behavior, and melee defense against hostile Minecraft monsters.
+- Persistent Infantry Soldier NPC with 24 health, a custom pixel-art tactical uniform skin, follow/guard behavior, hostile-mob awareness, and defensive-emplacement seeking. When a hostile mob is nearby, an unassigned soldier can pathfind to a free DShK tower, mount it and use its automated in-game defense behavior.
 - Crouch + right-click an empty-handed soldier to toggle **HOLD POSITION** and **FOLLOW ME**.
-- Soldiers stop follow/stroll movement while riding in a vehicle. APC squad boarding can load nearby soldiers into rear troop seats.
+- Soldiers stop follow/stroll movement while riding in a vehicle. Heavy hits and explosions trigger a temporary knockdown pose with independently posed limbs and a recovery timer; this is a visual ragdoll-style animation, not a full skeletal physics simulation. APC squad boarding can load nearby soldiers into rear troop seats.
 - Faction ownership, ranged weapons/loadouts, formation commands, squad selection, and advanced combat roles remain future work.
 
 ## Aegis tactical armor

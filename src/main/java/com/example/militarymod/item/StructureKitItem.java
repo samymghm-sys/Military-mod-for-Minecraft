@@ -60,7 +60,7 @@ public class StructureKitItem extends Item {
     }
 
     private static boolean hasRoadRoom(Level level, BlockPos origin, Direction facing) {
-        for (int x=-4;x<=4;x++) for (int z=-15;z<=15;z++) for (int y=1;y<=5;y++) {
+        for (int x=-9;x<=9;x++) for (int z=-23;z<=23;z++) for (int y=1;y<=7;y++) {
             BlockPos p=at(origin,facing,x,y,z);
             if (!level.getBlockState(p).getMaterial().isReplaceable()) return false;
         }
@@ -121,24 +121,27 @@ public class StructureKitItem extends Item {
     }
 
     private static void buildRoad(Level l, BlockPos o, Direction f) {
-        // A broad two-lane asphalt boulevard with sidewalks, curbs and street lamps.
-        for(int z=-15;z<=15;z++) {
-            for(int x=-3;x<=3;x++) put(l,at(o,f,x,0,z),Blocks.GRAY_CONCRETE.defaultBlockState());
-            put(l,at(o,f,-4,0,z),Blocks.STONE_BRICK_SLAB.defaultBlockState());
-            put(l,at(o,f,4,0,z),Blocks.STONE_BRICK_SLAB.defaultBlockState());
-            put(l,at(o,f,-5,0,z),Blocks.STONE_BRICKS.defaultBlockState());
-            put(l,at(o,f,5,0,z),Blocks.STONE_BRICKS.defaultBlockState());
-            put(l,at(o,f,0,1,z),z%2==0?Blocks.YELLOW_CONCRETE.defaultBlockState():Blocks.GRAY_CONCRETE.defaultBlockState());
-            if(z%6==0) {
-                put(l,at(o,f,-2,1,z),Blocks.WHITE_CONCRETE.defaultBlockState());
-                put(l,at(o,f,2,1,z),Blocks.WHITE_CONCRETE.defaultBlockState());
-            }
-            if(z%10==0) for(int side : new int[]{-5,5}) {
+        // Four-lane boulevard with sidewalks, curbs, broken lane markings, crosswalks and street lamps.
+        for(int z=-23;z<=23;z++) {
+            for(int x=-5;x<=5;x++) put(l,at(o,f,x,0,z),Blocks.GRAY_CONCRETE.defaultBlockState());
+            for(int side : new int[]{-6,6}) put(l,at(o,f,side,0,z),Blocks.STONE_BRICK_SLAB.defaultBlockState());
+            for(int side : new int[]{-7,7}) put(l,at(o,f,side,0,z),Blocks.STONE_BRICKS.defaultBlockState());
+            for(int side : new int[]{-8,8}) put(l,at(o,f,side,0,z),Blocks.GRASS_BLOCK.defaultBlockState());
+            if(z%5==0) for(int x : new int[]{-3,-1,1,3}) put(l,at(o,f,x,1,z),Blocks.WHITE_CONCRETE.defaultBlockState());
+            put(l,at(o,f,0,1,z),Blocks.YELLOW_CONCRETE.defaultBlockState());
+            if(z%2==0) put(l,at(o,f,0,2,z),Blocks.YELLOW_CONCRETE.defaultBlockState());
+            if(z%12==0) for(int side : new int[]{-8,8}) {
                 put(l,at(o,f,side,1,z),Blocks.IRON_BARS.defaultBlockState());
                 put(l,at(o,f,side,2,z),Blocks.IRON_BARS.defaultBlockState());
-                put(l,at(o,f,side,3,z),Blocks.LANTERN.defaultBlockState());
+                put(l,at(o,f,side,3,z),Blocks.IRON_BARS.defaultBlockState());
+                put(l,at(o,f,side,4,z),Blocks.LANTERN.defaultBlockState());
+                put(l,at(o,f,side,5,z),Blocks.IRON_BARS.defaultBlockState());
             }
         }
+        for(int z : new int[]{-22,22}) for(int x=-5;x<=5;x+=2)
+            for(int dz=0;dz<=1;dz++) put(l,at(o,f,x,1,z+dz),Blocks.WHITE_CONCRETE.defaultBlockState());
+        for(int z=-20;z<=20;z+=8) for(int side : new int[]{-7,7})
+            put(l,at(o,f,side,1,z),Blocks.IRON_TRAPDOOR.defaultBlockState());
     }
 
     private static void buildCheckpoint(Level l, BlockPos o, Direction f) {
