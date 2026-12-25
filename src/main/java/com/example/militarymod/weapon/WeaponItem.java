@@ -79,7 +79,33 @@ public class WeaponItem extends Item {
         if (!stack.hasTag() || !stack.getTag().contains("LoadedAmmo")) {
             stack.getOrCreateTag().putInt("LoadedAmmo", magazineSize);
         }
-        return stack.getTag().getInt("LoadedAmmo");
+        int loaded = Math.max(0, Math.min(magazineSize, stack.getTag().getInt("LoadedAmmo")));
+        stack.getTag().putInt("LoadedAmmo", loaded);
+        return loaded;
+    }
+
+    private int countAmmo(Player player) {
+        int count = 0;
+        Item ammoItem = ammoKind.item();
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack ammo = player.getInventory().getItem(slot);
+            if (!ammo.isEmpty() && ammo.is(ammoItem)) count += ammo.getCount();
+        }
+        return count;
+    }
+
+    private int consumeAmmo(Player player, int requested) {
+        int remaining = Math.max(0, requested);
+        Item ammoItem = ammoKind.item();
+        for (int slot = 0; slot < player.getInventory().getContainerSize() && remaining > 0; slot++) {
+            ItemStack ammo = player.getInventory().getItem(slot);
+            if (!ammo.isEmpty() && ammo.is(ammoItem)) {
+                int moved = Math.min(remaining, ammo.getCount());
+                ammo.shrink(moved);
+                remaining -= moved;
+            }
+        }
+        return requested - remaining;
     }
 
     private void reload(ItemStack weapon, Player player) {
@@ -94,19 +120,13 @@ public class WeaponItem extends Item {
             player.displayClientMessage(new TextComponent("MAGAZINE FULL"), true);
             return;
         }
-        Item ammoItem = ammoKind.item();
-        for (int slot = 0; slot < player.getInventory().getContainerSize() && needed > 0; slot++) {
-            ItemStack ammo = player.getInventory().getItem(slot);
-            if (!ammo.isEmpty() && ammo.is(ammoItem)) {
-                int moved = Math.min(needed, ammo.getCount());
-                ammo.shrink(moved);
-                needed -= moved;
-            }
-        }
-        int transferred = magazineSize - loaded - needed;
-        if (transferred > 0) {
+        // Reserve the intended amount without consuming it yet. Ammo is only
+        // removed when the reload completes, so moving/dropping the weapon or
+        // interrupting its inventory tick cannot silently delete ammunition.
+        int reserved = Math.min(needed, countAmmo(player));
+        if (reserved > 0) {
             tag.putBoolean("Reloading", true);
-            tag.putInt("ReloadAmount", transferred);
+            tag.putInt("ReloadAmount", reserved);
             tag.putInt("ReloadTicksRemaining", Math.max(1, reloadTicks));
             player.displayClientMessage(new TextComponent("RELOADING..."), true);
         } else {
@@ -125,16 +145,16 @@ public class WeaponItem extends Item {
             tag.putInt("ReloadTicksRemaining", remaining);
             return;
         }
+        if (!(entity instanceof Player player)) return;
         int loaded = getLoaded(stack);
-        int amount = tag.getInt("ReloadAmount");
-        tag.putInt("LoadedAmmo", Math.min(magazineSize, loaded + amount));
+        int reserved = Math.max(0, Math.min(tag.getInt("ReloadAmount"), magazineSize - loaded));
+        int consumed = consumeAmmo(player, reserved);
+        tag.putInt("LoadedAmmo", Math.min(magazineSize, loaded + consumed));
         tag.remove("Reloading");
         tag.remove("ReloadAmount");
         tag.remove("ReloadTicksRemaining");
-        if (entity instanceof Player player) {
-            player.displayClientMessage(new TextComponent("RELOAD COMPLETE: "
-                    + tag.getInt("LoadedAmmo") + "/" + magazineSize), true);
-        }
+        player.displayClientMessage(new TextComponent("RELOAD COMPLETE: "
+                + tag.getInt("LoadedAmmo") + "/" + magazineSize), true);
     }
 
     @Override
