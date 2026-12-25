@@ -4,6 +4,7 @@ import com.example.militarymod.network.SeatNetwork;
 import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
 import net.minecraft.client.gui.screens.Screen;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -59,7 +60,7 @@ public class SeatMenuScreen extends Screen {
     }
 
     @Override
-    public void render(net.minecraft.client.gui.PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
+    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
         renderBackground(poseStack);
         drawCenteredString(poseStack, font, title, width / 2, height / 2 - (capacity() * 26) / 2 - 24, 0xFFFFFF);
         super.render(poseStack, mouseX, mouseY, partialTick);
