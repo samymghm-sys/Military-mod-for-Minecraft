@@ -23,7 +23,7 @@ This is an actively developed early build. It is **not yet the complete Phase 1 
 - Humvee now has synchronized condition (160 HP), accepts damage, saves its condition, and can be repaired by interacting with it while holding a Field Repair Kit (restores up to 45 HP). While driving, a compact action-bar HUD displays condition and basic driving/exit controls.
 - Apache helicopter prototype is now registered as an item/entity with a custom faceted 3D renderer (tapered fuselage, glazed cockpit, engine/exhaust housings, tail boom and fin, stub wings, decorative rocket pods, landing gear, sensor turret), main and tail rotors with synchronized spin-up/spin-down, pilot and gunner seat positions, server-side flight movement, 260 condition, damage persistence, and a pilot condition/control action-bar. Spawn it with the AH-64 Apache Helicopter item. This is a custom in-code mesh, not a finished SBW-quality textured asset; weapon pods are currently visual only and there is no firing system, passenger/gunner seat, rotor audio, damage effects, or dedicated flight HUD yet.
 - Additional vehicles (tank, Jeep), additional vehicle families, functional vehicle-mounted weapon/turret systems, component-specific damage, overheating, fire, explosions, lean-out, lowered-weapon transitions, blueprint crafting, and detailed bespoke weapon meshes/textures remain outstanding.
-- Dedicated-server and in-game runtime testing has not yet been verified. The current vehicle seat menu is compile-checked but still needs multiplayer validation; seat occupancy labels can be stale until a server-authoritative occupancy response is added.
+- Dedicated-server and in-game runtime testing has not yet been verified. The seat menu reads synchronized occupant-name data from the vehicle entities and seat changes are validated server-side, but actual multiplayer behavior, reconnects, and rapid seat-change races still require in-game validation.
 
 ## Controls currently available
 - Right-click with a weapon: fire.
@@ -42,11 +42,12 @@ Requires JDK 17. The GitHub Actions workflow is configured to run Gradle 7.5.1 a
 - GeckoLib is not currently required because no GeckoLib API is used in this early implementation.
 
 ## Release status
-A CI-compiled MVP JAR is available from the successful GitHub Actions run linked below. This confirms Java/Forge compilation and packaging only; it does not confirm in-game client/server behavior. The complete Phase 1 feature set is not finished. The Apache implementation is a flight-and-rendering prototype and still requires in-game testing and visual polish. The latest source commit `2c0605a3ed7a4cca8fd2c4acf87eebf61540e549` includes the live Humvee condition HUD. The previous CI run for commit `651beea97766c60a8372f16e30dce5df2af498ff` succeeded; a fresh build for the latest HUD commit is pending.
+A CI-compiled MVP JAR is available from the successful GitHub Actions run linked below. This confirms Java/Forge compilation and packaging only; it does not confirm in-game client/server behavior. The complete Phase 1 feature set is not finished. The Apache implementation is a flight-and-rendering prototype and still requires in-game testing and visual polish. The latest CI build should be checked from the Actions tab; a successful build confirms compilation and packaging only, not runtime correctness.
 
 ### Recent development notes
 - Fixed duplicate Apache renderer registration.
-- Seat switching now checks the requested seat before dismounting, rejects remote seat-change packets, and synchronizes seat occupant names to clients so the Alt menu can display the occupying player's name.
+- Seat switching checks the requested seat before dismounting, rejects remote seat-change packets, and synchronizes occupant names to clients. The menu displays occupied/free status from that synchronized data; multiplayer testing remains outstanding.
+- Weapon reload now reserves the required ammo count and consumes it only when the timed reload completes. This prevents ammo from being lost merely because the weapon is moved or temporarily stops receiving inventory ticks. Loaded-ammo NBT is also clamped to the configured magazine size.
 - Apache rotor speed now ramps up/down rather than jumping instantly to a fixed spin rate; available lift is tied to rotor speed. Both current vehicle prototypes emit smoke when badly damaged and an explosion cue when destroyed.
 - Humvee wheel rotation is synchronized and driven by vehicle movement.
 - All fourteen handheld weapons now have individual 3D item geometry. Visual inspection and in-game hand-position tuning remain outstanding.
