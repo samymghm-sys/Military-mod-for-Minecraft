@@ -40,7 +40,7 @@ public abstract class APCEntity extends HumveeEntity {
         for (int i = 0; i < 10; i++) { entityData.define(APC_SEAT_NAMES[i], ""); entityData.define(APC_SEAT_UUIDS[i], ""); }
     }
 
-    @Override public void tick() { super.tick(); if (!level.isClientSide) syncAPCSeats(); }
+
 
     private void syncAPCSeats() {
         String[] names = new String[10]; String[] uuids = new String[10];
@@ -99,7 +99,7 @@ public abstract class APCEntity extends HumveeEntity {
         level.playSound(null, blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.0F, 0.8F);
     }
 
-    @Override public void tick() { super.tick(); if (roofGunCooldown > 0) roofGunCooldown--; }
+    @Override public void tick() { super.tick(); if (!level.isClientSide) syncAPCSeats(); if (roofGunCooldown > 0) roofGunCooldown--; }
 
     /** Crouch-right-click toggles nearby infantry boarding or unloads the squad. */
     @Override public InteractionResult interact(Player player, InteractionHand hand) {
