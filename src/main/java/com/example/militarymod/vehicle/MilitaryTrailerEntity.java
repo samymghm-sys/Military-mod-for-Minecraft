@@ -52,8 +52,8 @@ public class MilitaryTrailerEntity extends Entity {
 
         double yaw = Math.toRadians(truck.getYRot());
         double distanceBehind = 3.15D;
-        double targetX = truck.getX() - Math.sin(yaw) * distanceBehind;
-        double targetZ = truck.getZ() + Math.cos(yaw) * distanceBehind;
+        double targetX = truck.getX() + Math.sin(yaw) * distanceBehind;
+        double targetZ = truck.getZ() - Math.cos(yaw) * distanceBehind;
         setPos(targetX, truck.getY() + 0.04D, targetZ);
         setYRot(truck.getYRot());
         setDeltaMovement(Vec3.ZERO);
