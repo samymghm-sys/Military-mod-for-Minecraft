@@ -6,10 +6,11 @@ import com.example.militarymod.vehicle.HumveeEntity;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.ClientRegistry;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(modid = MilitaryMod.MOD_ID, value = Dist.CLIENT)
@@ -21,9 +22,11 @@ public final class VehicleSeatKeys {
     @Mod.EventBusSubscriber(modid = MilitaryMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static final class Registration {
         @SubscribeEvent
-        public static void registerKeys(RegisterKeyMappingsEvent event) {
-            OPEN_SEATS = new KeyMapping("key.militarymod.vehicle_seats", GLFW.GLFW_KEY_LEFT_ALT, "key.categories.gameplay");
-            event.register(OPEN_SEATS);
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> {
+                OPEN_SEATS = new KeyMapping("key.militarymod.vehicle_seats", GLFW.GLFW_KEY_LEFT_ALT, "key.categories.gameplay");
+                ClientRegistry.registerKeyBinding(OPEN_SEATS);
+            });
         }
     }
 
