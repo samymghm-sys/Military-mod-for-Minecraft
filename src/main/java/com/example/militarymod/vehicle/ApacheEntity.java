@@ -46,13 +46,13 @@ public class ApacheEntity extends Entity {
             Vec3 side = new Vec3(forward.z, 0, -forward.x);
             double forwardInput = pilot.zza;
             double sideInput = pilot.xxa;
-            double lift = pilot.isCrouching() ? -0.075 : pilot.getAbilities().flying || pilot.getJumping() ? 0.11 : 0.025;
+            double lift = pilot.isCrouching() ? -0.075 : 0.025;
             Vec3 desired = forward.scale(forwardInput * 0.12).add(side.scale(sideInput * 0.075))
                     .add(0, lift, 0);
             setDeltaMovement(motion.scale(0.82).add(desired));
             if (!level.isClientSide && tickCount % 20 == 0) {
                 pilot.displayClientMessage(new TextComponent("AH-64 APACHE | CONDITION " + (int)getVehicleHealth()
-                        + "/" + (int)MAX_HEALTH + " | W/S: PITCH  A/D: BANK  SPACE: LIFT  SHIFT: DESCEND"), true);
+                        + "/" + (int)MAX_HEALTH + " | W/S: PITCH  A/D: BANK  SHIFT: DESCEND  HOVER: AUTO"), true);
             }
         } else {
             setDeltaMovement(motion.multiply(0.94, 0.96, 0.94).add(0, -0.015, 0));
