@@ -2,6 +2,7 @@ package com.example.militarymod.weapon;
 
 import com.example.militarymod.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -17,6 +19,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
+import java.util.List;
 
 public class WeaponItem extends Item {
     private final int magazineSize;
@@ -123,6 +126,20 @@ public class WeaponItem extends Item {
         if (entity instanceof Player player) {
             player.displayClientMessage(new TextComponent("RELOAD COMPLETE: "
                     + tag.getInt("LoadedAmmo") + "/" + magazineSize), true);
+        }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+        CompoundTag tag = stack.getTag();
+        int loaded = tag != null && tag.contains("LoadedAmmo")
+                ? tag.getInt("LoadedAmmo") : magazineSize;
+        tooltip.add(new TextComponent("Magazine: " + loaded + "/" + magazineSize));
+        tooltip.add(new TextComponent("Ammo: " + ammoKind.name()));
+        tooltip.add(new TextComponent("Damage: " + damage));
+        tooltip.add(new TextComponent("Reload: " + String.format(java.util.Locale.ROOT, "%.1f", reloadTicks / 20.0) + "s"));
+        if (tag != null && tag.getBoolean("Reloading")) {
+            tooltip.add(new TextComponent("Reloading: " + tag.getInt("ReloadTicksRemaining") + " ticks"));
         }
     }
 
