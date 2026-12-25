@@ -2,6 +2,8 @@ package com.example.militarymod.menu;
 
 import com.example.militarymod.registry.ModMenus;
 import com.example.militarymod.vehicle.MilitaryTruckEntity;
+import com.example.militarymod.vehicle.MilitaryTrailerEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -13,22 +15,26 @@ import net.minecraft.world.item.ItemStack;
 
 public class TruckCargoMenu extends AbstractContainerMenu {
     private final Container cargo;
-    private final MilitaryTruckEntity truck;
+    private final Entity cargoEntity;
 
     public TruckCargoMenu(int id, Inventory playerInventory, FriendlyByteBuf data) {
-        this(id, playerInventory, findTruck(playerInventory, data));
+        this(id, playerInventory, findCargoEntity(playerInventory, data));
     }
 
-    private static MilitaryTruckEntity findTruck(Inventory inventory, FriendlyByteBuf data) {
+    private static Entity findCargoEntity(Inventory inventory, FriendlyByteBuf data) {
         int entityId = data.readVarInt();
-        if (inventory.player.level.getEntity(entityId) instanceof MilitaryTruckEntity found) return found;
-        return null;
+        Entity found = inventory.player.level.getEntity(entityId);
+        return found instanceof Container ? found : null;
     }
 
-    public TruckCargoMenu(int id, Inventory playerInventory, MilitaryTruckEntity truck) {
+    public TruckCargoMenu(int id, Inventory playerInventory, MilitaryTruckEntity truck) { this(id, playerInventory, (Entity)truck); }
+
+    public TruckCargoMenu(int id, Inventory playerInventory, MilitaryTrailerEntity trailer) { this(id, playerInventory, (Entity)trailer); }
+
+    private TruckCargoMenu(int id, Inventory playerInventory, Entity cargoEntity) {
         super(ModMenus.TRUCK_CARGO.get(), id);
-        this.truck = truck;
-        this.cargo = truck == null ? new SimpleContainer(MilitaryTruckEntity.CARGO_SLOTS) : truck;
+        this.cargoEntity = cargoEntity;
+        this.cargo = cargoEntity instanceof Container container ? container : new SimpleContainer(MilitaryTruckEntity.CARGO_SLOTS);
 
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
@@ -47,7 +53,7 @@ public class TruckCargoMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return truck != null && truck.isAlive() && player.distanceToSqr(truck) <= 64.0D;
+        return cargoEntity != null && cargoEntity.isAlive() && player.distanceToSqr(cargoEntity) <= 64.0D;
     }
 
     @Override

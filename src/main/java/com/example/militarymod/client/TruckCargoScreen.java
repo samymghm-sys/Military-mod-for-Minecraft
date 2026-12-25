@@ -39,7 +39,7 @@ public class TruckCargoScreen extends AbstractContainerScreen<TruckCargoMenu> {
 
     @Override
     protected void renderLabels(PoseStack poseStack, int mouseX, int mouseY) {
-        font.draw(poseStack, new TextComponent("M939 CARGO"), 8, 6, 0xFFFFFF);
+        font.draw(poseStack, new TextComponent("VEHICLE CARGO"), 8, 6, 0xFFFFFF);
         font.draw(poseStack, new TextComponent("PLAYER"), 8, 72, 0xFFFFFF);
     }
 }
