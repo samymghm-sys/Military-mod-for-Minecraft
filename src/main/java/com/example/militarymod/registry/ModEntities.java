@@ -3,6 +3,8 @@ package com.example.militarymod.registry;
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.infantry.SoldierEntity;
 import com.example.militarymod.vehicle.HumveeEntity;
+import com.example.militarymod.vehicle.M113Entity;
+import com.example.militarymod.vehicle.StrykerEntity;
 import com.example.militarymod.vehicle.MilitaryTruckEntity;
 import com.example.militarymod.vehicle.MilitaryTrailerEntity;
 import com.example.militarymod.vehicle.ApacheEntity;
@@ -35,6 +37,13 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<MilitaryTrailerEntity>> MILITARY_TRAILER = ENTITIES.register("military_trailer",
             () -> EntityType.Builder.<MilitaryTrailerEntity>of(MilitaryTrailerEntity::new, MobCategory.MISC)
                     .sized(2.1F, 1.5F).clientTrackingRange(10).updateInterval(2).build("militarymod:military_trailer"));
+
+    public static final RegistryObject<EntityType<M113Entity>> M113 = ENTITIES.register("m113_apc",
+            () -> EntityType.Builder.<M113Entity>of(M113Entity::new, MobCategory.MISC)
+                    .sized(2.5F, 2.0F).clientTrackingRange(12).updateInterval(2).build("militarymod:m113_apc"));
+    public static final RegistryObject<EntityType<StrykerEntity>> STRYKER = ENTITIES.register("stryker_apc",
+            () -> EntityType.Builder.<StrykerEntity>of(StrykerEntity::new, MobCategory.MISC)
+                    .sized(2.6F, 2.0F).clientTrackingRange(12).updateInterval(2).build("militarymod:stryker_apc"));
 
     public static final RegistryObject<EntityType<HumveeEntity>> HUMVEE = ENTITIES.register("humvee",
             () -> EntityType.Builder.<HumveeEntity>of(HumveeEntity::new, MobCategory.MISC)
