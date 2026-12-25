@@ -134,3 +134,4 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - Enter the second seat to operate the roof station; hold G to fire its server-validated arcade burst. The driver remains in seat one and controls movement.
 - Both renderers include a roof-mounted remote station. A player in the second (gunner) seat can hold G to fire a server-validated arcade burst (12 damage, short cooldown, 38-block maximum range); the weapon is a gameplay abstraction.
 - Added dedicated 32×32 pixel-art inventory icons for both APC spawn items.
+- APC troop boarding reserves the driver and roof-gunner positions for players; NPCs use the eight rear troop seats.
