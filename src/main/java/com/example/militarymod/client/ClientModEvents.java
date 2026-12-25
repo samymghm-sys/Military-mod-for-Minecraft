@@ -13,6 +13,7 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.HUMVEE.get(), HumveeRenderer::new);
+        event.registerEntityRenderer(ModEntities.MILITARY_TRUCK.get(), MilitaryTruckRenderer::new);
         event.registerEntityRenderer(ModEntities.APACHE.get(), ApacheRenderer::new);
         event.registerEntityRenderer(ModEntities.BLACK_HAWK.get(), c -> new ApacheRenderer(c));
         event.registerEntityRenderer(ModEntities.CHINOOK.get(), c -> new ApacheRenderer(c));
