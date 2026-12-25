@@ -67,3 +67,12 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 - Includes a dedicated low-poly renderer with an extended cargo bed, sideboards, rear gate, and canvas cover.
 - Spawn item: `military_truck_spawn`.
 - This is the first truck prototype; specialized cargo inventory, load/unload interactions, and additional truck variants are planned follow-up work.
+
+
+### Truck cargo storage
+
+- The M939 cargo truck has 27 persistent cargo slots.
+- Crouch + right-click while holding an item to store as much of that stack as fits.
+- Crouch + right-click with an empty hand to withdraw the first stored stack.
+- Items are saved in the truck entity's NBT and remain after saving/reloading the world.
+- If the player's inventory is full during withdrawal, the item is dropped beside the truck.
