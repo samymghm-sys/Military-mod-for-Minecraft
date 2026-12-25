@@ -21,6 +21,7 @@ import net.minecraftforge.network.NetworkHooks;
 public class ApacheEntity extends Entity {
     private static final EntityDataAccessor<Float> HEALTH = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> ROTOR = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> ROTOR_SPEED = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.FLOAT);
     public static final float MAX_HEALTH = 260.0F;
 
     public ApacheEntity(EntityType<? extends ApacheEntity> type, Level level) { super(type, level); }
@@ -28,15 +29,22 @@ public class ApacheEntity extends Entity {
     @Override protected void defineSynchedData() {
         entityData.define(HEALTH, MAX_HEALTH);
         entityData.define(ROTOR, 0.0F);
+        entityData.define(ROTOR_SPEED, 0.0F);
     }
     public float getVehicleHealth() { return entityData.get(HEALTH); }
-    public float getRotorAngle(float partial) { return entityData.get(ROTOR) + partial * 48.0F; }
+    public float getRotorAngle(float partial) { return entityData.get(ROTOR) + partial * entityData.get(ROTOR_SPEED); }
+    public float getRotorSpeed() { return entityData.get(ROTOR_SPEED); }
     private void setHealth(float h) { entityData.set(HEALTH, Math.max(0, Math.min(MAX_HEALTH, h))); }
 
     @Override public void tick() {
         super.tick();
         if (!level.isClientSide) {
-            entityData.set(ROTOR, (entityData.get(ROTOR) + (getControllingPassenger() == null ? 8.0F : 48.0F)) % 360.0F);
+            float targetRotorSpeed = getControllingPassenger() == null ? 0.0F : 48.0F;
+            float currentRotorSpeed = entityData.get(ROTOR_SPEED);
+            float nextRotorSpeed = currentRotorSpeed + (targetRotorSpeed - currentRotorSpeed) * 0.035F;
+            if (Math.abs(nextRotorSpeed - targetRotorSpeed) < 0.05F) nextRotorSpeed = targetRotorSpeed;
+            entityData.set(ROTOR_SPEED, nextRotorSpeed);
+            entityData.set(ROTOR, (entityData.get(ROTOR) + nextRotorSpeed) % 360.0F);
         }
         Vec3 motion = getDeltaMovement();
         if (getControllingPassenger() instanceof Player pilot) {
@@ -46,7 +54,8 @@ public class ApacheEntity extends Entity {
             Vec3 side = new Vec3(forward.z, 0, -forward.x);
             double forwardInput = pilot.zza;
             double sideInput = pilot.xxa;
-            double lift = pilot.isCrouching() ? -0.075 : 0.025;
+            double rotorPower = Math.min(1.0, getRotorSpeed() / 48.0);
+            double lift = pilot.isCrouching() ? -0.075 : 0.035 * rotorPower;
             Vec3 desired = forward.scale(forwardInput * 0.12).add(side.scale(sideInput * 0.075))
                     .add(0, lift, 0);
             setDeltaMovement(motion.scale(0.82).add(desired));
