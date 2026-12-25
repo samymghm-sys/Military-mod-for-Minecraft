@@ -29,7 +29,7 @@ public class HumveeEntity extends Entity {
         }
         if (!level.isClientSide) {
             move(MoverType.SELF, getDeltaMovement());
-            if (onGround()) setDeltaMovement(getDeltaMovement().x, 0, getDeltaMovement().z);
+            if (isOnGround()) setDeltaMovement(getDeltaMovement().x, 0, getDeltaMovement().z);
         }
     }
 
