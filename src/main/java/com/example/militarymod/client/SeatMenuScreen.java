@@ -50,10 +50,11 @@ public class SeatMenuScreen extends Screen {
             boolean ownSeat = player.getVehicle() == vehicle
                     && player.getPersistentData().getInt("militarymod_seat") == i;
             String status = ownSeat ? " (YOU)" : occupied ? " (OCCUPIED)" : " (FREE)";
-            Button button = Button.builder(new TextComponent(seatName(i) + status), b -> {
+            Button button = new Button(this.width / 2 - 105, top + i * 26, 210, 20,
+                    new TextComponent(seatName(i) + status), b -> {
                 if (!ownSeat && !occupied) SeatNetwork.selectSeat(vehicle.getId(), seat);
                 onClose();
-            }).bounds(this.width / 2 - 105, top + i * 26, 210, 20).build();
+            });
             button.active = ownSeat || !occupied;
             addRenderableWidget(button);
         }
