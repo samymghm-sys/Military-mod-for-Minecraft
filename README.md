@@ -34,6 +34,10 @@ This is an actively developed early build. It is **not yet the complete Phase 1 
 - Interact with the Humvee while holding a Field Repair Kit to restore up to 45 vehicle condition (consumes one kit outside creative). The Humvee has 160 condition and can be damaged.
 - While riding a Humvee or helicopter, press Left Alt to open the vehicle seat menu. It lists role names and occupied/free status; selecting an available position requests the seat change on the server. Pilot position controls helicopter movement. From a helicopter gunner seat, hold G to fire and press R to reload. Each gunner station has independent ammunition. Seat menu and gunner behavior still need in-game multiplayer testing.
 
+## Main battle tank collection
+
+Four rideable tank variants are now registered: M1 Abrams, T-90, Leopard 2A6, and Challenger 2. They share a tracked low-poly hull/turret renderer and the existing ground-vehicle driving and seat framework. Each has its own arcade armor pool, cannon damage, and reload cooldown. Right-click a spawn item to create and mount a tank; crouch + right-click the tank to fire its main cannon. Tank armor values are saved with the entity. These are early gameplay/mesh prototypes; turret aiming, dedicated track animation, separate gunner controls, custom textures, and in-game balancing/testing remain future work.
+
 ## Build
 Requires JDK 17. The GitHub Actions workflow is configured to run Gradle 7.5.1 and execute gradle build --no-daemon. Check the Actions tab for the latest run and its artifact.
 
