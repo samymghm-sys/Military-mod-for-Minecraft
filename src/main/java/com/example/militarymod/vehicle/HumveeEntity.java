@@ -32,6 +32,10 @@ public class HumveeEntity extends Entity {
     public void tick() {
         super.tick();
         if (isVehicle() && getControllingPassenger() instanceof Player driver) {
+            if (!level.isClientSide && tickCount % 20 == 0) {
+                driver.displayClientMessage(new TextComponent("HUMVEE | CONDITION " + (int)getVehicleHealth()
+                        + "/" + (int)MAX_HEALTH + " | W/S: DRIVE | SHIFT: EXIT"), true);
+            }
             Vec3 look = driver.getLookAngle();
             Vec3 forward = new Vec3(look.x, 0, look.z);
             if (forward.lengthSqr() > 1.0E-5) forward = forward.normalize();
