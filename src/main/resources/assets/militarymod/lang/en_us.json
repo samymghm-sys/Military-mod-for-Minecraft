@@ -1,6 +1,7 @@
 {
   "item.militarymod.field_repair_kit":"Field Repair Kit",
   "item.militarymod.humvee_spawn":"Humvee Spawn Device",
+  "entity.militarymod.humvee":"Humvee",
   "item.militarymod.handgun_ammo":"Handgun Ammunition",
   "item.militarymod.rifle_ammo":"Rifle Ammunition",
   "item.militarymod.sniper_ammo":"Sniper Ammunition",
