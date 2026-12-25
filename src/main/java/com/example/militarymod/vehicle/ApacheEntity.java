@@ -93,6 +93,14 @@ public class ApacheEntity extends Entity {
         }
         return -1;
     }
+    @Override
+    public Entity getControllingPassenger() {
+        for (Entity passenger : getPassengers()) {
+            if (passenger.getPersistentData().getInt("militarymod_seat") == 0) return passenger;
+        }
+        return null;
+    }
+
     @Override public double getPassengersRidingOffset() { return 0.05; }
     @Override public void positionRider(Entity passenger) {
         if (!hasPassenger(passenger)) return;
