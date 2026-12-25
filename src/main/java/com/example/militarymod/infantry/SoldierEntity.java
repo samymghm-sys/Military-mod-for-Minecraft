@@ -4,6 +4,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -25,21 +30,46 @@ public class SoldierEntity extends PathfinderMob {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 24.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D);
+                .add(Attributes.FOLLOW_RANGE, 32.0D)
+                .add(Attributes.ATTACK_DAMAGE, 4.0D)
+                .add(Attributes.ARMOR, 6.0D);
     }
 
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.15D, true));
         goalSelector.addGoal(2, new FollowNearbyPlayerGoal(this, 1.12D, 3.0D, 18.0D));
-        goalSelector.addGoal(7, new RandomStrollGoal(this, 0.8D));
+        goalSelector.addGoal(7, new GuardStrollGoal(this, 0.8D));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true));
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (player.isCrouching() && player.getItemInHand(hand).isEmpty()) {
+            if (!level.isClientSide) {
+                boolean hold = !getPersistentData().getBoolean("militarymod_hold_position");
+                getPersistentData().putBoolean("militarymod_hold_position", hold);
+                getNavigation().stop();
+                player.displayClientMessage(new net.minecraft.network.chat.TextComponent(hold ? "SOLDIER: HOLD POSITION" : "SOLDIER: FOLLOW ME"), true);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return super.mobInteract(player, hand);
     }
 
     @Override
     public boolean isPersistenceRequired() {
         return true;
+    }
+
+    private static final class GuardStrollGoal extends RandomStrollGoal {
+        private final SoldierEntity soldier;
+        private GuardStrollGoal(SoldierEntity soldier, double speed) { super(soldier, speed); this.soldier = soldier; }
+        @Override public boolean canUse() { return !soldier.isPassenger() && !soldier.getPersistentData().getBoolean("militarymod_hold_position") && super.canUse(); }
     }
 
     private static final class FollowNearbyPlayerGoal extends Goal {
@@ -59,7 +89,7 @@ public class SoldierEntity extends PathfinderMob {
 
         @Override
         public boolean canUse() {
-            if (soldier.isPassenger()) return false;
+            if (soldier.isPassenger() || soldier.getPersistentData().getBoolean("militarymod_hold_position")) return false;
             Player nearest = soldier.level.getNearestPlayer(soldier, searchDistance);
             if (nearest == null || nearest.isSpectator()) return false;
             target = nearest;
@@ -68,7 +98,7 @@ public class SoldierEntity extends PathfinderMob {
 
         @Override
         public boolean canContinueToUse() {
-            return !soldier.isPassenger() && target != null && target.isAlive() && !target.isSpectator()
+            return !soldier.isPassenger() && !soldier.getPersistentData().getBoolean("militarymod_hold_position") && target != null && target.isAlive() && !target.isSpectator()
                     && soldier.distanceToSqr(target) > stopDistance * stopDistance
                     && soldier.distanceToSqr(target) < searchDistance * searchDistance * 1.8D;
         }
