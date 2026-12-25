@@ -162,7 +162,7 @@ public class ApacheEntity extends Entity {
     @Override public double getPassengersRidingOffset() { return 0.05; }
     @Override public void positionRider(Entity passenger) {
         if (!hasPassenger(passenger)) return;
-        int seat = Math.max(0, Math.min(1, passenger.getPersistentData().getInt("militarymod_seat")));
+        int seat = Math.max(0, Math.min(1, getSeatIndex(passenger)));
         double localX = seat == 0 ? -0.22 : 0.22;
         double localZ = -0.18;
         double yaw = Math.toRadians(getYRot());
