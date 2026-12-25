@@ -3,6 +3,7 @@ package com.example.militarymod.registry;
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.vehicle.HumveeEntity;
 import com.example.militarymod.vehicle.MilitaryTruckEntity;
+import com.example.militarymod.vehicle.MilitaryTrailerEntity;
 import com.example.militarymod.vehicle.ApacheEntity;
 import com.example.militarymod.vehicle.BlackHawkEntity;
 import com.example.militarymod.vehicle.ChinookEntity;
@@ -21,6 +22,10 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<MilitaryTruckEntity>> MILITARY_TRUCK = ENTITIES.register("military_truck",
             () -> EntityType.Builder.<MilitaryTruckEntity>of(MilitaryTruckEntity::new, MobCategory.MISC)
                     .sized(2.4F, 2.1F).clientTrackingRange(10).updateInterval(2).build("militarymod:military_truck"));
+
+    public static final RegistryObject<EntityType<MilitaryTrailerEntity>> MILITARY_TRAILER = ENTITIES.register("military_trailer",
+            () -> EntityType.Builder.<MilitaryTrailerEntity>of(MilitaryTrailerEntity::new, MobCategory.MISC)
+                    .sized(2.1F, 1.5F).clientTrackingRange(10).updateInterval(2).build("militarymod:military_trailer"));
 
     public static final RegistryObject<EntityType<HumveeEntity>> HUMVEE = ENTITIES.register("humvee",
             () -> EntityType.Builder.<HumveeEntity>of(HumveeEntity::new, MobCategory.MISC)
