@@ -8,6 +8,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
@@ -18,6 +21,7 @@ import java.util.*;
 import java.util.function.Supplier;
 
 /** Server-authoritative, same-server party and invitation system. */
+@Mod.EventBusSubscriber(modid = MilitaryMod.MOD_ID)
 public final class PartyNetwork {
     private static final String VERSION = "1";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
@@ -149,7 +153,10 @@ public final class PartyNetwork {
                 if (members != null) for (UUID id : members) {
                     LEADER_BY_MEMBER.remove(id);
                     ServerPlayer member = player.getServer().getPlayerList().getPlayer(id);
-                    if (member != null && member != player) message(member, "The party leader disbanded the party.");
+                    if (member != null) {
+                        if (member != player) message(member, "The party leader disbanded the party.");
+                        sendData(member, false);
+                    }
                 }
                 message(player, "Party disbanded.");
             } else {
@@ -173,6 +180,11 @@ public final class PartyNetwork {
         }
     }
 
+    @SubscribeEvent
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getPlayer() instanceof ServerPlayer player) onLogout(player);
+    }
+
     public static void onLogout(ServerPlayer player) {
         UUID id = player.getUUID();
         INVITES.remove(id);
@@ -184,7 +196,10 @@ public final class PartyNetwork {
             if (members != null) for (UUID memberId : members) {
                 LEADER_BY_MEMBER.remove(memberId);
                 ServerPlayer member = player.getServer().getPlayerList().getPlayer(memberId);
-                if (member != null && !memberId.equals(id)) message(member, "Party ended because the leader left the server.");
+                if (member != null && !memberId.equals(id)) {
+                    message(member, "Party ended because the leader left the server.");
+                    sendData(member, false);
+                }
             }
         } else {
             LEADER_BY_MEMBER.remove(id);
