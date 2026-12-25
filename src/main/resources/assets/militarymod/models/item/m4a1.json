@@ -3,7 +3,6 @@
   "textures": {
     "metal": "minecraft:item/iron_ingot",
     "grip": "minecraft:item/coal",
-    "glass": "minecraft:item/ender_pearl",
     "accent": "minecraft:item/copper_ingot"
   },
   "elements": [
@@ -493,6 +492,74 @@
         6,
         10.5,
         10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#grip"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#grip"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#grip"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#grip"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#grip"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#grip"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        2.5,
+        6.5
+      ],
+      "to": [
+        9.5,
+        7,
+        9.5
       ],
       "faces": {
         "down": {
