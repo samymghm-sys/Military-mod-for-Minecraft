@@ -1,0 +1,133 @@
+package com.example.militarymod.weapon;
+
+import com.example.militarymod.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Comparator;
+
+public class WeaponItem extends Item {
+    private final int magazineSize;
+    private final int reloadTicks;
+    private final float damage;
+    private final int cooldownTicks;
+    private final AmmoKind ammoKind;
+    private final double range;
+
+    public WeaponItem(Properties properties, int magazineSize, int reloadTicks, float damage,
+                      int cooldownTicks, AmmoKind ammoKind, double range) {
+        super(properties.stacksTo(1));
+        this.magazineSize = magazineSize;
+        this.reloadTicks = reloadTicks;
+        this.damage = damage;
+        this.cooldownTicks = cooldownTicks;
+        this.ammoKind = ammoKind;
+        this.range = range;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack weapon = player.getItemInHand(hand);
+        if (player.isCrouching()) {
+            if (!level.isClientSide) reload(weapon, player);
+            return InteractionResultHolder.sidedSuccess(weapon, level.isClientSide);
+        }
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResultHolder.fail(weapon);
+        }
+        if (!level.isClientSide) {
+            int loaded = getLoaded(weapon);
+            if (loaded <= 0) {
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal("EMPTY — SNEAK + RIGHT CLICK TO RELOAD"), true);
+                return InteractionResultHolder.fail(weapon);
+            }
+            fire(level, player);
+            weapon.getOrCreateTag().putInt("LoadedAmmo", loaded - 1);
+            player.getCooldowns().addCooldown(this, cooldownTicks);
+        }
+        return InteractionResultHolder.sidedSuccess(weapon, level.isClientSide);
+    }
+
+    private int getLoaded(ItemStack stack) {
+        if (!stack.hasTag() || !stack.getTag().contains("LoadedAmmo")) {
+            stack.getOrCreateTag().putInt("LoadedAmmo", magazineSize);
+        }
+        return stack.getTag().getInt("LoadedAmmo");
+    }
+
+    private void reload(ItemStack weapon, Player player) {
+        int loaded = getLoaded(weapon);
+        int needed = magazineSize - loaded;
+        if (needed <= 0) return;
+        Item ammoItem = ammoKind.item();
+        for (int slot = 0; slot < player.getInventory().getContainerSize() && needed > 0; slot++) {
+            ItemStack ammo = player.getInventory().getItem(slot);
+            if (!ammo.isEmpty() && ammo.is(ammoItem)) {
+                int moved = Math.min(needed, ammo.getCount());
+                ammo.shrink(moved);
+                needed -= moved;
+            }
+        }
+        int transferred = magazineSize - loaded - needed;
+        if (transferred > 0) {
+            weapon.getOrCreateTag().putInt("LoadedAmmo", loaded + transferred);
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal("RELOADED " + (loaded + transferred) + "/" + magazineSize), true);
+        } else {
+            player.displayClientMessage(net.minecraft.network.chat.Component.literal("NO " + ammoKind.name() + " AMMO"), true);
+        }
+    }
+
+    private void fire(Level level, Player player) {
+        Vec3 start = player.getEyePosition();
+        Vec3 direction = player.getLookAngle().normalize();
+        Vec3 end = start.add(direction.scale(range));
+        BlockHitResult blockHit = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, player));
+        Vec3 rayEnd = blockHit.getType() == HitResult.Type.MISS ? end : blockHit.getLocation();
+        AABB search = new AABB(start, rayEnd).inflate(1.0);
+        LivingEntity target = level.getEntitiesOfClass(LivingEntity.class, search,
+                        entity -> entity != player && entity.isAlive() && entity.isPickable())
+                .stream()
+                .filter(entity -> {
+                    Vec3 toTarget = entity.getBoundingBox().getCenter().subtract(start);
+                    double along = toTarget.dot(direction);
+                    if (along < 0 || along > start.distanceTo(rayEnd)) return false;
+                    Vec3 closest = start.add(direction.scale(along));
+                    return entity.getBoundingBox().inflate(0.15).contains(closest);
+                })
+                .min(Comparator.comparingDouble(entity -> entity.distanceToSqr(player)))
+                .orElse(null);
+        if (target != null) {
+            target.hurt(net.minecraft.world.damagesource.DamageSource.playerAttack(player), damage);
+        }
+    }
+
+    public int getMagazineSize() { return magazineSize; }
+    public int getReloadTicks() { return reloadTicks; }
+    public float getWeaponDamage() { return damage; }
+    public AmmoKind getAmmoKind() { return ammoKind; }
+
+    public enum AmmoKind {
+        HANDGUN, RIFLE, SNIPER, SHOTGUN, HEAVY;
+        public Item item() {
+            return switch (this) {
+                case HANDGUN -> ModItems.HANDGUN_AMMO.get();
+                case RIFLE -> ModItems.RIFLE_AMMO.get();
+                case SNIPER -> ModItems.SNIPER_AMMO.get();
+                case SHOTGUN -> ModItems.SHOTGUN_AMMO.get();
+                case HEAVY -> ModItems.HEAVY_AMMO.get();
+            };
+        }
+    }
+}
