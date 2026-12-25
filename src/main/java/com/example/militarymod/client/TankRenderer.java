@@ -1,0 +1,70 @@
+package com.example.militarymod.client;
+
+import com.example.militarymod.vehicle.TankEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Matrix3f;
+import com.mojang.math.Matrix4f;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+
+public class TankRenderer extends EntityRenderer<TankEntity> {
+    private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/block/green_terracotta.png");
+    public TankRenderer(EntityRendererProvider.Context context) { super(context); shadowRadius = 1.5F; }
+    @Override public void render(TankEntity entity, float yaw, float partialTick, PoseStack stack, MultiBufferSource buffers, int light) {
+        stack.pushPose();
+        stack.translate(0.0D, 0.12D, 0.0D);
+        stack.mulPose(com.mojang.math.Vector3f.YP.rotationDegrees(180.0F - yaw));
+        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        PoseStack.Pose pose = stack.last();
+        int style = entity.tankStyle();
+        int hull = new int[]{0xFF596747,0xFF4F6048,0xFF667052,0xFF555C43}[style];
+        int dark = 0xFF242923, track = 0xFF252925, turret = new int[]{0xFF687653,0xFF59664C,0xFF78805B,0xFF62694F}[style];
+        // Wide tracked lower hull and upper glacis.
+        quad(pose,out,light,hull,p(-1.05F,0.42F,-1.65F),p(1.05F,0.42F,-1.65F),p(1.05F,0.88F,1.55F),p(-1.05F,0.88F,1.55F));
+        quad(pose,out,light,hull,p(-1.05F,0.88F,-1.65F),p(1.05F,0.88F,-1.65F),p(0.82F,1.16F,-0.92F),p(-0.82F,1.16F,-0.92F));
+        quad(pose,out,light,hull,p(-0.82F,1.16F,-0.92F),p(0.82F,1.16F,-0.92F),p(0.88F,1.08F,1.22F),p(-0.88F,1.08F,1.22F));
+        // Tracks and road wheels.
+        for (int side : new int[]{-1,1}) {
+            float x=side*1.02F;
+            quad(pose,out,light,track,p(x,0.22F,-1.55F),p(x,0.22F,1.55F),p(x,0.82F,1.55F),p(x,0.82F,-1.55F));
+            for(int i=0;i<5;i++) {
+                float z=-1.15F+i*0.57F;
+                disc(pose,out,light,x+side*0.012F,0.50F,z,0.28F,0xFF777B70);
+            }
+        }
+        // Turret ring, armored turret and long cannon.
+        quad(pose,out,light,dark,p(-0.68F,1.18F,-0.58F),p(0.68F,1.18F,-0.58F),p(0.68F,1.22F,0.70F),p(-0.68F,1.22F,0.70F));
+        quad(pose,out,light,turret,p(-0.66F,1.22F,-0.48F),p(0.66F,1.22F,-0.48F),p(0.56F,1.78F,0.35F),p(-0.56F,1.78F,0.35F));
+        quad(pose,out,light,turret,p(-0.56F,1.78F,0.35F),p(0.56F,1.78F,0.35F),p(0.42F,1.68F,0.82F),p(-0.42F,1.68F,0.82F));
+        quad(pose,out,light,dark,p(-0.13F,1.47F,-0.50F),p(0.13F,1.47F,-0.50F),p(0.13F,1.52F,-2.55F),p(-0.13F,1.52F,-2.55F));
+        quad(pose,out,light,0xFF899080,p(-0.17F,1.43F,-2.55F),p(0.17F,1.43F,-2.55F),p(0.17F,1.60F,-2.55F),p(-0.17F,1.60F,-2.55F));
+        // Commander hatch and side armor blocks.
+        quad(pose,out,light,dark,p(-0.32F,1.79F,0.10F),p(0.32F,1.79F,0.10F),p(0.32F,1.82F,0.48F),p(-0.32F,1.82F,0.48F));
+        for (int side : new int[]{-1,1}) {
+            float x=side*1.08F;
+            for(int i=0;i<4;i++) {
+                float z=-0.75F+i*0.62F;
+                quad(pose,out,light,0xFF777F60,p(x,0.82F,z),p(x,0.82F,z+0.42F),p(x,1.08F,z+0.42F),p(x,1.08F,z));
+            }
+        }
+        stack.popPose();
+        super.render(entity,yaw,partialTick,stack,buffers,light);
+    }
+    private static float[] p(float x,float y,float z){return new float[]{x,y,z};}
+    private static void disc(PoseStack.Pose pose,VertexConsumer out,int light,float x,float y,float z,float r,int color){
+        for(int i=0;i<12;i++){double a=i*Math.PI*2/12,b=(i+1)*Math.PI*2/12;
+            quad(pose,out,light,color,p(x,y+(float)Math.cos(a)*r,z+(float)Math.sin(a)*r),p(x,y+(float)Math.cos(b)*r,z+(float)Math.sin(b)*r),p(x+0.025F,y+(float)Math.cos(b)*r,z+(float)Math.sin(b)*r),p(x+0.025F,y+(float)Math.cos(a)*r,z+(float)Math.sin(a)*r));}
+    }
+    private static void quad(PoseStack.Pose pose,VertexConsumer out,int light,int color,float[] a,float[] b,float[] c,float[] d){triangle(pose,out,light,color,a,b,c);triangle(pose,out,light,color,a,c,d);}
+    private static void triangle(PoseStack.Pose pose,VertexConsumer out,int light,int color,float[] a,float[] b,float[] c){
+        float ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,len=(float)Math.sqrt(nx*nx+ny*ny+nz*nz);
+        if(len<1.0E-6F)return;nx/=len;ny/=len;nz/=len;vertex(pose,out,light,color,a,nx,ny,nz);vertex(pose,out,light,color,b,nx,ny,nz);vertex(pose,out,light,color,c,nx,ny,nz);}
+    private static void vertex(PoseStack.Pose pose,VertexConsumer out,int light,int color,float[] v,float nx,float ny,float nz){
+        Matrix4f m=pose.pose();Matrix3f n=pose.normal();out.vertex(m,v[0],v[1],v[2]).color((color>>16)&255,(color>>8)&255,color&255,(color>>>24)&255).uv(0.5F,0.5F).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n,nx,ny,nz).endVertex();}
+    @Override public ResourceLocation getTextureLocation(TankEntity entity){return TEXTURE;}
+}
