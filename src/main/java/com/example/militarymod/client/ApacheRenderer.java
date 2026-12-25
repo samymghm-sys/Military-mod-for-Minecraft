@@ -26,20 +26,20 @@ public class ApacheRenderer extends EntityRenderer<ApacheEntity> {
         PoseStack.Pose pose=ps.last();
 
         // Main armored fuselage: tapered nose, broad shoulders and narrow rear cabin.
-        quad(pose,v,light,0xFF485344,p(-.38f,.55f,-1.85f),p(.38f,.55f,-1.85f),p(.60f,.83f,-.95f),p(-.60f,.83f,-.95f));
-        quad(pose,v,light,0xFF59634D,p(-.60f,.83f,-.95f),p(.60f,.83f,-.95f),p(.67f,1.05f,-.10f),p(-.67f,1.05f,-.10f));
-        quad(pose,v,light,0xFF414B3E,p(-.67f,1.05f,-.10f),p(.67f,1.05f,-.10f),p(.43f,.90f,1.10f),p(-.43f,.90f,1.10f));
-        quad(pose,v,light,0xFF303A32,p(-.38f,.55f,-1.85f),p(-.43f,.90f,1.10f),p(.43f,.90f,1.10f),p(.38f,.55f,-1.85f));
-        quad(pose,v,light,0xFF354035,p(-.38f,.55f,-1.85f),p(-.60f,.83f,-.95f),p(-.67f,1.05f,-.10f),p(-.43f,.90f,1.10f));
-        quad(pose,v,light,0xFF354035,p(.38f,.55f,-1.85f),p(.60f,.83f,-.95f),p(.67f,1.05f,-.10f),p(.43f,.90f,1.10f));
+        quad(pose,v,light,0xFF485344,P(-.38f,.55f,-1.85f),P(.38f,.55f,-1.85f),P(.60f,.83f,-.95f),P(-.60f,.83f,-.95f));
+        quad(pose,v,light,0xFF59634D,P(-.60f,.83f,-.95f),P(.60f,.83f,-.95f),P(.67f,1.05f,-.10f),P(-.67f,1.05f,-.10f));
+        quad(pose,v,light,0xFF414B3E,P(-.67f,1.05f,-.10f),P(.67f,1.05f,-.10f),P(.43f,.90f,1.10f),P(-.43f,.90f,1.10f));
+        quad(pose,v,light,0xFF303A32,P(-.38f,.55f,-1.85f),P(-.43f,.90f,1.10f),P(.43f,.90f,1.10f),P(.38f,.55f,-1.85f));
+        quad(pose,v,light,0xFF354035,P(-.38f,.55f,-1.85f),P(-.60f,.83f,-.95f),P(-.67f,1.05f,-.10f),P(-.43f,.90f,1.10f));
+        quad(pose,v,light,0xFF354035,P(.38f,.55f,-1.85f),P(.60f,.83f,-.95f),P(.67f,1.05f,-.10f),P(.43f,.90f,1.10f));
 
         // Two-piece armored cockpit glazing, sloped and tinted.
-        quad(pose,v,light,0xFF172F3A,p(-.36f,.91f,-1.72f),p(0,.99f,-1.82f),p(0,1.45f,-.98f),p(-.48f,1.36f,-.93f));
-        quad(pose,v,light,0xFF1B3742,p(0,.99f,-1.82f),p(.36f,.91f,-1.72f),p(.48f,1.36f,-.93f),p(0,1.45f,-.98f));
-        quad(pose,v,light,0xFF243E46,p(-.48f,1.36f,-.93f),p(0,1.45f,-.98f),p(0,1.47f,-.22f),p(-.48f,1.39f,-.20f));
-        quad(pose,v,light,0xFF243E46,p(0,1.45f,-.98f),p(.48f,1.36f,-.93f),p(.48f,1.39f,-.20f),p(0,1.47f,-.22f));
-        quad(pose,v,light,0xFF59634D,p(-.48f,1.39f,-.20f),p(0,1.47f,-.22f),p(0,1.48f,.35f),p(-.42f,1.36f,.42f));
-        quad(pose,v,light,0xFF59634D,p(0,1.47f,-.22f),p(.48f,1.39f,-.20f),p(.42f,1.36f,.42f),p(0,1.48f,.35f));
+        quad(pose,v,light,0xFF172F3A,P(-.36f,.91f,-1.72f),P(0,.99f,-1.82f),P(0,1.45f,-.98f),P(-.48f,1.36f,-.93f));
+        quad(pose,v,light,0xFF1B3742,P(0,.99f,-1.82f),P(.36f,.91f,-1.72f),P(.48f,1.36f,-.93f),P(0,1.45f,-.98f));
+        quad(pose,v,light,0xFF243E46,P(-.48f,1.36f,-.93f),P(0,1.45f,-.98f),P(0,1.47f,-.22f),P(-.48f,1.39f,-.20f));
+        quad(pose,v,light,0xFF243E46,P(0,1.45f,-.98f),P(.48f,1.36f,-.93f),P(.48f,1.39f,-.20f),P(0,1.47f,-.22f));
+        quad(pose,v,light,0xFF59634D,P(-.48f,1.39f,-.20f),P(0,1.47f,-.22f),P(0,1.48f,.35f),P(-.42f,1.36f,.42f));
+        quad(pose,v,light,0xFF59634D,P(0,1.47f,-.22f),P(.48f,1.39f,-.20f),P(.42f,1.36f,.42f),P(0,1.48f,.35f));
 
         // Engine deck and twin exhaust housings.
         box(pose,v,light,0xFF333D34,-.42f,1.03f,.25f,.42f,.26f,.95f);
@@ -47,8 +47,8 @@ public class ApacheRenderer extends EntityRenderer<ApacheEntity> {
         tubeZ(pose,v,light,0xFF252A27,.28f,1.31f,.62f,.13f,.72f,10);
         // Long tapered tail boom and vertical stabilizer.
         tubeZ(pose,v,light,0xFF505B48,0,1.00f,1.05f,.24f,3.55f,10);
-        quad(pose,v,light,0xFF3B4639,p(-.08f,1.02f,3.72f),p(.08f,1.02f,3.72f),p(.13f,2.02f,3.88f),p(-.13f,2.02f,3.88f));
-        quad(pose,v,light,0xFF59634D,p(-.13f,2.02f,3.88f),p(.13f,2.02f,3.88f),p(.13f,2.02f,4.05f),p(-.13f,2.02f,4.05f));
+        quad(pose,v,light,0xFF3B4639,P(-.08f,1.02f,3.72f),P(.08f,1.02f,3.72f),P(.13f,2.02f,3.88f),P(-.13f,2.02f,3.88f));
+        quad(pose,v,light,0xFF59634D,P(-.13f,2.02f,3.88f),P(.13f,2.02f,3.88f),P(.13f,2.02f,4.05f),P(-.13f,2.02f,4.05f));
         // Horizontal tailplane and end plates.
         box(pose,v,light,0xFF46513F,-.95f,1.08f,3.12f,1.90f,.10f,.32f);
         box(pose,v,light,0xFF3B4639,-.99f,1.05f,3.05f,.12f,.34f,.48f);
