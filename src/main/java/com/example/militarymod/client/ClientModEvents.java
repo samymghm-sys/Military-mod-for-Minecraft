@@ -14,6 +14,9 @@ public final class ClientModEvents {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.HUMVEE.get(), HumveeRenderer::new);
         event.registerEntityRenderer(ModEntities.APACHE.get(), ApacheRenderer::new);
+        event.registerEntityRenderer(ModEntities.BLACK_HAWK.get(), c -> new ApacheRenderer(c));
+        event.registerEntityRenderer(ModEntities.CHINOOK.get(), c -> new ApacheRenderer(c));
+        event.registerEntityRenderer(ModEntities.LITTLE_BIRD.get(), c -> new ApacheRenderer(c));
     }
     private ClientModEvents() {}
 }
