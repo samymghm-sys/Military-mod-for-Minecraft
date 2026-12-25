@@ -33,7 +33,7 @@ public class PartyScreen extends Screen {
         waitingForData = false;
         Minecraft minecraft = Minecraft.getInstance();
         if (open && minecraft.player != null) minecraft.setScreen(new PartyScreen());
-        else if (activeScreen != null && minecraft.screen == activeScreen) activeScreen.rebuildWidgets();
+        else if (activeScreen != null && minecraft.screen == activeScreen) activeScreen.init();
     }
 
     @Override protected void init() {
