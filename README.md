@@ -46,8 +46,8 @@ A CI-compiled MVP JAR is available from the successful GitHub Actions run linked
 
 ### Recent development notes
 - Fixed duplicate Apache renderer registration.
-- Seat switching now checks the requested seat before dismounting, preventing a stale menu selection from ejecting a player when another player has occupied that seat.
-- Apache rotor speed now ramps up/down rather than jumping instantly to a fixed spin rate; available lift is tied to rotor speed.
+- Seat switching now checks the requested seat before dismounting, rejects remote seat-change packets, and synchronizes seat occupant names to clients so the Alt menu can display the occupying player's name.
+- Apache rotor speed now ramps up/down rather than jumping instantly to a fixed spin rate; available lift is tied to rotor speed. Both current vehicle prototypes emit smoke when badly damaged and an explosion cue when destroyed.
 - Humvee wheel rotation is synchronized and driven by vehicle movement.
 - All fourteen handheld weapons now have individual 3D item geometry. Visual inspection and in-game hand-position tuning remain outstanding.
 
