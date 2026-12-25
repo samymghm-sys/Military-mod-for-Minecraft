@@ -24,6 +24,11 @@ public final class SeatNetwork {
     public static void register() {
         CHANNEL.registerMessage(0, SelectSeat.class, SelectSeat::encode, SelectSeat::decode, SelectSeat::handle);
         CHANNEL.registerMessage(1, FireGunner.class, FireGunner::encode, FireGunner::decode, FireGunner::handle);
+        CHANNEL.registerMessage(2, ReloadGunner.class, ReloadGunner::encode, ReloadGunner::decode, ReloadGunner::handle);
+    }
+
+    public static void reloadGunner(int vehicleId) {
+        CHANNEL.sendToServer(new ReloadGunner(vehicleId));
     }
 
     public static void fireGunner(int vehicleId) {
@@ -34,6 +39,25 @@ public final class SeatNetwork {
         CHANNEL.sendToServer(new SelectSeat(vehicleId, seatIndex));
     }
 
+
+    public static class ReloadGunner {
+        private final int vehicleId;
+        public ReloadGunner(int vehicleId) { this.vehicleId = vehicleId; }
+        static void encode(ReloadGunner msg, FriendlyByteBuf buf) { buf.writeVarInt(msg.vehicleId); }
+        static ReloadGunner decode(FriendlyByteBuf buf) { return new ReloadGunner(buf.readVarInt()); }
+        static void handle(ReloadGunner msg, Supplier<NetworkEvent.Context> supplier) {
+            NetworkEvent.Context context = supplier.get();
+            context.enqueueWork(() -> {
+                ServerPlayer player = context.getSender();
+                if (player == null) return;
+                Entity entity = player.level.getEntity(msg.vehicleId);
+                if (!(entity instanceof com.example.militarymod.vehicle.ApacheEntity helicopter)) return;
+                if (!helicopter.isAlive() || player.getVehicle() != helicopter || player.distanceToSqr(helicopter) > 64.0D) return;
+                helicopter.reloadGunnerWeapon(player);
+            });
+            context.setPacketHandled(true);
+        }
+    }
 
     public static class FireGunner {
         private final int vehicleId;
