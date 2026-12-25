@@ -44,8 +44,15 @@ public class ApacheEntity extends Entity {
     private static final EntityDataAccessor<String> SEAT_UUID_4 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SEAT_UUID_5 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     public static final float MAX_HEALTH = 260.0F;
-    private int gunnerAmmo = 120;
-    private long lastGunnerShot = -1000L;
+    private static final EntityDataAccessor<Integer> GUNNER_AMMO_1 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> GUNNER_AMMO_2 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> GUNNER_RESERVE_1 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> GUNNER_RESERVE_2 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> GUNNER_RELOAD_1 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> GUNNER_RELOAD_2 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.INT);
+    private final long[] lastGunnerShot = {-1000L, -1000L, -1000L};
+    private static final int GUNNER_MAGAZINE = 120;
+    private static final int GUNNER_RELOAD_TIME = 60;
 
     public ApacheEntity(EntityType<? extends ApacheEntity> type, Level level) { super(type, level); }
 
@@ -53,6 +60,12 @@ public class ApacheEntity extends Entity {
         entityData.define(HEALTH, MAX_HEALTH);
         entityData.define(ROTOR, 0.0F);
         entityData.define(ROTOR_SPEED, 0.0F);
+        entityData.define(GUNNER_AMMO_1, GUNNER_MAGAZINE);
+        entityData.define(GUNNER_AMMO_2, GUNNER_MAGAZINE);
+        entityData.define(GUNNER_RESERVE_1, 480);
+        entityData.define(GUNNER_RESERVE_2, 480);
+        entityData.define(GUNNER_RELOAD_1, 0);
+        entityData.define(GUNNER_RELOAD_2, 0);
         entityData.define(SEAT_0, ""); entityData.define(SEAT_1, "");
         entityData.define(SEAT_UUID_0, "");
         entityData.define(SEAT_UUID_1, "");
@@ -118,6 +131,8 @@ public class ApacheEntity extends Entity {
         super.tick();
         if (!level.isClientSide) {
             syncSeatOccupants();
+            tickGunnerReload(1);
+            tickGunnerReload(2);
             float targetRotorSpeed = getControllingPassenger() == null ? 0.0F : 48.0F;
             float currentRotorSpeed = entityData.get(ROTOR_SPEED);
             float nextRotorSpeed = currentRotorSpeed + (targetRotorSpeed - currentRotorSpeed) * 0.035F;
@@ -177,8 +192,20 @@ public class ApacheEntity extends Entity {
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
-    @Override protected void readAdditionalSaveData(CompoundTag tag) { if(tag.contains("ApacheHealth")) setHealth(tag.getFloat("ApacheHealth")); }
-    @Override protected void addAdditionalSaveData(CompoundTag tag) { tag.putFloat("ApacheHealth", getVehicleHealth()); }
+    @Override protected void readAdditionalSaveData(CompoundTag tag) {
+        if (tag.contains("ApacheHealth")) setHealth(tag.getFloat("ApacheHealth"));
+        entityData.set(GUNNER_AMMO_1, tag.contains("GunnerAmmo1") ? tag.getInt("GunnerAmmo1") : GUNNER_MAGAZINE);
+        entityData.set(GUNNER_AMMO_2, tag.contains("GunnerAmmo2") ? tag.getInt("GunnerAmmo2") : GUNNER_MAGAZINE);
+        entityData.set(GUNNER_RESERVE_1, tag.contains("GunnerReserve1") ? tag.getInt("GunnerReserve1") : 480);
+        entityData.set(GUNNER_RESERVE_2, tag.contains("GunnerReserve2") ? tag.getInt("GunnerReserve2") : 480);
+    }
+    @Override protected void addAdditionalSaveData(CompoundTag tag) {
+        tag.putFloat("ApacheHealth", getVehicleHealth());
+        tag.putInt("GunnerAmmo1", entityData.get(GUNNER_AMMO_1));
+        tag.putInt("GunnerAmmo2", entityData.get(GUNNER_AMMO_2));
+        tag.putInt("GunnerReserve1", entityData.get(GUNNER_RESERVE_1));
+        tag.putInt("GunnerReserve2", entityData.get(GUNNER_RESERVE_2));
+    }
     @Override public Packet<?> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
     @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < getSeatCapacity(); }
     private int firstFreeSeat() {
@@ -211,6 +238,43 @@ public class ApacheEntity extends Entity {
         passenger.setPos(getX() + x, getY() + 0.05, getZ() + z);
     }
 
+    private EntityDataAccessor<Integer> ammoKey(int seat) { return seat == 1 ? GUNNER_AMMO_1 : GUNNER_AMMO_2; }
+    private EntityDataAccessor<Integer> reserveKey(int seat) { return seat == 1 ? GUNNER_RESERVE_1 : GUNNER_RESERVE_2; }
+    private EntityDataAccessor<Integer> reloadKey(int seat) { return seat == 1 ? GUNNER_RELOAD_1 : GUNNER_RELOAD_2; }
+    private boolean isGunnerSeat(int seat) {
+        if (this instanceof BlackHawkEntity || this instanceof ChinookEntity) return seat == 1 || seat == 2;
+        return this.getClass() == ApacheEntity.class && seat == 1;
+    }
+    private void tickGunnerReload(int seat) {
+        int remaining = entityData.get(reloadKey(seat));
+        if (remaining <= 0) return;
+        remaining--;
+        entityData.set(reloadKey(seat), remaining);
+        if (remaining == 0) {
+            int need = GUNNER_MAGAZINE - entityData.get(ammoKey(seat));
+            int loaded = Math.min(need, entityData.get(reserveKey(seat)));
+            entityData.set(ammoKey(seat), entityData.get(ammoKey(seat)) + loaded);
+            entityData.set(reserveKey(seat), entityData.get(reserveKey(seat)) - loaded);
+            for (Entity passenger : getPassengers()) {
+                if (passenger.getPersistentData().getInt("militarymod_seat") == seat && passenger instanceof Player p) {
+                    p.displayClientMessage(new TextComponent("GUNNER RELOADED | " + entityData.get(ammoKey(seat)) + " / " + entityData.get(reserveKey(seat)) + " reserve"), true);
+                }
+            }
+        }
+    }
+    public boolean reloadGunnerWeapon(Player gunner) {
+        if (level.isClientSide || gunner == null || gunner.getVehicle() != this) return false;
+        int seat = gunner.getPersistentData().getInt("militarymod_seat");
+        if (!isGunnerSeat(seat) || entityData.get(reloadKey(seat)) > 0) return false;
+        if (entityData.get(ammoKey(seat)) >= GUNNER_MAGAZINE || entityData.get(reserveKey(seat)) <= 0) return false;
+        entityData.set(reloadKey(seat), GUNNER_RELOAD_TIME);
+        gunner.displayClientMessage(new TextComponent("RELOADING GUNNER WEAPON..."), true);
+        return true;
+    }
+    public int getGunnerAmmo(int seat) { return entityData.get(ammoKey(seat)); }
+    public int getGunnerReserve(int seat) { return entityData.get(reserveKey(seat)); }
+    public int getGunnerReloadTicks(int seat) { return entityData.get(reloadKey(seat)); }
+
     /** Server-authoritative arcade weapon for occupied gunner stations. */
     public boolean fireGunnerWeapon(Player gunner) {
         if (level.isClientSide || gunner == null || gunner.getVehicle() != this) return false;
@@ -218,17 +282,16 @@ public class ApacheEntity extends Entity {
         boolean chinook = this instanceof ChinookEntity;
         boolean blackHawk = this instanceof BlackHawkEntity;
         boolean apache = this.getClass() == ApacheEntity.class;
-        if (blackHawk && seat != 1 && seat != 2) return false;
-        if (chinook && seat != 1 && seat != 2) return false;
-        if (apache && seat != 1) return false;
-        if (!blackHawk && !chinook && !apache) return false;
+        if (!isGunnerSeat(seat)) return false;
 
         boolean grenade = chinook && seat == 2;
         int cooldown = grenade ? 22 : 4;
-        int cost = grenade ? 1 : 1;
-        if (gunnerAmmo < cost || level.getGameTime() - lastGunnerShot < cooldown) return false;
-        gunnerAmmo -= cost;
-        lastGunnerShot = level.getGameTime();
+        if (entityData.get(reloadKey(seat)) > 0 || entityData.get(ammoKey(seat)) <= 0
+                || level.getGameTime() - lastGunnerShot[seat] < cooldown) return false;
+        entityData.set(ammoKey(seat), entityData.get(ammoKey(seat)) - 1);
+        lastGunnerShot[seat] = level.getGameTime();
+        gunner.displayClientMessage(new TextComponent("GUNNER AMMO: " + entityData.get(ammoKey(seat))
+                + " | RESERVE: " + entityData.get(reserveKey(seat))), true);
 
         Vec3 start = gunner.getEyePosition();
         Vec3 end = start.add(gunner.getLookAngle().scale(grenade ? 38.0D : 52.0D));
