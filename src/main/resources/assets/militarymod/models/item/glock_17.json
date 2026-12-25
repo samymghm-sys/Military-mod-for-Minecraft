@@ -2,20 +2,88 @@
   "parent": "minecraft:item/handheld",
   "textures": {
     "metal": "minecraft:item/iron_ingot",
-    "grip": "minecraft:item/coal",
-    "glass": "minecraft:item/ender_pearl",
-    "accent": "minecraft:item/copper_ingot"
+    "poly": "minecraft:item/coal",
+    "accent": "minecraft:item/copper_ingot",
+    "glass": "minecraft:item/ender_pearl"
   },
   "elements": [
     {
       "from": [
-        4,
+        2,
         7,
         6
       ],
       "to": [
-        12,
+        8,
         10,
+        10
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#poly"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#poly"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#poly"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#poly"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#poly"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#poly"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        7,
+        6
+      ],
+      "to": [
+        14,
+        9,
         10
       ],
       "faces": {
@@ -77,12 +145,12 @@
     },
     {
       "from": [
-        5,
+        4,
         3,
         6.5
       ],
       "to": [
-        9,
+        7,
         7.5,
         9.5
       ],
@@ -94,7 +162,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "up": {
           "uv": [
@@ -103,7 +171,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "north": {
           "uv": [
@@ -112,7 +180,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "south": {
           "uv": [
@@ -121,7 +189,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "west": {
           "uv": [
@@ -130,7 +198,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "east": {
           "uv": [
@@ -139,20 +207,20 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         }
       }
     },
     {
       "from": [
-        1,
         8,
-        7
+        9,
+        6.5
       ],
       "to": [
-        4,
-        9,
-        9
+        11,
+        10,
+        9.5
       ],
       "faces": {
         "down": {
@@ -213,13 +281,13 @@
     },
     {
       "from": [
-        7,
-        10,
+        13,
+        7.5,
         7
       ],
       "to": [
-        9,
-        11,
+        16,
+        8.5,
         9
       ],
       "faces": {

@@ -2,79 +2,11 @@
   "parent": "minecraft:item/handheld",
   "textures": {
     "metal": "minecraft:item/iron_ingot",
-    "grip": "minecraft:item/coal",
-    "glass": "minecraft:item/ender_pearl",
-    "accent": "minecraft:item/copper_ingot"
+    "poly": "minecraft:item/coal",
+    "accent": "minecraft:item/copper_ingot",
+    "glass": "minecraft:item/ender_pearl"
   },
   "elements": [
-    {
-      "from": [
-        5,
-        7,
-        6
-      ],
-      "to": [
-        12,
-        10,
-        10
-      ],
-      "faces": {
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#metal"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#metal"
-        },
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#metal"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#metal"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#metal"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#metal"
-        }
-      }
-    },
     {
       "from": [
         0,
@@ -145,12 +77,12 @@
     },
     {
       "from": [
-        0,
+        5,
         7,
         6
       ],
       "to": [
-        2,
+        13,
         10,
         10
       ],
@@ -162,7 +94,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "up": {
           "uv": [
@@ -171,7 +103,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "north": {
           "uv": [
@@ -180,7 +112,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "south": {
           "uv": [
@@ -189,7 +121,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "west": {
           "uv": [
@@ -198,7 +130,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "east": {
           "uv": [
@@ -207,19 +139,19 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         }
       }
     },
     {
       "from": [
         12,
-        7,
+        7.5,
         6.5
       ],
       "to": [
         16,
-        10,
+        9.5,
         9.5
       ],
       "faces": {
@@ -230,7 +162,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "up": {
           "uv": [
@@ -239,7 +171,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "north": {
           "uv": [
@@ -248,7 +180,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "south": {
           "uv": [
@@ -257,7 +189,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "west": {
           "uv": [
@@ -266,7 +198,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         },
         "east": {
           "uv": [
@@ -275,18 +207,18 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#metal"
         }
       }
     },
     {
       "from": [
-        8,
-        3,
+        4,
+        5,
         6.5
       ],
       "to": [
-        10,
+        6,
         7,
         9.5
       ],
@@ -298,7 +230,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "up": {
           "uv": [
@@ -307,7 +239,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "north": {
           "uv": [
@@ -316,7 +248,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "south": {
           "uv": [
@@ -325,7 +257,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "west": {
           "uv": [
@@ -334,7 +266,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "east": {
           "uv": [
@@ -343,14 +275,14 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         }
       }
     },
     {
       "from": [
         7,
-        4,
+        3,
         6.5
       ],
       "to": [
@@ -366,7 +298,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#poly"
         },
         "up": {
           "uv": [
@@ -375,7 +307,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#poly"
         },
         "north": {
           "uv": [
@@ -384,7 +316,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#poly"
         },
         "south": {
           "uv": [
@@ -393,7 +325,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#poly"
         },
         "west": {
           "uv": [
@@ -402,7 +334,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#poly"
         },
         "east": {
           "uv": [
@@ -411,19 +343,19 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#poly"
         }
       }
     },
     {
       "from": [
-        6,
+        8,
         10,
         6.5
       ],
       "to": [
-        10,
         11,
+        12,
         9.5
       ],
       "faces": {
@@ -434,7 +366,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#accent"
         },
         "up": {
           "uv": [
@@ -443,7 +375,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#accent"
         },
         "north": {
           "uv": [
@@ -452,7 +384,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#accent"
         },
         "south": {
           "uv": [
@@ -461,7 +393,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#accent"
         },
         "west": {
           "uv": [
@@ -470,7 +402,7 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#accent"
         },
         "east": {
           "uv": [
@@ -479,20 +411,20 @@
             16,
             16
           ],
-          "texture": "#metal"
+          "texture": "#accent"
         }
       }
     },
     {
       "from": [
-        3,
-        6.5,
-        5.5
+        10,
+        5,
+        6.5
       ],
       "to": [
-        6,
-        10.5,
-        10.5
+        12,
+        7,
+        9.5
       ],
       "faces": {
         "down": {
@@ -502,7 +434,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "up": {
           "uv": [
@@ -511,7 +443,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "north": {
           "uv": [
@@ -520,7 +452,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "south": {
           "uv": [
@@ -529,7 +461,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "west": {
           "uv": [
@@ -538,7 +470,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         },
         "east": {
           "uv": [
@@ -547,7 +479,7 @@
             16,
             16
           ],
-          "texture": "#grip"
+          "texture": "#poly"
         }
       }
     }
