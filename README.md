@@ -15,6 +15,13 @@ This is a playable-feature prototype, not a finished SBW-quality release. The re
 - Mossberg 500 uses a short-range seven-pellet spread. RPG-7 and M72 LAW are currently arcade hitscan weapons, not physical rocket projectiles.
 - Firing uses muzzle particles and existing vanilla sound events selected by weapon type. Custom recorded sounds, weapon attachments, fire-mode switching, aiming optics, reload animations, and a dedicated weapon HUD are not implemented.
 
+## Field support and survival supplies
+
+- Field Bandage restores 5 health; Combat Medkit restores 12 health. Both are consumed on use and have survival crafting recipes.
+- Combat Ration, Field Energy Bar, and Canned Combat Meal are additional craftable food supplies.
+- Tactical Field Radio broadcasts the user's coordinates and dimension to players within 64 blocks, with a short cooldown.
+- Tactical Binoculars use Minecraft's spyglass zoom behavior. Soldier Dog Tags are a craftable collectible item.
+
 ## Infantry
 
 - Persistent Infantry Soldier NPC with 24 health, a custom pixel-art tactical uniform skin, follow behavior, wandering/look behavior, and melee defense against hostile Minecraft monsters.
@@ -25,6 +32,7 @@ This is a playable-feature prototype, not a finished SBW-quality release. The re
 ## Aegis tactical armor
 
 - Four wearable pieces: Tactical Helmet, Reinforced Combat Vest, Armored Combat Pants, and Tactical Boots.
+- All four pieces now have survival crafting recipes using iron and leather materials.
 - Custom pixel-art armor layer textures and individual inventory icons.
 - Set totals: 20 armor points, 2.5 toughness, 0.08 knockback resistance. Pieces support vanilla enchantments/trims and can be repaired with iron ingots.
 - The armor atlas and UV alignment still need visual verification in Minecraft.
