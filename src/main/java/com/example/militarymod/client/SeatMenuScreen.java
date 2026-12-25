@@ -32,12 +32,15 @@ public class SeatMenuScreen extends Screen {
         return "Passenger " + (index - 1);
     }
 
+    private String occupantName(int index) {
+        if (vehicle instanceof HumveeEntity humvee) return humvee.getSeatOccupantName(index);
+        if (vehicle instanceof ApacheEntity apache) return apache.getSeatOccupantName(index);
+        return "";
+    }
+
     private boolean occupiedByOther(int index) {
-        for (Entity passenger : vehicle.getPassengers()) {
-            if (passenger == player) continue;
-            if (passenger.getPersistentData().getInt("militarymod_seat") == index) return true;
-        }
-        return false;
+        String occupant = occupantName(index);
+        return !occupant.isEmpty() && !occupant.equals(player.getName().getString());
     }
 
     @Override
@@ -48,8 +51,8 @@ public class SeatMenuScreen extends Screen {
             final int seat = i;
             boolean occupied = occupiedByOther(i);
             boolean ownSeat = player.getVehicle() == vehicle
-                    && player.getPersistentData().getInt("militarymod_seat") == i;
-            String status = ownSeat ? " (YOU)" : occupied ? " (OCCUPIED)" : " (FREE)";
+                    && occupantName(i).equals(player.getName().getString());
+            String status = ownSeat ? " (YOU)" : occupied ? " (OCCUPIED: " + occupantName(i) + ")" : " (FREE)";
             Button button = new Button(this.width / 2 - 105, top + i * 26, 210, 20,
                     new TextComponent(seatName(i) + status), b -> {
                 if (!ownSeat && !occupied) SeatNetwork.selectSeat(vehicle.getId(), seat);
