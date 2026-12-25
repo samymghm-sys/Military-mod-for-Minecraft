@@ -23,7 +23,6 @@ public final class VehicleSeatKeys {
     private static KeyMapping OPEN_SEATS;
     private static KeyMapping GUNNER_FIRE;
     private static KeyMapping GUNNER_RELOAD;
-    private static KeyMapping TANK_FIRE;
 
     private VehicleSeatKeys() {}
 
@@ -38,20 +37,21 @@ public final class VehicleSeatKeys {
                 ClientRegistry.registerKeyBinding(GUNNER_FIRE);
                 GUNNER_RELOAD = new KeyMapping("key.militarymod.gunner_reload", GLFW.GLFW_KEY_R, "key.categories.gameplay");
                 ClientRegistry.registerKeyBinding(GUNNER_RELOAD);
-                TANK_FIRE = new KeyMapping("key.militarymod.tank_fire", GLFW.GLFW_KEY_G, "key.categories.gameplay");
-                ClientRegistry.registerKeyBinding(TANK_FIRE);
             });
         }
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null || GUNNER_RELOAD == null || TANK_FIRE == null) return;
+        if (event.phase != TickEvent.Phase.END || OPEN_SEATS == null || GUNNER_FIRE == null || GUNNER_RELOAD == null) return;
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null && minecraft.player.getVehicle() instanceof TankEntity tank) {
             float turretYaw = net.minecraft.util.Mth.wrapDegrees(minecraft.player.getYRot() - tank.getYRot());
             TankNetwork.aim(tank.getId(), turretYaw, minecraft.player.getXRot());
-            while (TANK_FIRE.consumeClick()) TankNetwork.fire(tank.getId());
+            while (GUNNER_FIRE.consumeClick()) TankNetwork.fire(tank.getId());
+        }
+        if (!(minecraft.player != null && minecraft.player.getVehicle() instanceof TankEntity)) {
+            while (GUNNER_FIRE.consumeClick()) { /* clear queued presses outside tanks */ }
         }
         if (minecraft.player != null && minecraft.player.getVehicle() instanceof APCEntity apc && GUNNER_FIRE.isDown()) {
             APCNetwork.fire(apc.getId());
