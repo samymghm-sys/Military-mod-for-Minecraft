@@ -70,14 +70,39 @@ public class ApacheEntity extends Entity {
     }
 
     @Override public InteractionResult interact(Player player, InteractionHand hand) {
-        if (!level.isClientSide && !player.isCrouching() && getPassengers().isEmpty()) player.startRiding(this);
+        if (!level.isClientSide && !player.isCrouching() && getPassengers().size() < 2) {
+            int seat = firstFreeSeat();
+            if (seat >= 0) {
+                player.getPersistentData().putInt("militarymod_seat", seat);
+                player.startRiding(this);
+            }
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
     @Override protected void readAdditionalSaveData(CompoundTag tag) { if(tag.contains("ApacheHealth")) setHealth(tag.getFloat("ApacheHealth")); }
     @Override protected void addAdditionalSaveData(CompoundTag tag) { tag.putFloat("ApacheHealth", getVehicleHealth()); }
     @Override public Packet<?> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
-    @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().isEmpty(); }
+    @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < 2; }
+    private int firstFreeSeat() {
+        for (int seat = 0; seat < 2; seat++) {
+            boolean occupied = false;
+            for (Entity passenger : getPassengers()) {
+                if (passenger.getPersistentData().getInt("militarymod_seat") == seat) occupied = true;
+            }
+            if (!occupied) return seat;
+        }
+        return -1;
+    }
     @Override public double getPassengersRidingOffset() { return 0.05; }
-    @Override public void positionRider(Entity passenger) { if(hasPassenger(passenger)) passenger.setPos(getX(),getY()+getPassengersRidingOffset(),getZ()); }
+    @Override public void positionRider(Entity passenger) {
+        if (!hasPassenger(passenger)) return;
+        int seat = Math.max(0, Math.min(1, passenger.getPersistentData().getInt("militarymod_seat")));
+        double localX = seat == 0 ? -0.22 : 0.22;
+        double localZ = -0.18;
+        double yaw = Math.toRadians(getYRot());
+        double x = localX * Math.cos(yaw) - localZ * Math.sin(yaw);
+        double z = localX * Math.sin(yaw) + localZ * Math.cos(yaw);
+        passenger.setPos(getX() + x, getY() + 0.05, getZ() + z);
+    }
     @Override public boolean isPickable() { return true; }
 }
