@@ -14,6 +14,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -45,6 +49,10 @@ public class ApacheEntity extends Entity {
             if (Math.abs(nextRotorSpeed - targetRotorSpeed) < 0.05F) nextRotorSpeed = targetRotorSpeed;
             entityData.set(ROTOR_SPEED, nextRotorSpeed);
             entityData.set(ROTOR, (entityData.get(ROTOR) + nextRotorSpeed) % 360.0F);
+            if (getVehicleHealth() < MAX_HEALTH * 0.4F && tickCount % 10 == 0 && level instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 1.25, getZ() + 0.35,
+                        3, 0.22, 0.12, 0.28, 0.008);
+            }
         }
         Vec3 motion = getDeltaMovement();
         if (getControllingPassenger() instanceof Player pilot) {
@@ -72,7 +80,13 @@ public class ApacheEntity extends Entity {
     @Override public boolean hurt(DamageSource source, float amount) {
         if (level.isClientSide || isInvulnerableTo(source) || amount <= 0) return false;
         setHealth(getVehicleHealth() - amount);
-        if (getVehicleHealth() <= 0) discard();
+        if (getVehicleHealth() <= 0) {
+            if (level instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 0.8, getZ(), 1, 0, 0, 0, 0);
+                level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.3F, 0.72F);
+            }
+            discard();
+        }
         else if (getControllingPassenger() instanceof Player p)
             p.displayClientMessage(new TextComponent("APACHE CONDITION: " + (int)getVehicleHealth() + "/" + (int)MAX_HEALTH), true);
         return true;
