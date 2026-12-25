@@ -28,6 +28,8 @@ public class ApacheEntity extends Entity {
     private static final EntityDataAccessor<Float> ROTOR_SPEED = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<String> SEAT_0 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SEAT_1 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_0 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SEAT_UUID_1 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     public static final float MAX_HEALTH = 260.0F;
 
     public ApacheEntity(EntityType<? extends ApacheEntity> type, Level level) { super(type, level); }
@@ -37,20 +39,33 @@ public class ApacheEntity extends Entity {
         entityData.define(ROTOR, 0.0F);
         entityData.define(ROTOR_SPEED, 0.0F);
         entityData.define(SEAT_0, ""); entityData.define(SEAT_1, "");
+        entityData.define(SEAT_UUID_0, "");
+        entityData.define(SEAT_UUID_1, "");
     }
+    /** Resolves seat identity on both sides; player persistent NBT is server-only. */
+    private int getSeatIndex(Entity passenger) {
+        String uuid = passenger.getUUID().toString();
+        if (uuid.equals(entityData.get(SEAT_UUID_0))) return 0;
+        if (uuid.equals(entityData.get(SEAT_UUID_1))) return 1;
+        return getSeatIndex(passenger);
+    }
+
     public float getVehicleHealth() { return entityData.get(HEALTH); }
     public String getSeatOccupantName(int seat) {
         return seat == 0 ? entityData.get(SEAT_0) : seat == 1 ? entityData.get(SEAT_1) : "";
     }
     private void syncSeatOccupants() {
         String first = "", second = "";
+        String firstUuid = "", secondUuid = "";
         for (Entity passenger : getPassengers()) {
             int seat = passenger.getPersistentData().getInt("militarymod_seat");
-            if (seat == 0) first = passenger.getName().getString();
-            else if (seat == 1) second = passenger.getName().getString();
+            if (seat == 0) { first = passenger.getName().getString(); firstUuid = passenger.getUUID().toString(); }
+            else if (seat == 1) { second = passenger.getName().getString(); secondUuid = passenger.getUUID().toString(); }
         }
         if (!entityData.get(SEAT_0).equals(first)) entityData.set(SEAT_0, first);
         if (!entityData.get(SEAT_1).equals(second)) entityData.set(SEAT_1, second);
+        if (!entityData.get(SEAT_UUID_0).equals(firstUuid)) entityData.set(SEAT_UUID_0, firstUuid);
+        if (!entityData.get(SEAT_UUID_1).equals(secondUuid)) entityData.set(SEAT_UUID_1, secondUuid);
     }
     public float getRotorAngle(float partial) { return entityData.get(ROTOR) + partial * entityData.get(ROTOR_SPEED); }
     public float getRotorSpeed() { return entityData.get(ROTOR_SPEED); }
