@@ -44,10 +44,13 @@ public class ApacheEntity extends Entity {
     }
     /** Resolves seat identity on both sides; player persistent NBT is server-only. */
     private int getSeatIndex(Entity passenger) {
+        // Persistent data is authoritative on the server. On clients it is not
+        // synchronized, so resolve the seat through the synchronized UUID slots.
+        if (!level.isClientSide) return passenger.getPersistentData().getInt("militarymod_seat");
         String uuid = passenger.getUUID().toString();
         if (uuid.equals(entityData.get(SEAT_UUID_0))) return 0;
         if (uuid.equals(entityData.get(SEAT_UUID_1))) return 1;
-        return getSeatIndex(passenger);
+        return passenger.getPersistentData().getInt("militarymod_seat");
     }
 
     public float getVehicleHealth() { return entityData.get(HEALTH); }
