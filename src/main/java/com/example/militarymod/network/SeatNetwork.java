@@ -58,11 +58,13 @@ public final class SeatNetwork {
 
                 Entity current = player.getVehicle();
                 if (current != null && current != vehicle) return;
-                if (current == vehicle) player.stopRiding();
 
+                // Validate the requested seat before dismounting. A stale client menu
+                // must not eject a player when the target seat has become occupied.
                 for (Entity passenger : vehicle.getPassengers()) {
                     if (passenger != player && passenger.getPersistentData().getInt("militarymod_seat") == msg.seatIndex) return;
                 }
+                if (current == vehicle) player.stopRiding();
                 player.getPersistentData().putInt("militarymod_seat", msg.seatIndex);
                 player.startRiding(vehicle, true);
             });
