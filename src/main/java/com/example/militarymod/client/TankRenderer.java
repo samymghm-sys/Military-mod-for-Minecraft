@@ -62,6 +62,22 @@ public class TankRenderer extends EntityRenderer<TankEntity> {
                 quad(pose,out,light,0xFF777F60,p(x,0.82F,z),p(x,0.82F,z+0.42F),p(x,1.08F,z+0.42F),p(x,1.08F,z));
             }
         }
+        // Layered reactive-armor tiles and maintenance details.
+        for (int side : new int[]{-1,1}) {
+            float x=side*1.105F;
+            for(int i=0;i<5;i++){float z=-0.92F+i*0.43F;
+                quad(pose,out,light,0xFF77815F,p(x,0.92F,z),p(x,0.92F,z+0.34F),p(x,1.12F,z+0.34F),p(x,1.12F,z));
+                quad(pose,out,light,0xFF3A4435,p(x+side*0.006F,0.94F,z+0.03F),p(x+side*0.006F,0.94F,z+0.30F),p(x+side*0.006F,0.98F,z+0.30F),p(x+side*0.006F,0.98F,z+0.03F));
+            }
+            for(int i=0;i<7;i++){float z=-1.25F+i*0.40F;disc(pose,out,light,x+side*0.025F,0.50F,z,0.075F,0xFF343B35);}
+        }
+        // Optics, commander hatch hinges and engine cooling grille.
+        quad(pose,out,light,0xFF202923,p(-0.40F,1.80F,0.08F),p(-0.18F,1.80F,0.08F),p(-0.18F,1.86F,0.34F),p(-0.40F,1.86F,0.34F));
+        quad(pose,out,light,0xFF202923,p(0.18F,1.80F,0.08F),p(0.40F,1.80F,0.08F),p(0.40F,1.86F,0.34F),p(0.18F,1.86F,0.34F));
+        for(int i=0;i<9;i++){float x=-0.62F+i*0.155F;quad(pose,out,light,0xFF252B25,p(x,0.91F,1.555F),p(x+0.045F,0.91F,1.555F),p(x+0.045F,1.02F,1.555F),p(x,1.02F,1.555F));}
+        quad(pose,out,light,0xFF9A3D32,p(-0.86F,0.55F,1.57F),p(-0.69F,0.55F,1.57F),p(-0.69F,0.68F,1.57F),p(-0.86F,0.68F,1.57F));
+        quad(pose,out,light,0xFF9A3D32,p(0.69F,0.55F,1.57F),p(0.86F,0.55F,1.57F),p(0.86F,0.68F,1.57F),p(0.69F,0.68F,1.57F));
+
         stack.popPose();
         super.render(entity,yaw,partialTick,stack,buffers,light);
     }

@@ -79,6 +79,15 @@ public class HumveeRenderer extends EntityRenderer<HumveeEntity> {
         quad(pose,out,light,0xFF252A24,p(-0.48F,1.42F,0.69F),p(0.48F,1.42F,0.69F),p(0.48F,1.42F,0.73F),p(-0.48F,1.42F,0.73F));
         quad(pose,out,light,0xFF252A24,p(0.42F,1.42F,0.30F),p(0.46F,1.42F,0.30F),p(0.46F,1.42F,0.72F),p(0.42F,1.42F,0.72F));
 
+        // Side mirror arms, door seams and utility lamps.
+        quad(pose,out,light,0xFF242A24,p(-0.78F,1.04F,-0.20F),p(-0.98F,1.04F,-0.20F),p(-0.98F,1.12F,-0.20F),p(-0.78F,1.12F,-0.20F));
+        quad(pose,out,light,0xFF242A24,p(0.78F,1.04F,-0.20F),p(0.98F,1.04F,-0.20F),p(0.98F,1.12F,-0.20F),p(0.78F,1.12F,-0.20F));
+        quad(pose,out,light,0xFF25343A,p(-1.00F,1.05F,-0.25F),p(-0.91F,1.05F,-0.25F),p(-0.91F,1.17F,-0.25F),p(-1.00F,1.17F,-0.25F));
+        quad(pose,out,light,0xFF25343A,p(0.91F,1.05F,-0.25F),p(1.00F,1.05F,-0.25F),p(1.00F,1.17F,-0.25F),p(0.91F,1.17F,-0.25F));
+        for(int side : new int[]{-1,1}){float x=side*0.846F;for(int i=0;i<3;i++){float z=0.02F+i*0.25F;quad(pose,out,light,0xFF35402F,p(x,0.48F,z),p(x,0.50F,z),p(x,0.79F,z),p(x,0.77F,z));}}
+        quad(pose,out,light,0xFF9A3D32,p(-0.72F,0.55F,1.19F),p(-0.58F,0.55F,1.19F),p(-0.58F,0.68F,1.19F),p(-0.72F,0.68F,1.19F));
+        quad(pose,out,light,0xFF9A3D32,p(0.58F,0.55F,1.19F),p(0.72F,0.55F,1.19F),p(0.72F,0.68F,1.19F),p(0.58F,0.68F,1.19F));
+
         stack.popPose();
         super.render(entity, entityYaw, partialTick, stack, buffers, light);
     }

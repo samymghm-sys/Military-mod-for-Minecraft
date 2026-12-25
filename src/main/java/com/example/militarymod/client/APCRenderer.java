@@ -43,6 +43,20 @@ public class APCRenderer<T extends HumveeEntity> extends EntityRenderer<T> {
         cube(pose,out,light,0.60F,0.73F,-1.405F,0.82F,0.84F,-1.38F,0xFFE1D6A0);
         cube(pose,out,light,-0.42F,0.32F,-1.45F,-0.22F,0.42F,-1.39F,0xFF252A24);
         cube(pose,out,light,0.22F,0.32F,-1.45F,0.42F,0.42F,-1.39F,0xFF252A24);
+        // Periscope blocks, roof grab rails and armored side-panel seams.
+        for(int side : new int[]{-1,1}){
+            float x=side*1.052F;
+            for(int i=0;i<4;i++){float z=-0.60F+i*0.46F;quad(pose,out,light,0xFF30392E,p(x,0.62F,z),p(x,0.62F,z+0.025F),p(x,1.10F,z+0.025F),p(x,1.10F,z));}
+            cube(pose,out,light,x*0.985F,1.22F,-0.36F,x*0.985F+side*0.025F,1.31F,-0.18F,0xFF1D3033);
+            cube(pose,out,light,x*0.985F,1.22F,0.38F,x*0.985F+side*0.025F,1.31F,0.56F,0xFF1D3033);
+        }
+        // Guarded headlights, front ribs and rear utility lights.
+        for(int side : new int[]{-1,1}){
+            cube(pose,out,light,side*0.73F-0.07F,0.72F,-1.43F,side*0.73F+0.07F,0.88F,-1.39F,0xFF252B25);
+            cube(pose,out,light,side*0.76F-0.035F,0.37F,-1.48F,side*0.76F+0.035F,0.48F,-1.40F,0xFF9A3D32);
+        }
+        for(int i=0;i<6;i++){float x=-0.68F+i*0.27F;quad(pose,out,light,0xFF30382D,p(x,0.84F,-1.405F),p(x+0.035F,0.84F,-1.405F),p(x+0.035F,1.13F,-1.405F),p(x,1.13F,-1.405F));}
+
         stack.popPose(); super.render(entity,yaw,partialTick,stack,buffers,light);
     }
     private static float[] p(float x,float y,float z){return new float[]{x,y,z};}
