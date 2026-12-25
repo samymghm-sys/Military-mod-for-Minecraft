@@ -19,6 +19,11 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.network.NetworkHooks;
 
 /** Network-synchronized, pilot-controlled Apache-style attack helicopter prototype. */
@@ -39,6 +44,8 @@ public class ApacheEntity extends Entity {
     private static final EntityDataAccessor<String> SEAT_UUID_4 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> SEAT_UUID_5 = SynchedEntityData.defineId(ApacheEntity.class, EntityDataSerializers.STRING);
     public static final float MAX_HEALTH = 260.0F;
+    private int gunnerAmmo = 120;
+    private long lastGunnerShot = -1000L;
 
     public ApacheEntity(EntityType<? extends ApacheEntity> type, Level level) { super(type, level); }
 
@@ -203,5 +210,62 @@ public class ApacheEntity extends Entity {
         double z = localX * Math.sin(yaw) + localZ * Math.cos(yaw);
         passenger.setPos(getX() + x, getY() + 0.05, getZ() + z);
     }
+
+    /** Server-authoritative arcade weapon for occupied gunner stations. */
+    public boolean fireGunnerWeapon(Player gunner) {
+        if (level.isClientSide || gunner == null || gunner.getVehicle() != this) return false;
+        int seat = gunner.getPersistentData().getInt("militarymod_seat");
+        boolean chinook = this instanceof ChinookEntity;
+        boolean blackHawk = this instanceof BlackHawkEntity;
+        boolean apache = this.getClass() == ApacheEntity.class;
+        if (blackHawk && seat != 1 && seat != 2) return false;
+        if (chinook && seat != 1 && seat != 2) return false;
+        if (apache && seat != 1) return false;
+        if (!blackHawk && !chinook && !apache) return false;
+
+        boolean grenade = chinook && seat == 2;
+        int cooldown = grenade ? 22 : 4;
+        int cost = grenade ? 1 : 1;
+        if (gunnerAmmo < cost || level.getGameTime() - lastGunnerShot < cooldown) return false;
+        gunnerAmmo -= cost;
+        lastGunnerShot = level.getGameTime();
+
+        Vec3 start = gunner.getEyePosition();
+        Vec3 end = start.add(gunner.getLookAngle().scale(grenade ? 38.0D : 52.0D));
+        BlockHitResult blockHit = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, gunner));
+        Vec3 impact = blockHit.getType() == HitResult.Type.MISS ? end : blockHit.getLocation();
+
+        if (grenade) {
+            if (level instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.EXPLOSION, impact.x, impact.y, impact.z, 1, 0, 0, 0, 0);
+                server.sendParticles(ParticleTypes.SMOKE, impact.x, impact.y, impact.z, 14, 0.55, 0.45, 0.55, 0.02);
+            }
+            level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.9F, 1.25F);
+            AABB blast = new AABB(impact, impact).inflate(3.2D);
+            for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, blast,
+                    e -> e.isAlive() && e != gunner && !getPassengers().contains(e))) {
+                double distance = target.position().distanceTo(impact);
+                target.hurt(DamageSource.playerAttack(gunner), (float)Math.max(3.0D, 18.0D - distance * 4.0D));
+            }
+        } else {
+            Entity closest = null;
+            double closestDistance = Double.MAX_VALUE;
+            AABB search = gunner.getBoundingBox().expandTowards(end.subtract(start)).inflate(1.1D);
+            for (Entity candidate : level.getEntities(gunner, search,
+                    e -> e.isAlive() && e != this && !getPassengers().contains(e))) {
+                java.util.Optional<Vec3> hit = candidate.getBoundingBox().inflate(0.25D).clip(start, impact);
+                if (hit.isPresent()) {
+                    double distance = start.distanceToSqr(hit.get());
+                    if (distance < closestDistance) { closestDistance = distance; closest = candidate; }
+                }
+            }
+            if (closest instanceof LivingEntity living) living.hurt(DamageSource.playerAttack(gunner), blackHawk ? 9.0F : 8.0F);
+            level.playSound(null, blockPosition(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 0.65F, 0.72F + level.random.nextFloat() * 0.18F);
+            if (level instanceof ServerLevel server) server.sendParticles(ParticleTypes.CRIT, impact.x, impact.y, impact.z, 3, 0.08, 0.08, 0.08, 0.02);
+        }
+        return true;
+    }
+
     @Override public boolean isPickable() { return true; }
 }
