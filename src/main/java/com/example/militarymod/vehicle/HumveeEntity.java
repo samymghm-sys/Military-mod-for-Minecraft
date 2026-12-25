@@ -238,7 +238,7 @@ public class HumveeEntity extends Entity {
     @Override
     public void positionRider(Entity passenger) {
         if (!hasPassenger(passenger)) return;
-        int seat = passenger.getPersistentData().getInt("militarymod_seat");
+        int seat = getSeatIndex(passenger);
         double[][] offsets = {{-0.35, 0.85, -0.18}, {0.35, 0.85, -0.18},
                 {-0.35, 0.85, 0.48}, {0.35, 0.85, 0.48}};
         seat = Math.max(0, Math.min(3, seat));
