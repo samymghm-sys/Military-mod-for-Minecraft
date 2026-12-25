@@ -1,7 +1,7 @@
 package com.example.militarymod.vehicle;
 
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.ContainerHelper;
+import net.minecraft.world.ContainerHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
