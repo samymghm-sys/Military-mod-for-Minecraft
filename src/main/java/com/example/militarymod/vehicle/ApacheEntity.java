@@ -24,6 +24,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.entity.LivingEntity;
+import com.example.militarymod.registry.ModItems;
 import net.minecraftforge.network.NetworkHooks;
 
 /** Network-synchronized, pilot-controlled Apache-style attack helicopter prototype. */
@@ -183,6 +184,18 @@ public class ApacheEntity extends Entity {
     }
 
     @Override public InteractionResult interact(Player player, InteractionHand hand) {
+        if (player.getItemInHand(hand).is(ModItems.FIELD_REPAIR_KIT.get())) {
+            if (!level.isClientSide) {
+                float before = getVehicleHealth();
+                if (before >= MAX_HEALTH) player.displayClientMessage(new TextComponent("HELICOPTER IS ALREADY IN GOOD CONDITION"), true);
+                else {
+                    setHealth(before + 60.0F);
+                    if (!player.getAbilities().instabuild) player.getItemInHand(hand).shrink(1);
+                    player.displayClientMessage(new TextComponent("HELICOPTER REPAIRED: " + (int)getVehicleHealth() + "/" + (int)MAX_HEALTH), true);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide && !player.isCrouching() && getPassengers().size() < getSeatCapacity()) {
             int seat = firstFreeSeat();
             if (seat >= 0) {

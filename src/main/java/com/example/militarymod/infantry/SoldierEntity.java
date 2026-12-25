@@ -68,7 +68,7 @@ public class SoldierEntity extends PathfinderMob {
 
         @Override
         public boolean canContinueToUse() {
-            return target != null && target.isAlive() && !target.isSpectator()
+            return !soldier.isPassenger() && target != null && target.isAlive() && !target.isSpectator()
                     && soldier.distanceToSqr(target) > stopDistance * stopDistance
                     && soldier.distanceToSqr(target) < searchDistance * searchDistance * 1.8D;
         }
