@@ -226,6 +226,8 @@ public class HumveeEntity extends Entity {
 
     public int getSeatCapacityForSquad() { return getPassengerCapacity(); }
 
+    protected int firstFreeSeat() { return getFirstFreeSeatIndex(); }
+
     public int getFirstFreeSeatIndex() {
         for (int seat = 0; seat < getPassengerCapacity(); seat++) {
             boolean occupied = false;
