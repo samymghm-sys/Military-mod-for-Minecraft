@@ -134,3 +134,39 @@ tasks.register('verifyModPackage') {
         println "Validated ${jsonFiles.size()} JSON resources, ${detailedTextures} detailed weapon textures, ${pbrPairs} dimension-matched PBR pairs, and package size."
     }
 }
+
+
+// Campaign content gate: fail CI if story content and its playable systems drift apart.
+tasks.register('verifyCampaignContent') {
+    doLast {
+        def campaignFile = file('src/main/resources/data/militarymod/campaign/iron_horizon.json')
+        if (!campaignFile.isFile()) throw new GradleException('Iron Horizon campaign definition is missing.')
+        def campaign = new groovy.json.JsonSlurper().parse(campaignFile)
+        def missions = campaign.chapters.collectMany { it.missions }
+        if (campaign.campaign != 'iron_horizon' || missions.size() != 12) {
+            throw new GradleException('Iron Horizon must contain exactly 12 story missions.')
+        }
+        if (campaign.chapters.size() != 3) throw new GradleException('Iron Horizon must contain 3 chapters.')
+        missions.each { mission ->
+            if (!(mission.objectiveStages instanceof List) || mission.objectiveStages.size() != 3) {
+                throw new GradleException("Mission ${mission.id} must define three objective stages.")
+            }
+        }
+        if (campaign.endings.size() != 5) throw new GradleException('Iron Horizon must define five endings.')
+        if (campaign.postCampaignOperations.size() != 11) {
+            throw new GradleException('The post-campaign operation list must contain eleven operations.')
+        }
+        def requiredSources = [
+            'src/main/java/com/example/militarymod/campaign/CampaignCatalog.java',
+            'src/main/java/com/example/militarymod/campaign/CampaignObjectiveEvents.java',
+            'src/main/java/com/example/militarymod/client/CharacterSelectScreen.java',
+            'src/main/java/com/example/militarymod/client/StoryCampaignScreen.java',
+            'src/main/java/com/example/militarymod/client/CampaignEndingScreen.java'
+        ]
+        requiredSources.each { source ->
+            if (!file(source).isFile()) throw new GradleException("Campaign source is missing: ${source}")
+        }
+        println "Validated Iron Horizon: ${campaign.chapters.size()} chapters, ${missions.size()} missions, 5 endings, 11 post-campaign operations."
+    }
+}
+tasks.named('verifyModPackage') { dependsOn 'verifyCampaignContent' }
