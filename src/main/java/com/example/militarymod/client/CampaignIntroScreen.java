@@ -44,10 +44,10 @@ public final class CampaignIntroScreen extends Screen {
         drawCenteredString(pose, font, "IRON HORIZON", width / 2, height / 2 - 58, 0xFFFFFFFF);
         drawCenteredString(pose, font, "A FIELD OPERATIONS CAMPAIGN", width / 2, height / 2 - 38, 0xFF35D6D0);
 
-        int first = Math.max(0, (age - 20) / 42);
+        int first = Math.max(0, (age - 20) / 60);
         for (int i = 0; i < LINES.length && i <= first; i++) {
             String line = LINES[i];
-            int chars = i < first ? line.length() : Math.min(line.length(), Math.max(0, (age - 20) % 42));
+            int chars = Math.min(line.length(), Math.max(0, age - 20 - i * 60));
             int y = height / 2 + 4 + i * 15;
             drawCenteredString(pose, font, line.substring(0, chars), width / 2, y,
                     i == 0 ? 0xFFFFC66D : 0xFFE0E8EC);
