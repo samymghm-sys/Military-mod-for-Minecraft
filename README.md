@@ -144,3 +144,16 @@ Four variants are registered: AH-64 Apache, UH-60 Black Hawk, CH-47 Chinook, and
 - Improve vehicle physics, trailer hitch simulation, vehicle-specific component damage, and helicopter flight tuning.
 - Expand soldier factions, ranged equipment, squad formations, and command controls.
 - Replace placeholder/vanilla texture usage with finished bespoke art where still needed.
+
+## Operation progression
+
+The mod includes a small advancement track for field operations:
+- **Military Operations** — obtain the field radio to begin.
+- **Wheels on the Ground** — deploy a Humvee.
+- **Eyes in the Sky** — deploy an Apache support helicopter.
+- **Field Ready** — obtain Aegis tactical armor.
+- **First Response** — carry a field bandage.
+
+## Build and package verification
+
+The GitHub Actions build runs `gradle verifyModPackage`. In addition to compiling and reobfuscating the Forge mod, this task parses every resource JSON file and inspects the final distributable JAR for required metadata, textures, item models, and operation advancements. It also reports the packaged JAR size and enforces a 10 MiB ceiling; the size limit is a guardrail, not a reason to add filler assets.
