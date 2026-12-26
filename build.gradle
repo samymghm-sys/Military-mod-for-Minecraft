@@ -108,9 +108,17 @@ tasks.register('verifyModPackage') {
             if (!normal.isFile() || !specular.isFile()) {
                 throw new GradleException("Missing PBR companion map for ${albedo}.")
             }
-            def baseImage = javax.imageio.ImageIO.read(albedo)
-            def normalImage = javax.imageio.ImageIO.read(normal)
-            def specularImage = javax.imageio.ImageIO.read(specular)
+            println "Checking PBR texture set: ${albedo}"
+            def baseImage
+            def normalImage
+            def specularImage
+            try {
+                baseImage = javax.imageio.ImageIO.read(albedo)
+                normalImage = javax.imageio.ImageIO.read(normal)
+                specularImage = javax.imageio.ImageIO.read(specular)
+            } catch (Exception ex) {
+                throw new GradleException("Unreadable PNG in PBR texture set for ${albedo}: ${ex.message}", ex)
+            }
             if (baseImage == null || normalImage == null || specularImage == null) {
                 throw new GradleException("Unreadable PNG in PBR texture set for ${albedo}.")
             }
