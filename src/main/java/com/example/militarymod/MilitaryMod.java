@@ -9,6 +9,7 @@ import com.example.militarymod.network.APCNetwork;
 import com.example.militarymod.network.FactionNetwork;
 import com.example.militarymod.network.MissionNetwork;
 import com.example.militarymod.network.PartyNetwork;
+import com.example.militarymod.network.CharacterNetwork;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -27,5 +28,6 @@ public final class MilitaryMod {
         FactionNetwork.register();
         MissionNetwork.register();
         PartyNetwork.register();
+        CharacterNetwork.register();
     }
 }
