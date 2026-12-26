@@ -184,4 +184,37 @@ public final class MissionNetwork {
             ctx.setPacketHandled(true);
         }
     }
+
+    public static class SelectEnding {
+        private final String endingId;
+        public SelectEnding(String endingId) { this.endingId = endingId; }
+        static void encode(SelectEnding msg, FriendlyByteBuf buf) { buf.writeUtf(msg.endingId, 32); }
+        static SelectEnding decode(FriendlyByteBuf buf) { return new SelectEnding(buf.readUtf(32)); }
+        static void handle(SelectEnding msg, Supplier<NetworkEvent.Context> supplier) {
+            NetworkEvent.Context ctx = supplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer player = ctx.getSender();
+                if (player == null || player.isRemoved()) return;
+                if (!CampaignCatalog.setEnding(player, msg.endingId)) {
+                    player.displayClientMessage(new TextComponent("CAMPAIGN: Finish all twelve story missions before selecting an epilogue."), false);
+                    return;
+                }
+                player.displayClientMessage(new TextComponent("IRON HORIZON EPILOGUE LOCKED IN: " + msg.endingId), false);
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+
+    public static class OpenEndingScreen {
+        static void encode(OpenEndingScreen msg, FriendlyByteBuf buf) {}
+        static OpenEndingScreen decode(FriendlyByteBuf buf) { return new OpenEndingScreen(); }
+        static void handle(OpenEndingScreen msg, Supplier<NetworkEvent.Context> supplier) {
+            NetworkEvent.Context ctx = supplier.get();
+            ctx.enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                    net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> net.minecraft.client.Minecraft.getInstance()
+                            .setScreen(new CampaignEndingScreen())));
+            ctx.setPacketHandled(true);
+        }
+    }
 }
