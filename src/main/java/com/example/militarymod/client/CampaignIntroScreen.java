@@ -24,7 +24,7 @@ public final class CampaignIntroScreen extends Screen {
         clearWidgets();
         addRenderableWidget(new Button(width / 2 - 100, height - 54, 200, 24,
                 new TextComponent("ENTER THE CAMPAIGN  ▶"),
-                button -> minecraft.setScreen(new MissionCatalogScreen())));
+                button -> minecraft.setScreen(new CharacterSelectScreen())));
         addRenderableWidget(new Button(width / 2 - 100, height - 26, 200, 18,
                 new TextComponent("SKIP BRIEFING"),
                 button -> minecraft.setScreen(new MissionCatalogScreen())));
