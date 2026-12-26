@@ -114,6 +114,7 @@ public class SoldierEntity extends PathfinderMob {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player.isCrouching() && player.getItemInHand(hand).isEmpty()) {
             if (!level.isClientSide) {
+                if (!claimOrAuthorize(player)) return InteractionResult.CONSUME;
                 boolean hold = !getPersistentData().getBoolean("militarymod_hold_position");
                 getPersistentData().putBoolean("militarymod_hold_position", hold);
                 getNavigation().stop();
@@ -123,6 +124,7 @@ public class SoldierEntity extends PathfinderMob {
         }
         if (player.getItemInHand(hand).isEmpty() && !player.isCrouching()) {
             if (!level.isClientSide) {
+                if (!claimOrAuthorize(player)) return InteractionResult.CONSUME;
                 String faction = player.getPersistentData().getString("militarymod_faction");
                 if (faction.isEmpty()) {
                     player.displayClientMessage(new net.minecraft.network.chat.TextComponent(
@@ -140,6 +142,20 @@ public class SoldierEntity extends PathfinderMob {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return super.mobInteract(player, hand);
+    }
+
+    private boolean claimOrAuthorize(Player player) {
+        String owner = getPersistentData().getString("militarymod_squad_owner");
+        if (owner.isEmpty()) {
+            getPersistentData().putString("militarymod_squad_owner", player.getUUID().toString());
+            player.displayClientMessage(new net.minecraft.network.chat.TextComponent(
+                    "SQUAD: Soldier assigned to your team."), true);
+            return true;
+        }
+        if (owner.equals(player.getUUID().toString())) return true;
+        player.displayClientMessage(new net.minecraft.network.chat.TextComponent(
+                "SQUAD: This soldier is assigned to another player."), true);
+        return false;
     }
 
     @Override
@@ -209,9 +225,15 @@ public class SoldierEntity extends PathfinderMob {
         @Override
         public boolean canUse() {
             if (soldier.isPassenger() || soldier.getPersistentData().getBoolean("militarymod_hold_position")) return false;
-            Player nearest = soldier.level.getNearestPlayer(soldier, searchDistance);
-            if (nearest == null || nearest.isSpectator()) return false;
-            target = nearest;
+            String owner = soldier.getPersistentData().getString("militarymod_squad_owner");
+            if (owner.isEmpty()) return false;
+            Player squadLeader = soldier.level.getEntitiesOfClass(Player.class,
+                    soldier.getBoundingBox().inflate(searchDistance),
+                    candidate -> candidate.isAlive() && !candidate.isSpectator()
+                            && owner.equals(candidate.getUUID().toString()))
+                    .stream().findFirst().orElse(null);
+            if (squadLeader == null) return false;
+            target = squadLeader;
             return soldier.distanceToSqr(target) > stopDistance * stopDistance;
         }
 
