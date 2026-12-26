@@ -1,7 +1,7 @@
 package com.example.militarymod.network;
 
 import com.example.militarymod.MilitaryMod;
-import com.example.militarymod.client.MissionCatalogScreen;
+import com.example.militarymod.client.CampaignIntroScreen;
 import com.example.militarymod.registry.ModEntities;
 import com.example.militarymod.vehicle.HumveeEntity;
 import net.minecraft.network.FriendlyByteBuf;
@@ -56,7 +56,7 @@ public final class MissionNetwork {
                     net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
                             net.minecraftforge.api.distmarker.Dist.CLIENT,
                             () -> () -> net.minecraft.client.Minecraft.getInstance()
-                                    .setScreen(new MissionCatalogScreen()));
+                                    .setScreen(new CampaignIntroScreen()));
                 }
             });
             ctx.setPacketHandled(true);
