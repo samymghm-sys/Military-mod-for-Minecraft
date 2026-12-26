@@ -205,7 +205,32 @@ public final class MissionNetwork {
         }
     }
 
-    public static class OpenEndingScreen {
+
+    /** Client requests the board; server validates progression and sends the screen packet back. */
+    public static class OpenOperationsScreen {
+        static void encode(OpenOperationsScreen msg, FriendlyByteBuf buf) {}
+        static OpenOperationsScreen decode(FriendlyByteBuf buf) { return new OpenOperationsScreen(); }
+        static void handle(OpenOperationsScreen msg, Supplier<NetworkEvent.Context> supplier) {
+            NetworkEvent.Context ctx = supplier.get();
+            ctx.enqueueWork(() -> {
+                ServerPlayer player = ctx.getSender();
+                if (player != null) {
+                    if (player.isRemoved() || !CampaignCatalog.operationsUnlocked(player)) {
+                        player.displayClientMessage(new TextComponent("COMMAND: Complete all twelve story missions to unlock this operations board."), false);
+                        return;
+                    }
+                    CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenOperationsScreen());
+                    return;
+                }
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                        net.minecraftforge.api.distmarker.Dist.CLIENT,
+                        () -> () -> net.minecraft.client.Minecraft.getInstance()
+                                .setScreen(new com.example.militarymod.client.PostCampaignOperationsScreen()));
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
+\n    public static class OpenEndingScreen {
         static void encode(OpenEndingScreen msg, FriendlyByteBuf buf) {}
         static OpenEndingScreen decode(FriendlyByteBuf buf) { return new OpenEndingScreen(); }
         static void handle(OpenEndingScreen msg, Supplier<NetworkEvent.Context> supplier) {
