@@ -37,7 +37,7 @@ public final class MissionNetwork {
         CHANNEL.registerMessage(2, AcceptMission.class, AcceptMission::encode,
                 AcceptMission::decode, AcceptMission::handle);
         CHANNEL.registerMessage(3, SelectEnding.class, SelectEnding::encode, SelectEnding::decode, SelectEnding::handle);
-        CHANNEL.registerMessage(4, OpenEndingScreen.class, OpenEndingScreen::encode, OpenEndingScreen::decode, OpenEndingScreen::handle);
+        CHANNEL.registerMessage(4, OpenEndingScreen.class, OpenEndingScreen::encode, OpenEndingScreen::decode, OpenEndingScreen::handle);\n        CHANNEL.registerMessage(5, OpenOperationsScreen.class, OpenOperationsScreen::encode, OpenOperationsScreen::decode, OpenOperationsScreen::handle);
     }
 
     public static void openFor(ServerPlayer player) {
