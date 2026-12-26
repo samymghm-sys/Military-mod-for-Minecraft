@@ -4,7 +4,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.phys.Vec3;
+import com.example.militarymod.network.MissionNetwork;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -90,7 +90,8 @@ public final class CampaignObjectiveEvents {
         int completed = CampaignCatalog.completedMissions(player);
         player.displayClientMessage(new TextComponent("CAMPAIGN PROGRESS: " + completed + "/12"), false);
         if (completed == CampaignCatalog.STORY_MISSIONS.size()) {
-            player.displayClientMessage(new TextComponent("IRON HORIZON COMPLETE: Open the campaign terminal and select your ending."), false);
+            player.displayClientMessage(new TextComponent("IRON HORIZON COMPLETE: Choose your campaign epilogue."), false);
+            MissionNetwork.openEndingScreen(player);
         } else {
             player.displayClientMessage(new TextComponent("COMMAND: The next story chapter is now unlocked."), false);
         }
