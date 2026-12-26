@@ -37,7 +37,8 @@ public final class MissionNetwork {
         CHANNEL.registerMessage(2, AcceptMission.class, AcceptMission::encode,
                 AcceptMission::decode, AcceptMission::handle);
         CHANNEL.registerMessage(3, SelectEnding.class, SelectEnding::encode, SelectEnding::decode, SelectEnding::handle);
-        CHANNEL.registerMessage(4, OpenEndingScreen.class, OpenEndingScreen::encode, OpenEndingScreen::decode, OpenEndingScreen::handle);\n        CHANNEL.registerMessage(5, OpenOperationsScreen.class, OpenOperationsScreen::encode, OpenOperationsScreen::decode, OpenOperationsScreen::handle);
+        CHANNEL.registerMessage(4, OpenEndingScreen.class, OpenEndingScreen::encode, OpenEndingScreen::decode, OpenEndingScreen::handle);
+        CHANNEL.registerMessage(5, OpenOperationsScreen.class, OpenOperationsScreen::encode, OpenOperationsScreen::decode, OpenOperationsScreen::handle);
     }
 
     public static void openFor(ServerPlayer player) {
@@ -57,6 +58,8 @@ public final class MissionNetwork {
     public static void openEndingScreen(ServerPlayer player) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenEndingScreen());
     }
+
+    public static void openOperationsBoard() { CHANNEL.sendToServer(new OpenOperationsScreen()); }
 
     public static class OpenCommandScreen {
         static void encode(OpenCommandScreen msg, FriendlyByteBuf buf) {}
@@ -230,7 +233,8 @@ public final class MissionNetwork {
             ctx.setPacketHandled(true);
         }
     }
-\n    public static class OpenEndingScreen {
+
+    public static class OpenEndingScreen {
         static void encode(OpenEndingScreen msg, FriendlyByteBuf buf) {}
         static OpenEndingScreen decode(FriendlyByteBuf buf) { return new OpenEndingScreen(); }
         static void handle(OpenEndingScreen msg, Supplier<NetworkEvent.Context> supplier) {
