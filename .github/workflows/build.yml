@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          gradle build --no-daemon --stacktrace --console=plain 2>&1 | tee build-ci.log
+          gradle verifyModPackage --no-daemon --stacktrace --console=plain 2>&1 | tee build-ci.log
       - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
