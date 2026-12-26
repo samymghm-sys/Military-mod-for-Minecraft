@@ -13,6 +13,11 @@
           "characterFocus": [
             "captain_sam",
             "captain_ashkan"
+          ],
+          "objectiveStages": [
+            "Rendezvous with the convoy",
+            "Reach the marked route checkpoint",
+            "Return to command with the convoy"
           ]
         },
         {
@@ -21,6 +26,11 @@
           "objective": "Guide the convoy through a difficult mountain route.",
           "characterFocus": [
             "major_sepehr"
+          ],
+          "objectiveStages": [
+            "Reach the mountain road",
+            "Cross the high-pass marker",
+            "Reach the safe staging point"
           ]
         },
         {
@@ -29,6 +39,11 @@
           "objective": "Restore contact with the forward relay team.",
           "characterFocus": [
             "captain_zaker"
+          ],
+          "objectiveStages": [
+            "Travel to the relay station",
+            "Inspect the signal marker",
+            "Return with the relay report"
           ]
         },
         {
@@ -37,6 +52,11 @@
           "objective": "Lead the team safely along the alternate route.",
           "characterFocus": [
             "captain_sam"
+          ],
+          "objectiveStages": [
+            "Reach the alternate route",
+            "Pass the night checkpoint",
+            "Arrive at the safe route exit"
           ]
         }
       ]
@@ -51,6 +71,11 @@
           "objective": "Bring the convoy and its passengers to a secure staging area.",
           "characterFocus": [
             "captain_ashkan"
+          ],
+          "objectiveStages": [
+            "Locate the harbor approach",
+            "Reach the staging marker",
+            "Escort the group to the safe zone"
           ]
         },
         {
@@ -60,6 +85,11 @@
           "characterFocus": [
             "major_sepehr",
             "captain_zaker"
+          ],
+          "objectiveStages": [
+            "Reach the communications station",
+            "Restore the field relay",
+            "Return to the squad rendezvous"
           ]
         },
         {
@@ -68,6 +98,11 @@
           "objective": "Find the separated support crew and escort them back.",
           "characterFocus": [
             "captain_sam"
+          ],
+          "objectiveStages": [
+            "Travel to the last known position",
+            "Locate the support marker",
+            "Bring the team back to the rally point"
           ]
         },
         {
@@ -76,6 +111,11 @@
           "objective": "Recover the records needed to understand the crisis.",
           "characterFocus": [
             "captain_zaker"
+          ],
+          "objectiveStages": [
+            "Reach the old station",
+            "Inspect the records marker",
+            "Return to the command rendezvous"
           ]
         }
       ]
@@ -90,6 +130,11 @@
           "objective": "Deliver the final relief supplies to the settlement.",
           "characterFocus": [
             "captain_ashkan"
+          ],
+          "objectiveStages": [
+            "Reach the supply depot",
+            "Collect the relief marker",
+            "Deliver supplies to the settlement"
           ]
         },
         {
@@ -98,6 +143,11 @@
           "objective": "Uncover the reason the route network went silent.",
           "characterFocus": [
             "major_sepehr"
+          ],
+          "objectiveStages": [
+            "Reach the operations briefing point",
+            "Inspect the evidence marker",
+            "Return to the team"
           ]
         },
         {
@@ -107,6 +157,11 @@
           "characterFocus": [
             "captain_sam",
             "captain_zaker"
+          ],
+          "objectiveStages": [
+            "Reach the final route marker",
+            "Confirm the operation choice",
+            "Return to the command rally point"
           ]
         },
         {
@@ -118,6 +173,11 @@
             "captain_ashkan",
             "major_sepehr",
             "captain_zaker"
+          ],
+          "objectiveStages": [
+            "Reach the homecoming route",
+            "Meet the returning team",
+            "Return to headquarters"
           ]
         }
       ]
