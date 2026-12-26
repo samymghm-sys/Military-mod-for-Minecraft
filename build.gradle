@@ -93,6 +93,36 @@ tasks.register('verifyModPackage') {
         if (detailedTextures < 15) {
             throw new GradleException("Expected 15 detailed weapon textures; found ${detailedTextures}.")
         }
-        println "Validated ${jsonFiles.size()} JSON resources, ${detailedTextures} detailed weapon textures, and package size."
+
+        // Every albedo texture must ship dimension-matched LabPBR companion maps.
+        def textureRoot = file('src/main/resources/assets/militarymod/textures')
+        def albedoTextures = fileTree(textureRoot) {
+            include '**/*.png'
+            exclude '**/*_n.png', '**/*_s.png'
+        }.files
+        def pbrPairs = 0
+        albedoTextures.each { albedo ->
+            def stem = albedo.name.substring(0, albedo.name.length() - 4)
+            def normal = new File(albedo.parentFile, stem + '_n.png')
+            def specular = new File(albedo.parentFile, stem + '_s.png')
+            if (!normal.isFile() || !specular.isFile()) {
+                throw new GradleException("Missing PBR companion map for ${albedo}.")
+            }
+            def baseImage = javax.imageio.ImageIO.read(albedo)
+            def normalImage = javax.imageio.ImageIO.read(normal)
+            def specularImage = javax.imageio.ImageIO.read(specular)
+            if (baseImage == null || normalImage == null || specularImage == null) {
+                throw new GradleException("Unreadable PNG in PBR texture set for ${albedo}.")
+            }
+            if (baseImage.width != normalImage.width || baseImage.height != normalImage.height ||
+                baseImage.width != specularImage.width || baseImage.height != specularImage.height) {
+                throw new GradleException("PBR map dimensions do not match albedo: ${albedo}.")
+            }
+            pbrPairs++
+        }
+        if (pbrPairs < 30) {
+            throw new GradleException("Expected at least 30 complete PBR texture pairs; found ${pbrPairs}.")
+        }
+        println "Validated ${jsonFiles.size()} JSON resources, ${detailedTextures} detailed weapon textures, ${pbrPairs} dimension-matched PBR pairs, and package size."
     }
 }
