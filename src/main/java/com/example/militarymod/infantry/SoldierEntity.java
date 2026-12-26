@@ -1,6 +1,8 @@
 package com.example.militarymod.infantry;
 
 import com.example.militarymod.vehicle.DshKEmplacementEntity;
+import com.example.militarymod.vehicle.HumveeEntity;
+import com.example.militarymod.vehicle.ApacheEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -52,6 +54,9 @@ public class SoldierEntity extends PathfinderMob {
 
     @Override public void tick() {
         super.tick();
+        if (!level.isClientSide && !isPassenger() && tickCount % 10 == 0) {
+            tryBoardSquadVehicle();
+        }
         if(!level.isClientSide && tickCount%30==0 && !isPassenger() && !getPersistentData().getBoolean("militarymod_hold_position")) {
             DshKEmplacementEntity station=level.getEntitiesOfClass(DshKEmplacementEntity.class,getBoundingBox().inflate(10.0D),e->e.isAlive() && e.getPassengers().isEmpty()).stream().min(java.util.Comparator.comparingDouble(this::horizontalDistanceToSqr)).orElse(null);
             if(station!=null && horizontalDistanceToSqr(station)<36.0D) { getNavigation().stop(); startRiding(station,true); }
@@ -86,6 +91,74 @@ public class SoldierEntity extends PathfinderMob {
             getNavigation().stop();
             if(ticks<=0) setDeltaMovement(getDeltaMovement().multiply(0.35D,1.0D,0.35D));
         }
+    }
+
+    /**
+     * Solo squad boarding: when the owner enters a supported vehicle, nearby
+     * squad members take compatible free seats. Seat assignment is performed
+     * on the server and uses the same seat index consumed by vehicle controls.
+     */
+    private void tryBoardSquadVehicle() {
+        String ownerId = getPersistentData().getString("militarymod_squad_owner");
+        if (ownerId.isEmpty() || getPersistentData().getString("militarymod_squad_mode").isEmpty()) return;
+
+        Player owner = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(24.0D),
+                candidate -> candidate.isAlive() && ownerId.equals(candidate.getUUID().toString()))
+                .stream().findFirst().orElse(null);
+        if (owner == null) return;
+
+        net.minecraft.world.entity.Entity ridden = owner.getVehicle();
+        if (ridden == null) return;
+
+        int capacity;
+        int freeSeat;
+        if (ridden instanceof ApacheEntity helicopter) {
+            capacity = helicopter.getSeatCapacity();
+            freeSeat = helicopter.getFirstFreeSeatIndex();
+        } else if (ridden instanceof HumveeEntity groundVehicle) {
+            capacity = groundVehicle.getSeatCapacityForSquad();
+            freeSeat = groundVehicle.getFirstFreeSeatIndex();
+        } else {
+            return;
+        }
+        if (capacity <= 1 || freeSeat < 0) return;
+
+        String role = getPersistentData().getString("militarymod_squad_role");
+        int preferred = "driver".equals(role) ? 0 : "gunner".equals(role) ? 1 : -1;
+        if (preferred >= capacity) preferred = -1;
+        if (preferred >= 0 && isSquadSeatFree(ridden, preferred)) {
+            freeSeat = preferred;
+        } else if (preferred >= 0) {
+            freeSeat = firstSquadSeatFreeFrom(ridden, capacity, 2);
+        } else {
+            freeSeat = firstSquadSeatFreeFrom(ridden, capacity, 2);
+        }
+        if (freeSeat < 0 || distanceToSqr(ridden) > 100.0D) return;
+
+        if (distanceToSqr(ridden) > 12.25D) {
+            getNavigation().moveTo(ridden, 1.15D);
+            return;
+        }
+
+        getNavigation().stop();
+        getPersistentData().putInt("militarymod_seat", freeSeat);
+        if (!startRiding(ridden, true)) {
+            getPersistentData().remove("militarymod_seat");
+        }
+    }
+
+    private int firstSquadSeatFreeFrom(net.minecraft.world.entity.Entity vehicle, int capacity, int start) {
+        for (int seat = Math.max(0, start); seat < capacity; seat++) {
+            if (isSquadSeatFree(vehicle, seat)) return seat;
+        }
+        return -1;
+    }
+
+    private boolean isSquadSeatFree(net.minecraft.world.entity.Entity vehicle, int seat) {
+        for (net.minecraft.world.entity.Entity passenger : vehicle.getPassengers()) {
+            if (passenger.getPersistentData().getInt("militarymod_seat") == seat) return false;
+        }
+        return true;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
