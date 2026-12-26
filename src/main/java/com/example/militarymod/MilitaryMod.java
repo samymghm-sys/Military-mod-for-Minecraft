@@ -7,6 +7,7 @@ import com.example.militarymod.network.SeatNetwork;
 import com.example.militarymod.network.TankNetwork;
 import com.example.militarymod.network.APCNetwork;
 import com.example.militarymod.network.FactionNetwork;
+import com.example.militarymod.network.GameModeNetwork;
 import com.example.militarymod.network.MissionNetwork;
 import com.example.militarymod.network.PartyNetwork;
 import com.example.militarymod.network.CharacterNetwork;
@@ -26,6 +27,7 @@ public final class MilitaryMod {
         TankNetwork.register();
         APCNetwork.register();
         FactionNetwork.register();
+        GameModeNetwork.register();
         MissionNetwork.register();
         PartyNetwork.register();
         CharacterNetwork.register();
