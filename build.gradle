@@ -89,7 +89,7 @@ tasks.register('verifyModPackage') {
         if (jarFile.length() > 32L * 1024L * 1024L) {
             throw new GradleException(String.format('Mod JAR exceeds the 32 MiB safety ceiling: %.2f MiB', sizeMb))
         }
-        def detailedTextures = names.count { it.startsWith('assets/militarymod/textures/item/') && it.endsWith('_detail.png') }
+        def detailedTextures = fileTree('src/main/resources/assets/militarymod/textures/item') { include '*_detail.png' }.files.size()
         if (detailedTextures < 15) {
             throw new GradleException("Expected 15 detailed weapon textures; found ${detailedTextures}.")
         }
