@@ -32,6 +32,7 @@ public final class PartyNetwork {
     private static final Map<UUID, UUID> LEADER_BY_MEMBER = new HashMap<>();
     private static final Map<UUID, LinkedHashSet<UUID>> MEMBERS_BY_LEADER = new HashMap<>();
     private static final Map<UUID, UUID> INVITES = new HashMap<>();
+    private static final Map<UUID, Long> INVITE_COOLDOWNS = new HashMap<>();
 
     private PartyNetwork() {}
 
@@ -84,9 +85,19 @@ public final class PartyNetwork {
                 message(player, "Only the party leader can invite players.");
                 return;
             }
+            long now = player.level.getGameTime();
+            long nextInviteAt = INVITE_COOLDOWNS.getOrDefault(player.getUUID(), 0L);
+            if (now < nextInviteAt) {
+                message(player, "Please wait before sending another invitation.");
+                return;
+            }
             ServerPlayer target = player.getServer().getPlayerList().getPlayerByName(action.targetName);
             if (target == null || target == player) {
                 message(player, "That player is not online on this server.");
+                return;
+            }
+            if (INVITES.containsKey(target.getUUID())) {
+                message(player, "That player already has a pending party invitation.");
                 return;
             }
             if (LEADER_BY_MEMBER.containsKey(target.getUUID())) {
@@ -104,6 +115,7 @@ public final class PartyNetwork {
                 return;
             }
             INVITES.put(target.getUUID(), player.getUUID());
+            INVITE_COOLDOWNS.put(player.getUUID(), now + 40L);
             message(player, "Invitation sent to " + target.getGameProfile().getName() + ".");
             message(target, player.getGameProfile().getName() + " invited you. Press P and choose ACCEPT INVITE.");
             sendData(target, true);
@@ -189,6 +201,7 @@ public final class PartyNetwork {
         UUID id = player.getUUID();
         INVITES.remove(id);
         INVITES.values().removeIf(id::equals);
+        INVITE_COOLDOWNS.remove(id);
         UUID leaderId = LEADER_BY_MEMBER.get(id);
         if (leaderId == null) return;
         if (leaderId.equals(id)) {
