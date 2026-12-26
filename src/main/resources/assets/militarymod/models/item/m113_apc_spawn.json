@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"militarymod:item/m113_apc_spawn"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "militarymod:item/m113_apc_spawn_detail"
+  }
+}

@@ -1,1 +1,6 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/minecart"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "militarymod:item/military_truck_spawn_detail"
+  }
+}
