@@ -29,11 +29,8 @@ public final class FactionNetwork {
         static OpenFactionScreen decode(FriendlyByteBuf buf) { return new OpenFactionScreen(); }
         static void handle(OpenFactionScreen msg, Supplier<NetworkEvent.Context> supplier) {
             NetworkEvent.Context ctx = supplier.get();
-            ctx.enqueueWork(() -> {
-                if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient())
-                    net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
-                        () -> () -> net.minecraft.client.Minecraft.getInstance().setScreen(new FactionSelectScreen()));
-            });
+            ctx.enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> net.minecraft.client.Minecraft.getInstance().setScreen(new FactionSelectScreen())));
             ctx.setPacketHandled(true);
         }
     }
@@ -53,6 +50,7 @@ public final class FactionNetwork {
                 player.getPersistentData().putInt("militarymod_reputation", 1);
                 String name = msg.faction.equals("coalition") ? "COALITION" : msg.faction.equals("police") ? "POLICE" : "OUTLAW SYNDICATE";
                 player.displayClientMessage(new net.minecraft.network.chat.TextComponent("FACTION JOINED: " + name + " | Your career has begun."), false);
+                GameModeNetwork.open(player);
             });
             ctx.setPacketHandled(true);
         }
