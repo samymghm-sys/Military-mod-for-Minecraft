@@ -28,7 +28,7 @@ public final class CampaignEndingScreen extends Screen {
             addRenderableWidget(new Button(x,top+i*h,w,h-2,new TextComponent(ENDINGS[i][1]),
                     b->{ MissionNetwork.chooseEnding(id); onClose(); }));
         }
-        addRenderableWidget(new Button(x,height-28,w,20,new TextComponent("BACK TO CAMPAIGN"),
+        addRenderableWidget(new Button(x, height - 52, w, 20, new TextComponent("OPEN OPERATIONS BOARD"),\n                b -> MissionNetwork.openOperationsBoard()));\n        addRenderableWidget(new Button(x,height-28,w,20,new TextComponent("BACK TO CAMPAIGN"),
                 b->minecraft.setScreen(new StoryCampaignScreen())));
     }
 
