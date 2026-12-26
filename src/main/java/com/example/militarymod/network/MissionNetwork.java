@@ -100,6 +100,10 @@ public final class MissionNetwork {
                     player.displayClientMessage(new TextComponent("OBJECTIVE: Follow the active story briefing and complete the mission to unlock the next chapter."), false);
                     return;
                 }
+                if (!CampaignCatalog.operationsUnlocked(player)) {
+                    player.displayClientMessage(new TextComponent("IRON HORIZON: Complete all twelve story missions to unlock the post-campaign operations board."), false);
+                    return;
+                }
                 if (player.getPersistentData().getString("militarymod_faction").isEmpty()) {
                     player.displayClientMessage(new TextComponent("COMMAND: Choose a faction before accepting assignments."), false);
                     return;
