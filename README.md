@@ -161,11 +161,10 @@ The GitHub Actions build runs `gradle verifyModPackage`. In addition to compilin
 
 ## Iron Horizon campaign foundation (in progress)
 
-- Added a twelve-mission, three-chapter story definition at `data/militarymod/campaign/iron_horizon.json`.
-- Added the four selectable protagonists: Captain Sam, Captain Ashkan, Major Sepehr and Captain Zaker.
-- Added a server-validated character-selection packet and a campaign personnel screen. The selected hero is stored in the player's persistent NBT data.
-- Added a dedicated twelve-mission story terminal. Story mission requests are validated server-side and must be accepted in order; campaign progress is stored per player.
-- Added the five ending definitions: Heroic Dawn, Broken Shield, Last Stand, Shadow Protocol and Home Together.
-- The existing eleven free-roam support operations remain in the separate operations terminal.
+- The story definition contains twelve missions across three chapters, four selectable protagonists, and five ending choices.
+- Story progress is stored per player and validated by the server. Each story mission currently uses three generated field waypoints based on the player's briefing position and heading.
+- The post-campaign board contains eleven assignments. Each assignment now has three server-tracked waypoint objectives, particle markers, progress messages, and a completion counter saved in player data.
+- The operations board is gated until all twelve story missions are complete. A player must finish an active field assignment before accepting another.
+- The campaign epilogue screen links to the post-campaign operations board.
 
-**Not complete yet:** story mission objectives and world triggers, cinematic in-world cutscenes, animated character rigs, convoy suspension/seat motion, ending decision logic and the post-campaign 3D operations map still need implementation. The campaign data and initial selection/progression foundation have not yet been confirmed by a successful CI build or an in-game multiplayer test. The five endings are currently definitions, not playable branches.
+**Still not complete:** the current waypoint objectives are a lightweight gameplay loop, not bespoke missions with authored maps, NPC squads, convoy AI, branching dialogue or scripted events. Cinematic in-world cutscenes, animated character rigs, convoy suspension/seat motion, a true 3D open-world operations map, detailed custom armor models, and full client/dedicated-server multiplayer playtesting remain outstanding. A successful CI build must be confirmed for the latest commits before this work is considered build-verified.
