@@ -90,23 +90,23 @@ public class SoldierEntity extends PathfinderMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 24.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.25D)
-                .add(Attributes.FOLLOW_RANGE, 32.0D)
-                .add(Attributes.ATTACK_DAMAGE, 4.0D)
-                .add(Attributes.ARMOR, 6.0D);
+                .add(Attributes.MAX_HEALTH, 32.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.29D)
+                .add(Attributes.FOLLOW_RANGE, 48.0D)
+                .add(Attributes.ATTACK_DAMAGE, 5.5D)
+                .add(Attributes.ARMOR, 8.0D);
     }
 
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new SeekDefensiveEmplacementGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15D, true));
-        goalSelector.addGoal(3, new FollowNearbyPlayerGoal(this, 1.12D, 3.0D, 18.0D));
-        goalSelector.addGoal(7, new GuardStrollGoal(this, 0.8D));
-        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.22D, true));
+        goalSelector.addGoal(3, new FollowNearbyPlayerGoal(this, 1.22D, 3.0D, 24.0D));
+        goalSelector.addGoal(7, new GuardStrollGoal(this, 0.82D));
+        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers(SoldierEntity.class));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true));
     }
 
@@ -159,10 +159,7 @@ public class SoldierEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean isPersistenceRequired() {
-        return true;
-    }
-
+    public boolean isPersistenceRequired() { return true; }
 
     private static final class SeekDefensiveEmplacementGoal extends Goal {
         private final SoldierEntity soldier;
