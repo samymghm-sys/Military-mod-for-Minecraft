@@ -221,7 +221,7 @@ public class ApacheEntity extends Entity {
     }
     @Override public Packet<?> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
     @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < getSeatCapacity(); }
-    private int firstFreeSeat() {
+    public int getFirstFreeSeatIndex() {
         for (int seat = 0; seat < getSeatCapacity(); seat++) {
             boolean occupied = false;
             for (Entity passenger : getPassengers()) {
