@@ -1,6 +1,8 @@
 package com.example.militarymod.network;
 
 import com.example.militarymod.MilitaryMod;
+import com.example.militarymod.campaign.CampaignCatalog;
+import com.example.militarymod.client.CharacterSelectScreen;
 import com.example.militarymod.client.CampaignIntroScreen;
 import com.example.militarymod.registry.ModEntities;
 import com.example.militarymod.vehicle.HumveeEntity;
@@ -73,6 +75,20 @@ public final class MissionNetwork {
             ctx.enqueueWork(() -> {
                 ServerPlayer player = ctx.getSender();
                 if (player == null || player.isRemoved()) return;
+                if (CampaignCatalog.isStoryMission(msg.missionId)) {
+                    if (CampaignCatalog.hero(player).isEmpty()) {
+                        player.displayClientMessage(new TextComponent("CAMPAIGN: Choose one of the four protagonists first."), false);
+                        return;
+                    }
+                    if (!CampaignCatalog.canStart(player, msg.missionId)) {
+                        player.displayClientMessage(new TextComponent("CAMPAIGN: Complete the previous chapter before starting this mission."), false);
+                        return;
+                    }
+                    CampaignCatalog.start(player, msg.missionId);
+                    player.displayClientMessage(new TextComponent("IRON HORIZON: Story mission accepted — " + msg.missionId + "."), false);
+                    player.displayClientMessage(new TextComponent("OBJECTIVE: Follow the active story briefing and complete the mission to unlock the next chapter."), false);
+                    return;
+                }
                 if (player.getPersistentData().getString("militarymod_faction").isEmpty()) {
                     player.displayClientMessage(new TextComponent("COMMAND: Choose a faction before accepting assignments."), false);
                     return;
