@@ -83,9 +83,16 @@ tasks.register('verifyModPackage') {
         }
         def sizeMb = jarFile.length() / 1024.0 / 1024.0
         println String.format('Verified distributable: %s (%.2f MiB)', jarFile.name, sizeMb)
-        if (jarFile.length() > 10L * 1024L * 1024L) {
-            throw new GradleException(String.format('Mod JAR exceeds the requested 10 MiB budget: %.2f MiB', sizeMb))
+        if (jarFile.length() < 10L * 1024L * 1024L) {
+            throw new GradleException(String.format('Mod JAR is below the requested 10 MiB minimum: %.2f MiB', sizeMb))
         }
-        println "Validated ${jsonFiles.size()} JSON resources and the packaged content inventory."
+        if (jarFile.length() > 32L * 1024L * 1024L) {
+            throw new GradleException(String.format('Mod JAR exceeds the 32 MiB safety ceiling: %.2f MiB', sizeMb))
+        }
+        def detailedTextures = names.count { it.startsWith('assets/militarymod/textures/item/') && it.endsWith('_detail.png') }
+        if (detailedTextures < 15) {
+            throw new GradleException("Expected 15 detailed weapon textures; found ${detailedTextures}.")
+        }
+        println "Validated ${jsonFiles.size()} JSON resources, ${detailedTextures} detailed weapon textures, and package size."
     }
 }

@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "metal": "minecraft:item/iron_ingot",
-    "poly": "minecraft:item/coal",
-    "accent": "minecraft:item/copper_ingot",
-    "glass": "minecraft:item/ender_pearl"
+    "metal": "militarymod:item/pkm_detail",
+    "poly": "militarymod:item/pkm_detail",
+    "accent": "militarymod:item/pkm_detail",
+    "glass": "militarymod:item/pkm_detail"
   },
   "elements": [
     {
