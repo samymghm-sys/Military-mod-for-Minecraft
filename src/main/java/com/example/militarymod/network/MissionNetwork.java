@@ -2,7 +2,7 @@ package com.example.militarymod.network;
 
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.campaign.CampaignCatalog;
-import com.example.militarymod.campaign.CampaignObjectiveEvents;
+import com.example.militarymod.campaign.CampaignObjectiveEvents;\nimport com.example.militarymod.campaign.OperationObjectiveEvents;
 import com.example.militarymod.client.CampaignEndingScreen;
 import com.example.militarymod.client.CharacterSelectScreen;
 import com.example.militarymod.client.CampaignIntroScreen;
