@@ -1,0 +1,166 @@
+{
+  "campaign": "iron_horizon",
+  "title": "Operation: Iron Horizon",
+  "chapters": [
+    {
+      "id": "first_contact",
+      "title": "First Contact",
+      "missions": [
+        {
+          "id": "story_01_convoy_departure",
+          "title": "Convoy Departure",
+          "objective": "Rendezvous with the relief convoy and begin the escort.",
+          "characterFocus": [
+            "captain_sam",
+            "captain_ashkan"
+          ]
+        },
+        {
+          "id": "story_02_mountain_pass",
+          "title": "Mountain Pass",
+          "objective": "Guide the convoy through a difficult mountain route.",
+          "characterFocus": [
+            "major_sepehr"
+          ]
+        },
+        {
+          "id": "story_03_broken_signal",
+          "title": "Broken Signal",
+          "objective": "Restore contact with the forward relay team.",
+          "characterFocus": [
+            "captain_zaker"
+          ]
+        },
+        {
+          "id": "story_04_night_route",
+          "title": "Night Route",
+          "objective": "Lead the team safely along the alternate route.",
+          "characterFocus": [
+            "captain_sam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long_road",
+      "title": "The Long Road",
+      "missions": [
+        {
+          "id": "story_05_safe_harbor",
+          "title": "Safe Harbor",
+          "objective": "Bring the convoy and its passengers to a secure staging area.",
+          "characterFocus": [
+            "captain_ashkan"
+          ]
+        },
+        {
+          "id": "story_06_blackout",
+          "title": "Blackout",
+          "objective": "Coordinate the team after communications fail.",
+          "characterFocus": [
+            "major_sepehr",
+            "captain_zaker"
+          ]
+        },
+        {
+          "id": "story_07_missing_team",
+          "title": "Missing Team",
+          "objective": "Find the separated support crew and escort them back.",
+          "characterFocus": [
+            "captain_sam"
+          ]
+        },
+        {
+          "id": "story_08_old_station",
+          "title": "Old Station",
+          "objective": "Recover the records needed to understand the crisis.",
+          "characterFocus": [
+            "captain_zaker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final_horizon",
+      "title": "Final Horizon",
+      "missions": [
+        {
+          "id": "story_09_last_supply",
+          "title": "Last Supply",
+          "objective": "Deliver the final relief supplies to the settlement.",
+          "characterFocus": [
+            "captain_ashkan"
+          ]
+        },
+        {
+          "id": "story_10_the_reveal",
+          "title": "The Reveal",
+          "objective": "Uncover the reason the route network went silent.",
+          "characterFocus": [
+            "major_sepehr"
+          ]
+        },
+        {
+          "id": "story_11_final_horizon",
+          "title": "Final Horizon",
+          "objective": "Make the decisive team and convoy choices.",
+          "characterFocus": [
+            "captain_sam",
+            "captain_zaker"
+          ]
+        },
+        {
+          "id": "story_12_homecoming",
+          "title": "Homecoming",
+          "objective": "Resolve the operation and determine the team's fate.",
+          "characterFocus": [
+            "captain_sam",
+            "captain_ashkan",
+            "major_sepehr",
+            "captain_zaker"
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "heroic_dawn",
+      "title": "Heroic Dawn",
+      "summary": "The convoy and the team make it home."
+    },
+    {
+      "id": "broken_shield",
+      "title": "Broken Shield",
+      "summary": "The convoy is lost, but the team survives."
+    },
+    {
+      "id": "last_stand",
+      "title": "Last Stand",
+      "summary": "The team gives everything to protect the evacuees."
+    },
+    {
+      "id": "shadow_protocol",
+      "title": "Shadow Protocol",
+      "summary": "The hidden truth behind the operation is exposed."
+    },
+    {
+      "id": "home_together",
+      "title": "Home Together",
+      "summary": "The team, convoy and allied community return together."
+    }
+  ],
+  "postCampaignOperations": [
+    "border_watch",
+    "checkpoint",
+    "search_rescue",
+    "medical_evac",
+    "convoy_escort",
+    "roadside_assist",
+    "fire_response",
+    "recon_patrol",
+    "base_supply",
+    "peacekeeping",
+    "backup_request"
+  ]
+}
