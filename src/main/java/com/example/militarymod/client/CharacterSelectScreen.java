@@ -32,7 +32,7 @@ public final class CharacterSelectScreen extends Screen {
                     new TextComponent(name + "  ›"),
                     b -> {
                         CharacterNetwork.select(id);
-                        minecraft.setScreen(new MissionCatalogScreen());
+                        minecraft.setScreen(new StoryCampaignScreen());
                     }));
         }
         addRenderableWidget(new Button(x, height - 30, buttonWidth, 20,
