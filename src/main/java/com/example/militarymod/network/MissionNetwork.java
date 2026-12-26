@@ -2,6 +2,8 @@ package com.example.militarymod.network;
 
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.campaign.CampaignCatalog;
+import com.example.militarymod.campaign.CampaignObjectiveEvents;
+import com.example.militarymod.client.CampaignEndingScreen;
 import com.example.militarymod.client.CharacterSelectScreen;
 import com.example.militarymod.client.CampaignIntroScreen;
 import com.example.militarymod.registry.ModEntities;
@@ -34,6 +36,8 @@ public final class MissionNetwork {
                 StartPatrol::decode, StartPatrol::handle);
         CHANNEL.registerMessage(2, AcceptMission.class, AcceptMission::encode,
                 AcceptMission::decode, AcceptMission::handle);
+        CHANNEL.registerMessage(3, SelectEnding.class, SelectEnding::encode, SelectEnding::decode, SelectEnding::handle);
+        CHANNEL.registerMessage(4, OpenEndingScreen.class, OpenEndingScreen::encode, OpenEndingScreen::decode, OpenEndingScreen::handle);
     }
 
     public static void openFor(ServerPlayer player) {
@@ -46,6 +50,12 @@ public final class MissionNetwork {
 
     public static void acceptMission(String missionId) {
         CHANNEL.sendToServer(new AcceptMission(missionId));
+    }
+
+    public static void chooseEnding(String endingId) { CHANNEL.sendToServer(new SelectEnding(endingId)); }
+
+    public static void openEndingScreen(ServerPlayer player) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenEndingScreen());
     }
 
     public static class OpenCommandScreen {
@@ -85,6 +95,7 @@ public final class MissionNetwork {
                         return;
                     }
                     CampaignCatalog.start(player, msg.missionId);
+                    CampaignObjectiveEvents.begin(player, msg.missionId);
                     player.displayClientMessage(new TextComponent("IRON HORIZON: Story mission accepted — " + msg.missionId + "."), false);
                     player.displayClientMessage(new TextComponent("OBJECTIVE: Follow the active story briefing and complete the mission to unlock the next chapter."), false);
                     return;
