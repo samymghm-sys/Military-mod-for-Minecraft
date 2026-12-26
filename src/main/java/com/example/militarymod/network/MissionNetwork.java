@@ -2,7 +2,8 @@ package com.example.militarymod.network;
 
 import com.example.militarymod.MilitaryMod;
 import com.example.militarymod.campaign.CampaignCatalog;
-import com.example.militarymod.campaign.CampaignObjectiveEvents;\nimport com.example.militarymod.campaign.OperationObjectiveEvents;
+import com.example.militarymod.campaign.CampaignObjectiveEvents;
+import com.example.militarymod.campaign.OperationObjectiveEvents;
 import com.example.militarymod.client.CampaignEndingScreen;
 import com.example.militarymod.client.CharacterSelectScreen;
 import com.example.militarymod.client.CampaignIntroScreen;
@@ -111,6 +112,11 @@ public final class MissionNetwork {
                     player.displayClientMessage(new TextComponent("COMMAND: Choose a faction before accepting assignments."), false);
                     return;
                 }
+                if (OperationObjectiveEvents.isOperation(msg.missionId)
+                        && !player.getPersistentData().getString("militarymod_operation_active").isEmpty()) {
+                    player.displayClientMessage(new TextComponent("COMMAND: Finish your current field assignment before accepting another."), false);
+                    return;
+                }
                 String title;
                 String objective;
                 switch (msg.missionId) {
@@ -129,6 +135,7 @@ public final class MissionNetwork {
                 }
                 player.getPersistentData().putString("militarymod_active_mission", msg.missionId);
                 player.getPersistentData().putLong("militarymod_mission_started", player.level.getGameTime());
+                OperationObjectiveEvents.begin(player, msg.missionId);
                 player.displayClientMessage(new TextComponent("COMMAND: Assignment accepted - " + title + "."), false);
                 player.displayClientMessage(new TextComponent("OBJECTIVE: " + objective), false);
                 player.displayClientMessage(new TextComponent("RADIO: Return to command when the assignment is complete."), false);
