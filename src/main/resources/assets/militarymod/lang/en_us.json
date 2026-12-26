@@ -89,5 +89,15 @@
   "gui.militarymod.seats.rear_right": "Rear Right",
   "gui.militarymod.common.ready": "Ready",
   "gui.militarymod.common.waiting": "Waiting for squad",
-  "gui.militarymod.common.cancel": "Cancel"
+  "gui.militarymod.common.cancel": "Cancel",
+  "advancements.militarymod.operations.root.title": "Military Operations",
+  "advancements.militarymod.operations.root.description": "Your field assignment begins here.",
+  "advancements.militarymod.operations.ground.title": "Wheels on the Ground",
+  "advancements.militarymod.operations.ground.description": "Deploy a Humvee for a field operation.",
+  "advancements.militarymod.operations.air.title": "Eyes in the Sky",
+  "advancements.militarymod.operations.air.description": "Deploy an Apache support helicopter.",
+  "advancements.militarymod.operations.field_ready.title": "Field Ready",
+  "advancements.militarymod.operations.field_ready.description": "Equip yourself with Aegis tactical armor.",
+  "advancements.militarymod.operations.first_response.title": "First Response",
+  "advancements.militarymod.operations.first_response.description": "Carry a field bandage for emergency aid."
 }

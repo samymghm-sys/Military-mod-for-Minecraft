@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "militarymod:field_bandage"
+    },
+    "title": {
+      "translate": "advancements.militarymod.operations.first_response.title"
+    },
+    "description": {
+      "translate": "advancements.militarymod.operations.first_response.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "militarymod:operations/root",
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "militarymod:field_bandage"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

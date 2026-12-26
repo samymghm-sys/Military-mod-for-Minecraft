@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "militarymod:humvee_spawn"
+    },
+    "title": {
+      "translate": "advancements.militarymod.operations.ground.title"
+    },
+    "description": {
+      "translate": "advancements.militarymod.operations.ground.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "militarymod:operations/root",
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "militarymod:humvee_spawn"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -31,3 +31,61 @@ jar {
     }
     finalizedBy 'reobfJar'
 }
+
+// Distribution quality gate: validate resource JSON and the actual reobfuscated JAR.
+tasks.register('verifyModPackage') {
+    dependsOn 'build'
+    doLast {
+        def jsonFiles = fileTree('src/main/resources') { include '**/*.json' }.files
+        def parser = new groovy.json.JsonSlurper()
+        jsonFiles.each { file ->
+            try {
+                parser.parse(file)
+            } catch (Exception ex) {
+                throw new GradleException("Invalid JSON resource: ${file}: ${ex.message}", ex)
+            }
+        }
+        if (jsonFiles.isEmpty()) {
+            throw new GradleException('No JSON resources were found.')
+        }
+
+        def jars = fileTree('build/libs') {
+            include 'MilitaryMod-1.18.2-*.jar'
+            exclude '*-sources.jar'
+        }.files
+        if (jars.size() != 1) {
+            throw new GradleException("Expected exactly one distributable mod JAR, found ${jars.size()}.")
+        }
+        def jarFile = jars.first()
+        def requiredEntries = [
+            'META-INF/mods.toml',
+            'assets/militarymod/lang/en_us.json',
+            'assets/militarymod/textures/entity/soldier.png'
+        ]
+        def zip = new java.util.zip.ZipFile(jarFile)
+        try {
+            def names = zip.entries().collect { it.name } as Set
+            requiredEntries.each { entry ->
+                if (!names.contains(entry)) {
+                    throw new GradleException("Distributable JAR is missing required resource: ${entry}")
+                }
+            }
+            def weaponModels = names.count { it.startsWith('assets/militarymod/models/item/') && it.endsWith('.json') }
+            if (weaponModels < 15) {
+                throw new GradleException("Expected at least 15 item models; found ${weaponModels}.")
+            }
+            def advancementCount = names.count { it.startsWith('data/militarymod/advancements/') && it.endsWith('.json') }
+            if (advancementCount < 5) {
+                throw new GradleException("Expected at least 5 operation advancements; found ${advancementCount}.")
+            }
+        } finally {
+            zip.close()
+        }
+        def sizeMb = jarFile.length() / 1024.0 / 1024.0
+        println String.format('Verified distributable: %s (%.2f MiB)', jarFile.name, sizeMb)
+        if (jarFile.length() > 10L * 1024L * 1024L) {
+            throw new GradleException(String.format('Mod JAR exceeds the requested 10 MiB budget: %.2f MiB', sizeMb))
+        }
+        println "Validated ${jsonFiles.size()} JSON resources and the packaged content inventory."
+    }
+}

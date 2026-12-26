@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "militarymod:field_radio"
+    },
+    "title": {
+      "translate": "advancements.militarymod.operations.root.title"
+    },
+    "description": {
+      "translate": "advancements.militarymod.operations.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_radio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "militarymod:field_radio"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

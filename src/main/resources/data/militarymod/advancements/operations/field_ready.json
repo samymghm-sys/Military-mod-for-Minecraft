@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "militarymod:tactical_helmet"
+    },
+    "title": {
+      "translate": "advancements.militarymod.operations.field_ready.title"
+    },
+    "description": {
+      "translate": "advancements.militarymod.operations.field_ready.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "militarymod:operations/root",
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "militarymod:tactical_helmet"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
