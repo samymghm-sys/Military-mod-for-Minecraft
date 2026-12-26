@@ -157,3 +157,15 @@ The mod includes a small advancement track for field operations:
 ## Build and package verification
 
 The GitHub Actions build runs `gradle verifyModPackage`. In addition to compiling and reobfuscating the Forge mod, this task parses every resource JSON file and inspects the final distributable JAR for required metadata, textures, item models, and operation advancements. It also reports the packaged JAR size and enforces a 10 MiB ceiling; the size limit is a guardrail, not a reason to add filler assets.
+
+
+## Iron Horizon campaign foundation (in progress)
+
+- Added a twelve-mission, three-chapter story definition at `data/militarymod/campaign/iron_horizon.json`.
+- Added the four selectable protagonists: Captain Sam, Captain Ashkan, Major Sepehr and Captain Zaker.
+- Added a server-validated character-selection packet and a campaign personnel screen. The selected hero is stored in the player's persistent NBT data.
+- Added a dedicated twelve-mission story terminal. Story mission requests are validated server-side and must be accepted in order; campaign progress is stored per player.
+- Added the five ending definitions: Heroic Dawn, Broken Shield, Last Stand, Shadow Protocol and Home Together.
+- The existing eleven free-roam support operations remain in the separate operations terminal.
+
+**Not complete yet:** story mission objectives and world triggers, cinematic in-world cutscenes, animated character rigs, convoy suspension/seat motion, ending decision logic and the post-campaign 3D operations map still need implementation. The campaign data and initial selection/progression foundation have not yet been confirmed by a successful CI build or an in-game multiplayer test. The five endings are currently definitions, not playable branches.
